@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title></title>
+<style>
+:root{--paper:#efe4cc;--card:#f8f1df;--ink:#3b2a1a;--soft:rgba(59,42,26,.28);--red:#8a3b22;--sky1:#e6d8b8;--sky2:#f7efdc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--paper);color:var(--ink);
+  font:17px/1.35 Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;-webkit-text-size-adjust:100%;touch-action:none;
+  -webkit-user-select:none;user-select:none}
+#app{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit;min-height:44px;min-width:44px;padding:6px 10px;background:var(--card);border:1.5px solid var(--ink);
+  border-radius:4px 9px 5px 10px/9px 4px 10px 5px;box-shadow:2px 3px 0 var(--soft);cursor:pointer;touch-action:manipulation;line-height:1.15}
+button:active{transform:translate(1px,2px);box-shadow:1px 1px 0 var(--soft)}
+button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+[hidden]{display:none!important}
+
+#stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:linear-gradient(var(--sky1),var(--sky2) 62%,var(--paper))}
+#app.evening #stage{background:linear-gradient(#b98d86,#e9b98a 55%,#f0cf9d)}
+#gl{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
+#rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:.5}
+#rain::before{content:"";position:absolute;left:-80px;right:-80px;top:-360px;bottom:0;will-change:transform;
+  background:repeating-linear-gradient(100deg,transparent 0 13px,rgba(59,42,26,.34) 13px 14px,transparent 14px 31px);
+  background-size:62px 180px;animation:rain .55s linear infinite}
+@keyframes rain{to{transform:translate(-31px,180px)}}
+#top{position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+#top>*{pointer-events:auto}
+#lang{display:flex;gap:6px;flex-wrap:wrap}
+#notice{position:absolute;left:8px;top:60px;background:var(--card);border:1.5px dashed var(--red);color:var(--red);padding:2px 8px;border-radius:4px}
+#menu{display:flex;flex-wrap:wrap;gap:8px;padding:8px 8px 0}
+#menu button{flex:1 1 40%}
+#main{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+#caption{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.line{display:block;width:100%;text-align:left;padding:7px 12px 8px;background:var(--card);border:1.5px solid var(--ink);border-radius:4px 9px 5px 10px/9px 4px 10px 5px;box-shadow:2px 3px 0 var(--soft)}
+.line .side{display:block;color:var(--red);text-transform:uppercase;font-size:16px;letter-spacing:.06em;font-weight:bold}
+.line.place{cursor:default}
+#debug{position:absolute;left:8px;top:112px;z-index:4;background:rgba(248,241,223,.92);border:1px solid var(--ink);padding:4px 6px;font:16px/1.25 ui-monospace,Menlo,Consolas,monospace;white-space:pre;pointer-events:none;max-width:calc(100% - 16px);overflow:hidden}
+
+#controls,#bar{display:flex;gap:8px;padding:8px 8px 0}
+#controls button,#bar button{flex:1 1 0}
+#bar button{padding:4px 4px;font-size:16px}
+#guide{flex:1.5 1 0!important}
+#strip{position:relative;height:124px;margin:8px 8px 0;border:1.5px solid var(--ink);border-radius:5px 10px 6px 9px;background:var(--card);overflow:hidden;touch-action:none}
+#map{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#map text{font:16px Georgia,serif;fill:var(--ink)}
+#map .mark{cursor:pointer}
+#map .mark .dot{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+#map .mark.on .dot{fill:var(--ink)}
+#map .mark.on text{fill:var(--card)}
+#map .mark text{text-anchor:middle;dominant-baseline:central;font-weight:bold}
+#credit{padding:4px 8px 6px;text-align:center;font-size:16px}
+
+#app.flat #stage{flex:0 0 auto;min-height:60px;background:none;overflow:visible}
+#app.flat #gl,#app.flat #rain{display:none}
+#app.flat #caption{position:static;margin:60px 8px 0;min-height:88px}
+#app.flat #notice{top:8px;left:auto;right:8px}
+#app.flat #strip{flex:1 1 auto;height:auto;min-height:0}
+
+#sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:2px solid var(--ink);border-radius:14px 18px 0 0;
+  padding:14px 16px 14px;box-shadow:0 -6px 0 var(--soft);max-height:70%;overflow:auto;touch-action:pan-y}
+#sheet h2{margin:0 0 6px;font-size:22px}
+#sheet p{margin:0 0 12px;font-size:18px}
+#sheet .where{color:var(--red);text-transform:uppercase;font-size:16px;letter-spacing:.06em;font-weight:bold;margin-bottom:2px}
+#sheet button{width:100%}
+#slow{position:absolute;left:8px;right:8px;top:60px;z-index:5;background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:10px;box-shadow:2px 3px 0 var(--soft)}
+#slow div{display:flex;gap:8px;margin-top:8px}
+#slow button{flex:1}
+@media (prefers-reduced-motion:reduce){#rain::before{animation:none}button:active{transform:none}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="main">
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <div id="rain" hidden></div>
+    <div id="top"><div id="lang"></div></div>
+    <div id="notice" hidden></div>
+    <div id="slow" hidden><span id="slowText"></span><div><button id="slowYes"></button><button id="slowNo"></button></div></div>
+    <div id="debug" hidden></div>
+    <div id="caption" aria-live="polite"></div>
+  </div>
+  <div id="controls">
+    <button id="lookL"></button>
+    <button id="guide" aria-pressed="true"></button>
+    <button id="lookR"></button>
+  </div>
+  <div id="strip"><svg id="map" xmlns="http://www.w3.org/2000/svg" role="img"></svg></div>
+  <div id="menu" hidden>
+    <button id="speak" aria-pressed="false"></button>
+    <button id="evening" aria-pressed="false"></button>
+    <button id="rainBtn" aria-pressed="false"></button>
+    <button id="tilt" aria-pressed="false" hidden></button>
+  </div>
+  <div id="bar">
+    <button id="reverse" aria-pressed="false"></button>
+    <button id="square" aria-pressed="false"></button>
+    <button id="flat" aria-pressed="false"></button>
+    <button id="more" aria-expanded="false"></button>
+  </div>
+  <div id="sheet" role="dialog" aria-modal="false" hidden>
+    <div class="where" id="sheetSide"></div>
+    <h2 id="sheetName"></h2>
+    <p id="sheetStory"></p>
+    <button id="sheetClose"></button>
+  </div>
+ </div>
+ <div id="credit"></div>
+</div>
+<script>window.__GEOM={"credit":"© OpenStreetMap contributors","licence":"ODbL 1.0, https://www.openstreetmap.org/copyright","source":"Overpass API, one request","fetched":"2026-12-01T11:00:36Z","path":{"osm":["way/286239217","way/352982541","way/1261410656"],"osm_names":["Via dei Mercanti","Via Mercanti"],"line":[[9.1884654,45.4647088],[9.188246,45.4648046],[9.1880623,45.4648788],[9.1878818,45.4649518],[9.1876296,45.4650538],[9.1875662,45.4650772],[9.1873971,45.4651438],[9.1873822,45.4651495],[9.1873246,45.4651718],[9.1868373,45.4653592]]},"sights":{"ragione":{"osm":"way/27626058","osm_name":"Palazzo della Ragione","outline":[[9.1874408,45.4648353],[9.187446,45.4648422],[9.1874746,45.4648767],[9.1875583,45.4649791],[9.1878086,45.4648785],[9.1878236,45.4648724],[9.1881199,45.4647533],[9.1880065,45.4646053],[9.1878852,45.4646551],[9.1877139,45.4647255],[9.1874408,45.4648353]]},"giureconsulti":{"osm":"way/27626227","osm_name":"Palazzo dei Giureconsulti","outline":[[9.1874811,45.4651957],[9.1875072,45.4651837],[9.1876791,45.4651213],[9.1880092,45.4649906],[9.1880464,45.4650403],[9.1881154,45.4650111],[9.1880823,45.4649624],[9.1882044,45.4649145],[9.1883916,45.464841],[9.1884332,45.4648806],[9.1884327,45.4649478],[9.1884013,45.4649902],[9.1878665,45.4651989],[9.1877673,45.4652376],[9.1875726,45.4653122],[9.1874811,45.4651957]]},"osii":{"osm":"way/435768737","osm_name":"Loggia degli Osii","outline":[[9.1877523,45.4644545],[9.1877325,45.4644653],[9.1876225,45.4645251],[9.1875312,45.4645747],[9.1874791,45.4645313],[9.1875597,45.4644822],[9.1875646,45.4644867],[9.1876133,45.4644607],[9.1877054,45.4644114],[9.1877523,45.4644545]]},"palatine":{"osm":"way/435768740","osm_name":"Scuole Palatine","outline":[[9.1872512,45.4647251],[9.1872674,45.4647169],[9.1873002,45.4647017],[9.1875055,45.4645951],[9.1875359,45.4645793],[9.1875312,45.4645747],[9.1874791,45.4645313],[9.1873967,45.4644699],[9.1871799,45.4646056],[9.1871479,45.4646263],[9.1872512,45.4647251]]}},"parts":{"giureconsulti_tower":{"osm":"way/440457155","osm_name":"Torre del Palazzo dei Giureconsulti","outline":[[9.1880092,45.4649906],[9.1880464,45.4650403],[9.1881126,45.4650105],[9.1880823,45.4649624],[9.188045,45.4649768],[9.1880092,45.4649906]]}},"backdrops":{"duomo":{"osm":"relation/18017026","osm_name":"Duomo di Milano","outline":[[9.192292,45.4644589],[9.1923921,45.4644585],[9.1923923,45.4644774],[9.192444,45.4644772],[9.1924435,45.4644376],[9.1924177,45.4644377],[9.192417,45.464384],[9.1924541,45.4643838],[9.1924538,45.4643584],[9.1925769,45.4642699],[9.1925921,45.4642804],[9.1926144,45.4642643],[9.1926142,45.4642446],[9.192592,45.4642445],[9.1925905,45.4641142],[9.1926126,45.464114],[9.1926124,45.4640928],[9.19259,45.4640776],[9.1925749,45.4640881],[9.1924496,45.4640027],[9.1924493,45.4639773],[9.1924122,45.4639775],[9.1924116,45.4639292],[9.1924374,45.463929],[9.192437,45.4638897],[9.1923853,45.4638899],[9.1923855,45.4639087],[9.1922855,45.4639091],[9.1922852,45.4638904],[9.192245,45.4638905],[9.1922453,45.4639093],[9.1921695,45.4639097],[9.1921693,45.4638917],[9.1921686,45.4638377],[9.1922017,45.4638376],[9.1922012,45.4637935],[9.192134,45.4637938],[9.1921343,45.4638158],[9.1920977,45.463816],[9.1920976,45.4638134],[9.1920892,45.4638134],[9.1920808,45.4638134],[9.1920808,45.4638161],[9.1920443,45.4638162],[9.192044,45.4637942],[9.191999,45.4637944],[9.1919993,45.4638164],[9.1919464,45.4637835],[9.1918414,45.463784],[9.1917893,45.4638174],[9.191789,45.4637953],[9.191744,45.4637955],[9.1917443,45.4638176],[9.1916543,45.4638179],[9.191654,45.4637959],[9.1915868,45.4637962],[9.1915873,45.4638403],[9.1916247,45.4638401],[9.1916254,45.4638941],[9.1916256,45.463912],[9.191548,45.4639124],[9.1915477,45.4638936],[9.1915075,45.4638938],[9.1915078,45.4639125],[9.1914257,45.4639129],[9.1914254,45.4638941],[9.1913852,45.4638943],[9.1913855,45.4639131],[9.1913025,45.4639134],[9.1913022,45.4638947],[9.191262,45.4638949],[9.1912623,45.4639136],[9.1911797,45.463914],[9.1911795,45.4638952],[9.1911393,45.4638954],[9.1911395,45.4639142],[9.1910574,45.4639145],[9.1910572,45.4638958],[9.191017,45.4638959],[9.1910172,45.4639147],[9.1909338,45.4639151],[9.1909336,45.4638963],[9.1908934,45.4638965],[9.1908936,45.4639152],[9.1908114,45.4639156],[9.1908112,45.4638968],[9.190771,45.463897],[9.1907712,45.4639158],[9.1906891,45.4639161],[9.1906887,45.4638884],[9.1906066,45.4638888],[9.1906069,45.4639163],[9.1906073,45.463946],[9.1906304,45.463946],[9.1906308,45.4639746],[9.1906311,45.4640031],[9.1906079,45.4640032],[9.1906083,45.4640332],[9.1906315,45.4640331],[9.1906318,45.4640611],[9.1906321,45.464089],[9.190609,45.4640891],[9.1906093,45.464119],[9.1906097,45.464149],[9.1906328,45.4641489],[9.1906333,45.4641848],[9.1906303,45.4641848],[9.1906303,45.4641899],[9.1906304,45.4641951],[9.1906334,45.4641951],[9.1906338,45.464231],[9.1906107,45.4642311],[9.190611,45.4642611],[9.1906114,45.464291],[9.1906345,45.4642909],[9.1906348,45.464319],[9.1906352,45.4643471],[9.1906121,45.4643472],[9.1906124,45.4643771],[9.1906356,45.464377],[9.190636,45.4644061],[9.1906363,45.4644351],[9.1906131,45.4644351],[9.1906135,45.4644661],[9.1906138,45.4644931],[9.190696,45.4644927],[9.1906956,45.4644659],[9.1907778,45.4644656],[9.190778,45.4644845],[9.1908182,45.4644843],[9.190818,45.4644654],[9.1909002,45.464465],[9.1909004,45.464484],[9.1909406,45.4644838],[9.1909404,45.4644649],[9.1910238,45.4644645],[9.191024,45.4644834],[9.1910642,45.4644833],[9.191064,45.4644643],[9.1911461,45.464464],[9.1911463,45.4644829],[9.1911865,45.4644827],[9.1911863,45.4644638],[9.1912688,45.4644634],[9.1912691,45.4644824],[9.1913093,45.4644822],[9.191309,45.4644632],[9.191392,45.4644629],[9.1913923,45.4644818],[9.1914321,45.4644816],[9.1914322,45.4644627],[9.1915143,45.4644623],[9.1915146,45.4644813],[9.1915548,45.4644811],[9.1915545,45.4644624],[9.1916322,45.4644618],[9.1916324,45.4644788],[9.1916326,45.4644957],[9.191633,45.4645296],[9.1915956,45.4645297],[9.1915961,45.4645752],[9.1916633,45.4645749],[9.1916631,45.4645522],[9.1917531,45.4645518],[9.1917533,45.4645745],[9.1917983,45.4645743],[9.1917981,45.4645516],[9.1918511,45.4645853],[9.1919561,45.4645848],[9.192008,45.4645507],[9.1920083,45.4645734],[9.1920533,45.4645732],[9.192053,45.4645505],[9.1921431,45.4645501],[9.1921433,45.4645728],[9.1922105,45.4645725],[9.19221,45.464527],[9.1921769,45.4645272],[9.1921765,45.4644933],[9.1921763,45.4644764],[9.192176,45.4644595],[9.1922518,45.4644591],[9.1922521,45.464478],[9.1922923,45.4644779],[9.192292,45.4644589]]},"cordusio":{"osm":"way/145016432","osm_name":"Piazza Cordusio","outline":[[9.186248,45.4656768],[9.1863432,45.4657153],[9.1863852,45.4657279],[9.1864263,45.4657391],[9.186471,45.4657472],[9.1864918,45.4657513],[9.1865105,45.4657513],[9.1865291,45.4657516],[9.1865449,45.4657509],[9.1865632,45.4657489],[9.1865824,45.4657466],[9.1866048,45.465743],[9.1866242,45.4657392],[9.1866454,45.465734],[9.1866667,45.4657274],[9.1866879,45.4657201],[9.1867039,45.4657142],[9.1867236,45.4657055],[9.1867476,45.4656925],[9.1867667,45.465682],[9.1867797,45.4656726],[9.1867886,45.4656667],[9.1868116,45.4656518],[9.186836,45.4656329],[9.1868531,45.4656151],[9.186865,45.4656032],[9.1868723,45.4655632],[9.1868712,45.4655557],[9.1868722,45.4655254],[9.1868701,45.4654965],[9.1868678,45.4654635],[9.1868614,45.465437],[9.1868635,45.4654268],[9.1868373,45.4653592],[9.1868203,45.4653152],[9.1868027,45.4652862],[9.1867286,45.4651954],[9.1867217,45.4651985],[9.1866934,45.4651733],[9.1866491,45.4651372],[9.186657,45.4651307],[9.1866107,45.4650981],[9.1865698,45.4650725],[9.1865494,45.4650597],[9.1865245,45.4650877],[9.1865123,45.4651025],[9.1864974,45.4651184],[9.186476,45.4651412],[9.1864476,45.465174],[9.1863901,45.4651855],[9.1862914,45.4652499],[9.1861352,45.4653675],[9.1861213,45.465378],[9.1861058,45.4653896],[9.1860368,45.4654342],[9.1860523,45.4654512],[9.1861981,45.4656195],[9.186248,45.4656768]]}},"neighbours":[{"osm":"way/44832903","outline":[[9.186392,45.4660509],[9.1864474,45.4659161],[9.1865105,45.4657513],[9.1865291,45.4657516],[9.1865449,45.4657509],[9.1865632,45.4657489],[9.1865824,45.4657466],[9.1866048,45.465743],[9.1866242,45.4657392],[9.1866454,45.465734],[9.1866667,45.4657274],[9.1866879,45.4657201],[9.1867039,45.4657142],[9.1867236,45.4657055],[9.1867476,45.4656925],[9.1867667,45.465682],[9.1867797,45.4656726],[9.1867886,45.4656667],[9.1869843,45.4656672],[9.1880412,45.4656669],[9.188188,45.4658307],[9.1878669,45.4660143],[9.1876683,45.4661279],[9.1876496,45.4661389],[9.1876078,45.4661636],[9.1875757,45.4661755],[9.187533,45.4661912],[9.1865923,45.4660747],[9.1863988,45.4660512],[9.186392,45.4660509]]},{"osm":"way/45179237","outline":[[9.1872586,45.4652817],[9.1871732,45.4653169],[9.1868614,45.465437],[9.1868678,45.4654635],[9.1868701,45.4654965],[9.1868722,45.4655254],[9.1868712,45.4655557],[9.1873097,45.4655557],[9.1874252,45.4655544],[9.1874246,45.4654669],[9.1874108,45.4654526],[9.1873549,45.465398],[9.1872586,45.4652817]]},{"osm":"way/83605157","outline":[[9.1880944,45.4654732],[9.1882357,45.4654118],[9.1883259,45.4653707],[9.1883394,45.465363],[9.1883009,45.4653161],[9.1881917,45.4653626],[9.1881524,45.4653131],[9.1882578,45.4652683],[9.1881695,45.465119],[9.1878913,45.4652292],[9.1878835,45.4652479],[9.1879014,45.46527],[9.187974,45.4653464],[9.1880944,45.4654732]]},{"osm":"way/298674402","outline":[[9.1867076,45.4655211],[9.1867823,45.4655189],[9.1867813,45.4655022],[9.1867066,45.4655044],[9.1867076,45.4655211]]},{"osm":"way/369882289","outline":[[9.1872586,45.4652817],[9.1873336,45.4652511],[9.1874252,45.4652137],[9.1874715,45.4652724],[9.1875287,45.465345],[9.1875411,45.4653607],[9.1874504,45.4653897],[9.1874335,45.4653681],[9.1873549,45.465398],[9.1872586,45.4652817]]},{"osm":"way/369882292","outline":[[9.1874252,45.4655544],[9.1874839,45.4655545],[9.187874,45.4655552],[9.1878873,45.4655383],[9.1879021,45.4655195],[9.1877273,45.4653262],[9.187682,45.4653203],[9.1875807,45.4653605],[9.1875411,45.4653607],[9.1874504,45.4653897],[9.1874648,45.46545],[9.1874108,45.4654526],[9.1874246,45.4654669],[9.1874252,45.4655544]]},{"osm":"way/369882296","outline":[[9.188437,45.4653199],[9.1884369,45.4651811],[9.1884369,45.4650463],[9.1883636,45.4650442],[9.1881695,45.465119],[9.1882578,45.4652683],[9.1883009,45.4653161],[9.1883394,45.465363],[9.188437,45.4653199]]},{"osm":"way/435768732","outline":[[9.1884282,45.4644576],[9.188271,45.4644591],[9.1882755,45.4645134],[9.1882247,45.4645149],[9.188176,45.4644515],[9.1880441,45.4645048],[9.1882181,45.4647145],[9.1884299,45.464628],[9.1884282,45.46454],[9.1884282,45.4644576]]},{"osm":"way/435768741","outline":[[9.1872674,45.4647169],[9.1873146,45.464769],[9.1873586,45.4648176],[9.1873992,45.4648624],[9.1874203,45.4648533],[9.1874336,45.4648476],[9.187446,45.4648422],[9.1874746,45.4648767],[9.1874605,45.4648829],[9.1874239,45.4648989],[9.1873739,45.4649207],[9.1873648,45.4649093],[9.1872838,45.4649423],[9.1872281,45.4648749],[9.1872363,45.4648709],[9.1871964,45.4648218],[9.1871565,45.4647886],[9.1872248,45.464741],[9.1872512,45.4647251],[9.1872674,45.4647169]]},{"osm":"way/435768743","outline":[[9.1870198,45.4648266],[9.1870507,45.4648444],[9.1870599,45.4648558],[9.1870735,45.4648726],[9.1870896,45.4648661],[9.1871848,45.4649827],[9.1872475,45.4649571],[9.1872838,45.4649423],[9.1873648,45.4649093],[9.1873739,45.4649207],[9.1874579,45.4650224],[9.1873383,45.4650704],[9.1873374,45.4650707],[9.1872175,45.4651188],[9.187214,45.4651144],[9.1871731,45.4650598],[9.1871304,45.4650766],[9.1871081,45.4650486],[9.1871388,45.4650364],[9.1870301,45.4648999],[9.1870173,45.4649009],[9.1869678,45.4648694],[9.1870198,45.4648266]]},{"osm":"way/435768745","outline":[[9.1871565,45.4647886],[9.1871964,45.4648218],[9.1872363,45.4648709],[9.1872281,45.4648749],[9.1872838,45.4649423],[9.1872475,45.4649571],[9.1871848,45.4649827],[9.1870896,45.4648661],[9.1870735,45.4648726],[9.1870599,45.4648558],[9.1871093,45.4648214],[9.1871565,45.4647886]]},{"osm":"relation/1227161","outline":[[9.1899175,45.4648568],[9.1898781,45.464857],[9.1898771,45.4647542],[9.1897943,45.464754],[9.1897927,45.4647918],[9.1897766,45.4647916],[9.1896225,45.4647901],[9.1896067,45.4647834],[9.1896022,45.4647831],[9.1892507,45.4647844],[9.1890432,45.4647852],[9.1888752,45.4647862],[9.1887818,45.4647857],[9.1886231,45.4647869],[9.1886223,45.464824],[9.1886237,45.4648631],[9.188626,45.4650895],[9.188646,45.4650895],[9.1891857,45.4650866],[9.1891851,45.4649451],[9.1891848,45.4649095],[9.1892096,45.4649098],[9.1892538,45.4649092],[9.1893067,45.4649102],[9.189331,45.4649101],[9.1893323,45.4649459],[9.1893332,45.4653288],[9.1893333,45.4653698],[9.1893344,45.4653483],[9.1893345,45.465544],[9.1897787,45.4655427],[9.1898305,45.4654815],[9.1899148,45.4654418],[9.1899175,45.4648568]]},{"osm":"relation/6462575","outline":[[9.1879358,45.4643743],[9.1879165,45.4643838],[9.1877783,45.4644519],[9.1877601,45.4644608],[9.1877523,45.4644545],[9.1877054,45.4644114],[9.1876869,45.4643924],[9.1876964,45.4643857],[9.1876153,45.4643319],[9.187685,45.4642906],[9.1878194,45.4643088],[9.1878387,45.4642963],[9.1879277,45.4642402],[9.1879274,45.4641964],[9.187927,45.464143],[9.1881374,45.4640115],[9.1883468,45.4638805],[9.1884232,45.4639398],[9.1884256,45.4641917],[9.1884282,45.4644576],[9.188271,45.4644591],[9.1882689,45.4644328],[9.1881628,45.4644344],[9.188176,45.4644515],[9.1880441,45.4645048],[9.1879358,45.4643743]]},{"osm":"relation/6462576","outline":[[9.1871076,45.4646425],[9.1870226,45.4647079],[9.1869831,45.4647383],[9.1867332,45.4649279],[9.1865494,45.4650597],[9.1865698,45.4650725],[9.1866107,45.4650981],[9.1866563,45.465131],[9.1866491,45.4651372],[9.1866934,45.4651733],[9.1867217,45.4651985],[9.1867286,45.4651954],[9.1867678,45.4652379],[9.1868027,45.4652862],[9.1871918,45.4651324],[9.1871855,45.4651239],[9.187214,45.4651144],[9.1871731,45.4650598],[9.1871304,45.4650766],[9.1871081,45.4650486],[9.1871388,45.4650364],[9.1870301,45.4648999],[9.1870173,45.4649009],[9.1869678,45.4648694],[9.1870198,45.4648266],[9.1870507,45.4648444],[9.1870599,45.4648558],[9.1871093,45.4648214],[9.1871565,45.4647886],[9.1872248,45.464741],[9.1872512,45.4647251],[9.1871479,45.4646263],[9.1871076,45.4646425]]}]};</script>
+<script>window.__CONTENT={"meta":{"status":"Test copy. It needs a proper fact check before any launch.","fact_trail":"Piazza Mercanti pages on introducingmilan.com, aviewoncities.com, mitosettembremusica.it, thetrainline.com, foresyteapp.com and aaa.com.","default":"en","order":["ragione","giureconsulti","osii","palatine"]},"en":{"label":"English","speech":"en-GB","notice":"","ui":{"title":"Via Mercanti walk","guide":"Guide me","guiding":"Guide is leading","look_left":"Look left","look_right":"Look right","reverse":"Reverse walk","story":"Story","close":"Close","flat":"Flat map","street":"3D street","more":"More","speak":"Read aloud","evening":"Evening light","rain":"Rain","tilt":"Turn phone to look","square_in":"Step into the square","square_out":"Back to the street","slow":"The 3D street is running slowly on this phone.","slow_yes":"Use the flat map","slow_no":"Keep 3D","no3d":"This phone cannot show the 3D street. Here is the flat map.","map":"Map of the walk","you":"You are here","to":"to","credit":"© OpenStreetMap contributors"},"side":{"left":"On your left","right":"On your right","left_far":"Set back on your left","right_far":"Set back on your right","ahead":"Ahead","behind":"Behind you"},"places":{"duomo":{"name":"Duomo","caption":"You're at the Duomo's north-west corner. This street is young for Milan. It was cut through the old market precinct in 1865, to join the Duomo and Cordusio."},"cordusio":{"name":"Piazza Cordusio","caption":"Piazza Cordusio. The walk ends here."}},"sights":{"ragione":{"name":"Palazzo della Ragione","caption":"Palazzo della Ragione. Milan's red-brick hall of justice, opened in 1233.","story":"Under the open arches, the city held a market every day. Upstairs, judges sat until the 1700s. The top storey came later, in 1773. Walk under the arches to reach the old Merchants' Square."},"giureconsulti":{"name":"Palazzo dei Giureconsulti","caption":"Palazzo dei Giureconsulti, ordered in 1561. Look up at the clock tower.","story":"Pope Pius IV, a Milanese, ordered this palace. Vincenzo Seregni designed it. It once housed the Chamber of Commerce. For years, Milan's working day ran by its clock."},"osii":{"name":"Loggia degli Osii","caption":"The Loggia degli Osii, from 1316, in black and white marble.","story":"Matteo Visconti, lord of Milan, had it built. Its balcony was the city's noticeboard. Laws and verdicts were called out from there."},"palatine":{"name":"Scuole Palatine","caption":"The Scuole Palatine, a Baroque front from 1645.","story":"Milan's top school taught here from the Middle Ages on."}}},"it":{"label":"Italiano","speech":"it-IT","notice":"machine-made, not checked","ui":{"title":"Passeggiata in Via Mercanti","guide":"Guidami","guiding":"La guida conduce","look_left":"Guarda a sinistra","look_right":"Guarda a destra","reverse":"Inverti percorso","story":"Storia","close":"Chiudi","flat":"Mappa piatta","street":"Strada 3D","more":"Altro","speak":"Leggi ad alta voce","evening":"Luce della sera","rain":"Pioggia","tilt":"Gira il telefono per guardare","square_in":"Entra nella piazza","square_out":"Torna in strada","slow":"La strada 3D è lenta su questo telefono.","slow_yes":"Usa la mappa piatta","slow_no":"Tieni il 3D","no3d":"Questo telefono non può mostrare la strada 3D. Ecco la mappa piatta.","map":"Mappa della passeggiata","you":"Sei qui","to":"a","credit":"© OpenStreetMap contributors"},"side":{"left":"Alla tua sinistra","right":"Alla tua destra","left_far":"Arretrato, alla tua sinistra","right_far":"Arretrato, alla tua destra","ahead":"Davanti a te","behind":"Dietro di te"},"places":{"duomo":{"name":"Duomo","caption":"Sei all'angolo nord-ovest del Duomo. Questa via è giovane per Milano. Fu aperta attraverso l'antico quartiere del mercato nel 1865, per unire il Duomo e il Cordusio."},"cordusio":{"name":"Piazza Cordusio","caption":"Piazza Cordusio. La passeggiata finisce qui."}},"sights":{"ragione":{"name":"Palazzo della Ragione","caption":"Palazzo della Ragione. Il palazzo di giustizia in mattoni rossi di Milano, aperto nel 1233.","story":"Sotto gli archi aperti, la città teneva mercato ogni giorno. Al piano di sopra, i giudici sedettero fino al Settecento. L'ultimo piano arrivò più tardi, nel 1773. Passa sotto gli archi per raggiungere l'antica Piazza dei Mercanti."},"giureconsulti":{"name":"Palazzo dei Giureconsulti","caption":"Palazzo dei Giureconsulti, ordinato nel 1561. Guarda in alto, verso la torre dell'orologio.","story":"Papa Pio IV, milanese, ordinò questo palazzo. Lo progettò Vincenzo Seregni. Un tempo ospitava la Camera di Commercio. Per anni, la giornata di lavoro di Milano seguì il suo orologio."},"osii":{"name":"Loggia degli Osii","caption":"La Loggia degli Osii, del 1316, in marmo bianco e nero.","story":"La fece costruire Matteo Visconti, signore di Milano. Il suo balcone era la bacheca della città. Da lì si proclamavano leggi e sentenze."},"palatine":{"name":"Scuole Palatine","caption":"Le Scuole Palatine, una facciata barocca del 1645.","story":"Qui insegnò la scuola più importante di Milano, dal Medioevo in poi."}}}};</script>
+<script>
+// ---- src/geo.js ----
+// Side maths. Shared by the page, the build scripts and the unit test.
+// Local frame: x = metres east, y = metres north. Left of travel = positive cross product.
+var Geo = (function () {
+  var R = 6371008.8;
+
+  function projector(lon0, lat0) {
+    var k = Math.cos((lat0 * Math.PI) / 180);
+    return function (c) {
+      return [((c[0] - lon0) * Math.PI * R * k) / 180, ((c[1] - lat0) * Math.PI * R) / 180];
+    };
+  }
+
+  function cumulative(path) {
+    var cum = [0];
+    for (var i = 1; i < path.length; i++)
+      cum.push(cum[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
+    return cum;
+  }
+
+  // Nearest point on segment ab to p.
+  function onSeg(p, a, b) {
+    var dx = b[0] - a[0], dy = b[1] - a[1];
+    var l2 = dx * dx + dy * dy;
+    var t = l2 ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    var q = [a[0] + t * dx, a[1] + t * dy];
+    return { q: q, t: t, d: Math.hypot(p[0] - q[0], p[1] - q[1]) };
+  }
+
+  // Nearest point on an open polyline to p. Returns distance d, point q, metres along s, segment index i.
+  function nearestOnLine(line, cum, p) {
+    var best = null;
+    for (var i = 0; i < line.length - 1; i++) {
+      var r = onSeg(p, line[i], line[i + 1]);
+      if (!best || r.d < best.d) best = { d: r.d, q: r.q, i: i, s: cum[i] + r.t * (cum[i + 1] - cum[i]) };
+    }
+    return best;
+  }
+
+  function pointAt(path, cum, s) {
+    s = Math.max(0, Math.min(cum[cum.length - 1], s));
+    var i = 0;
+    while (i < path.length - 2 && cum[i + 1] < s) i++;
+    var len = cum[i + 1] - cum[i] || 1, t = (s - cum[i]) / len;
+    var a = path[i], b = path[i + 1];
+    return { p: [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])], dir: [(b[0] - a[0]) / len, (b[1] - a[1]) / len], i: i };
+  }
+
+  function inside(poly, p) {
+    var c = false;
+    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      var a = poly[i], b = poly[j];
+      if (a[1] > p[1] !== b[1] > p[1] && p[0] < ((b[0] - a[0]) * (p[1] - a[1])) / (b[1] - a[1]) + a[0]) c = !c;
+    }
+    return c;
+  }
+
+  // Where is a closed outline relative to a walking path?
+  // Measures between the path and the NEAREST point of the outline.
+  // side: 'left' | 'right' | 'ahead' | 'behind' | 'on' (path touches or crosses the outline)
+  function locate(path, outline) {
+    var cum = cumulative(path), total = cum[cum.length - 1];
+    var ocum = cumulative(outline);
+    var best = null, i, r;
+    // Two segments that do not cross are nearest at an end point of one of them.
+    for (i = 0; i < outline.length; i++) {
+      r = nearestOnLine(path, cum, outline[i]);
+      if (!best || r.d < best.d) best = { d: r.d, s: r.s, q: outline[i], on: r.q };
+    }
+    for (i = 0; i < path.length; i++) {
+      r = nearestOnLine(outline, ocum, path[i]);
+      if (r.d < best.d) best = { d: r.d, s: cum[i], q: r.q, on: path[i] };
+    }
+    var s0 = Infinity, s1 = -Infinity;
+    for (i = 0; i < outline.length; i++) {
+      r = nearestOnLine(path, cum, outline[i]);
+      s0 = Math.min(s0, r.s); s1 = Math.max(s1, r.s);
+    }
+    var crosses = false, j;
+    for (i = 0; i < path.length; i++) if (inside(outline, path[i])) crosses = true;
+    // a path segment can also cut through an outline without any path point lying inside it
+    for (i = 0; i < path.length - 1 && !crosses; i++) for (j = 0; j < outline.length - 1 && !crosses; j++) {
+      var a = path[i], b = path[i + 1], c = outline[j], d = outline[j + 1];
+      var den = (b[0] - a[0]) * (d[1] - c[1]) - (b[1] - a[1]) * (d[0] - c[0]);
+      if (!den) continue;
+      var t = ((c[0] - a[0]) * (d[1] - c[1]) - (c[1] - a[1]) * (d[0] - c[0])) / den, u = ((c[0] - a[0]) * (b[1] - a[1]) - (c[1] - a[1]) * (b[0] - a[0])) / den;
+      if (t > 0 && t < 1 && u > 0 && u < 1) crosses = true;
+    }
+    var dir = pointAt(path, cum, best.s).dir;
+    var vx = best.q[0] - best.on[0], vy = best.q[1] - best.on[1];
+    var cross = dir[0] * vy - dir[1] * vx, dot = dir[0] * vx + dir[1] * vy;
+    var side;
+    if (crosses || best.d < 0.5) side = 'on';
+    else if (best.s >= total - 1e-6 && dot > Math.abs(cross)) side = 'ahead';
+    else if (best.s <= 1e-6 && -dot > Math.abs(cross)) side = 'behind';
+    else side = cross > 0 ? 'left' : 'right';
+    return { side: side, along: best.s, off: best.d, near: best.q, span: [s0, s1], total: total };
+  }
+
+  function reversed(path) { return path.slice().reverse(); }
+
+  return { projector: projector, cumulative: cumulative, onSeg: onSeg, nearestOnLine: nearestOnLine, pointAt: pointAt, inside: inside, locate: locate, reversed: reversed };
+})();
+if (typeof module !== 'undefined') module.exports = Geo;
+
+</script>
+<script>
+// ---- src/model.js ----
+// Walk model: where every sight is, for one walking direction. Pure maths, no drawing, no words.
+var Walk = (function () {
+  // Tuning numbers (metres).
+  var TUNE = {
+    setBack: 30, // further than this from the path = "set back"
+    radius: 12, // a sight's caption shows within this distance (along the walk) of its focus point
+    endZone: 12, // start / end captions show within this distance of the walk's ends
+  };
+
+  // geom = data/osm_geometry.json. reverse = walk from Cordusio to the Duomo.
+  function build(geom, reverse) {
+    var proj = Geo.projector(geom.path.line[0][0], geom.path.line[0][1]);
+    var path = geom.path.line.map(proj);
+    if (reverse) path = Geo.reversed(path);
+    var cum = Geo.cumulative(path), total = cum[cum.length - 1];
+    var m = { path: path, cum: cum, total: total, reverse: !!reverse, sights: [], places: [], byId: {}, proj: proj };
+
+    Object.keys(geom.sights).forEach(function (id) {
+      var outline = geom.sights[id].outline.map(proj);
+      var r = Geo.locate(path, outline);
+      var far = r.off > TUNE.setBack;
+      m.sights.push({
+        id: id, kind: 'sight', outline: outline, side: r.side, along: r.along, off: r.off, span: r.span, far: far, near: r.near,
+        // Where you stand to look at it. A front on the street: the middle of its span
+        // (its nearest point is ill-defined along a parallel wall). A set-back sight: the path point nearest to it.
+        focus: far ? r.along : (r.span[0] + r.span[1]) / 2,
+        key: r.side + (far ? '_far' : ''),
+      });
+    });
+    m.sights.sort(function (a, b) { return a.focus - b.focus; });
+
+    Object.keys(geom.backdrops).forEach(function (id) {
+      var outline = geom.backdrops[id].outline.map(proj);
+      var r = Geo.locate(path, outline);
+      var side = r.side === 'on' ? (r.along > total / 2 ? 'ahead' : 'behind') : r.side;
+      m.places.push({ id: id, kind: 'place', outline: outline, side: side, along: r.along, off: r.off, span: r.span, near: r.near, focus: r.along > total / 2 ? total : 0, key: side });
+    });
+    m.sights.concat(m.places).forEach(function (f) { m.byId[f.id] = f; });
+    // cue = the first point on the walk where this sight's caption shows. The guide pauses there.
+    m.sights.forEach(function (f) {
+      f.cue = f.focus;
+      for (var s = 0; s <= total; s += 0.25) if (captions(m, s).indexOf(f) >= 0) { f.cue = Math.min(total, s + 1); break; }
+    });
+    m.places.forEach(function (f) { f.cue = f.focus; });
+    return m;
+  }
+
+  // Caption lines to show at s metres along the walk. Left line first, then right, then start/end.
+  // At most one sight per side: the one whose focus is nearest.
+  function captions(m, s) {
+    var out = [];
+    ['left', 'right'].forEach(function (side) {
+      var best = null;
+      m.sights.forEach(function (f) {
+        var d = Math.abs(s - f.focus);
+        if (f.side === side && d <= TUNE.radius && (!best || d < Math.abs(s - best.focus))) best = f;
+      });
+      if (best) out.push(best);
+    });
+    m.places.forEach(function (f) { if (Math.abs(s - f.focus) <= TUNE.endZone) out.push(f); });
+    return out;
+  }
+
+  // Strip-map coordinates of a world point: a = metres along, l = metres off the path (+ = left).
+  function strip(m, p) {
+    var r = Geo.nearestOnLine(m.path, m.cum, p);
+    var dir = Geo.pointAt(m.path, m.cum, r.s).dir;
+    var cross = dir[0] * (p[1] - r.q[1]) - dir[1] * (p[0] - r.q[0]);
+    var a = r.s;
+    // beyond the ends, keep counting along the end direction
+    if (r.s <= 0 || r.s >= m.total) a += dir[0] * (p[0] - r.q[0]) + dir[1] * (p[1] - r.q[1]);
+    return { a: a, l: cross };
+  }
+
+  // Bearing of a world point from the walker at s: radians, + = to the left of the walking direction.
+  function bearing(m, s, p) {
+    var at = Geo.pointAt(m.path, m.cum, s);
+    var vx = p[0] - at.p[0], vy = p[1] - at.p[1];
+    return Math.atan2(at.dir[0] * vy - at.dir[1] * vx, at.dir[0] * vx + at.dir[1] * vy);
+  }
+
+  function centroid(o) {
+    var x = 0, y = 0, n = o.length - 1;
+    for (var i = 0; i < n; i++) { x += o[i][0]; y += o[i][1]; }
+    return [x / n, y / n];
+  }
+
+  return { TUNE: TUNE, build: build, captions: captions, strip: strip, bearing: bearing, centroid: centroid };
+})();
+if (typeof module !== 'undefined') module.exports = Walk;
+
+</script>
+<script>
+// ---- src/art.js ----
+/* Art: hand-drawn "travel sketchbook / pop-up book" building fronts on a 2D canvas.
+   Plain script, global `Art`. Work in metres (x from left, y up from the ground line). No text, no Math.random. */
+var Art = (function () {
+  'use strict';
+  var PAPER = [246, 238, 219], SEP = [59, 42, 26], PI = Math.PI, TAU = PI * 2;
+
+  function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(a) { return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function mix(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; }
+  function css(c, a) { return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + (a == null ? 1 : a) + ')'; }
+  function lt(c, k) { return mix(c, PAPER, k); }
+  function dk(c, k) { return mix(c, SEP, k); }
+  function rect(x0, y0, x1, y1) { return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; }
+  function ell(cx, cy, rx, ry, n) { var p = [], i; n = n || 24; for (i = 0; i < n; i++) p.push([cx + rx * Math.cos(TAU * i / n), cy + ry * Math.sin(TAU * i / n)]); return p; }
+  function dome(cx, cy, rx, ry, n) { var p = [], i; n = n || 16; for (i = 0; i <= n; i++) p.push([cx + rx * Math.cos(PI * i / n), cy + ry * Math.sin(PI * i / n)]); return p; }
+  // opening: from (x0,yb) up and over to (x1,yb); spring height sp; pointed = gothic two-centre arch
+  function arch(x0, x1, yb, sp, pt) {
+    var p = [[x0, yb]], w = x1 - x0, n = 10, i, a, cx = (x0 + x1) / 2;
+    if (pt) {
+      for (i = 0; i <= n; i++) { a = PI - (PI / 3) * i / n; p.push([x1 + w * Math.cos(a), sp + w * Math.sin(a)]); }
+      for (i = 1; i <= n; i++) { a = (PI / 3) * (1 - i / n); p.push([x0 + w * Math.cos(a), sp + w * Math.sin(a)]); }
+    } else {
+      p.push([x0, sp]);
+      for (i = 1; i < 2 * n; i++) { a = PI * (1 - i / (2 * n)); p.push([cx + w / 2 * Math.cos(a), sp + w / 2 * Math.sin(a)]); }
+      p.push([x1, sp]);
+    }
+    p.push([x1, yb]); return p;
+  }
+
+  // ---------- painter: all drawing helpers for one draw call ----------
+  function mk(ctx, w, h, o, kind, W, pal) {
+    var s = w / W, r = rng(((o.seed | 0) * 2654435761) ^ hash(kind) ^ (((o.variant | 0) + 1) * 40503)),
+      lw = Math.max(1.6, s * 0.055), P = { W: W, H: h / s, s: s, r: r, lt: lt, dk: dk, sil: [] };
+    function X(x) { return x * s; }
+    function Y(y) { return h - y * s; }
+    function tint(c) { return pal ? mix(c, PAPER, pal) : c; }
+    function trace(polys, jit) {
+      ctx.beginPath();
+      polys.forEach(function (p) {
+        p.forEach(function (q, i) {
+          var x = X(q[0]), y = Y(q[1]);
+          if (jit) { x += (r() - .5) * jit; y += (r() - .5) * jit; }
+          if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+        });
+        ctx.closePath();
+      });
+    }
+    function bbox(polys) {
+      var b = [1e9, 1e9, -1e9, -1e9];
+      polys.forEach(function (p) { p.forEach(function (q) { b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[0]); b[3] = Math.max(b[3], q[1]); }); });
+      return b;
+    }
+    // hand-wobbled copy of a polyline in px: random-walk offsets, ~every 18px along long edges
+    function wob(pts, closed) {
+      var out = [], dx = 0, dy = 0, amp = lw * 1.5, n = pts.length, m = closed ? n : n - 1, i, j, a, b, k, t, L, step = Math.max(18, s * .9);
+      for (i = 0; i < m; i++) {
+        a = pts[i]; b = pts[(i + 1) % n]; L = Math.hypot(b[0] - a[0], b[1] - a[1]) * s; k = Math.max(1, Math.ceil(L / step));
+        for (j = 0; j < k; j++) {
+          t = j / k; dx = dx * .72 + (r() - .5) * amp; dy = dy * .72 + (r() - .5) * amp;
+          out.push([X(a[0] + (b[0] - a[0]) * t) + dx, Y(a[1] + (b[1] - a[1]) * t) + dy]);
+        }
+      }
+      if (closed) out.push(out[0].slice()); else { dx = dx * .72 + (r() - .5) * amp; dy = dy * .72 + (r() - .5) * amp; out.push([X(pts[n - 1][0]) + dx, Y(pts[n - 1][1]) + dy]); }
+      return out;
+    }
+    // sepia ink stroke
+    P.ink = function (pts, closed, m, a) {
+      var q = wob(pts, closed), i;
+      ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]);
+      for (i = 1; i < q.length; i++) ctx.lineTo(q[i][0], q[i][1]);
+      ctx.lineWidth = lw * (m || 1) * (.85 + r() * .3); ctx.lineCap = ctx.lineJoin = 'round';
+      ctx.strokeStyle = css(SEP, (a == null ? .9 : a) * (1 - pal * .7)); ctx.globalAlpha = 1; ctx.stroke();
+    };
+    P.line = function (x0, y0, x1, y1, m, a) { P.ink([[x0, y0], [x1, y1]], false, m, a); };
+    // flat watercolour wash: solid fill + a few translucent tone blotches + darker pooled edge, clipped to the shape
+    P.wash = function (polys, col, op) {
+      op = op || {};
+      var c = op.raw ? col : tint(col), b = bbox(polys), bw = b[2] - b[0], bh = b[3] - b[1], i, nb = op.n == null ? 3 : op.n;
+      ctx.save(); trace(polys); ctx.globalAlpha = op.a == null ? 1 : op.a; ctx.fillStyle = css(c); ctx.fill('evenodd');
+      if (!nb && op.e === 0) { ctx.restore(); return; } // plain fill: skip the (costly) clip
+      ctx.clip('evenodd');
+      for (i = 0; i < nb; i++) {
+        ctx.globalAlpha = .14; ctx.fillStyle = css(i % 2 ? lt(c, .4) : dk(c, .2)); ctx.beginPath();
+        ctx.ellipse(X(b[0] + (.15 + r() * .7) * bw), Y(b[1] + (.15 + r() * .7) * bh), Math.max(2, X(bw * (.2 + r() * .35))), Math.max(2, X(bh * (.2 + r() * .35))), r() * PI, 0, TAU); ctx.fill();
+      }
+      if (op.e !== 0) { trace(polys); ctx.globalAlpha = .22; ctx.strokeStyle = css(dk(c, .35)); ctx.lineWidth = lw * 1.8; ctx.stroke(); }
+      ctx.restore();
+    };
+    // wash + ink outline in one go (for small shapes)
+    P.flat = function (polys, col, a, m) { P.wash(polys, col, { n: 0, e: 0, a: a }); polys.forEach(function (p) { P.ink(p, true, m || .6, .85); }); };
+    P.shade = function (polys, a) { ctx.save(); trace(polys); ctx.fillStyle = css(SEP, a); ctx.fill('evenodd'); ctx.restore(); };
+    P.dark = function (polys, a) { P.wash(polys, [58, 44, 34], { raw: true, a: a == null ? .8 : a, n: 0, e: 0 }); };
+    // lit back wall inside an arched opening, so dark openings are not a flat black blob
+    P.depth = function (x0, x1, yb, sp, pt) { var m = (x1 - x0) * .12; P.wash([arch(x0 + m, x1 - m, yb + .5, sp - .2, pt)], [104, 84, 66], { raw: true, a: .5, n: 0, e: 0 }); };
+    P.clip = function (polys, fn) { ctx.save(); trace(polys); ctx.clip('evenodd'); fn(); ctx.restore(); };
+    P.mark = function (poly, col, a) { ctx.save(); trace([poly]); ctx.globalAlpha = a; ctx.fillStyle = css(col); ctx.fill(); ctx.restore(); };
+    // horizontal brick/stone courses (broken dashes) plus a few tonal brick marks
+    P.courses = function (x0, y0, x1, y1, pitch, col, a, marks) {
+      var y, x, len, i, bx, by;
+      for (y = y0 + pitch / 2; y < y1; y += pitch) for (x = x0 + r() * 2; x < x1;) { len = 2 + r() * 6; P.line(x, y, Math.min(x + len, x1), y, .4, a); x += len + .3 + r() * 1.5; }
+      for (i = 0; i < (marks || 0); i++) { bx = x0 + r() * (x1 - x0 - .6); by = y0 + r() * (y1 - y0 - .3); P.mark(rect(bx, by, bx + .5, by + .22), r() < .5 ? dk(col, .5) : lt(col, .5), .16); }
+    };
+    P.dentils = function (x0, x1, y0, y1, pitch) { for (var x = x0 + pitch / 2; x < x1; x += pitch) P.line(x, y0, x, y1, .35, .55); };
+    P.band = function (x0, y0, x1, y1, col, m) { P.wash([rect(x0, y0, x1, y1)], col, { n: 1 }); P.line(x0, y1, x1, y1, m || .8); P.line(x0, y0, x1, y0, (m || .8) * .7, .6); };
+    P.steps = function (y1, n, col, W2) { P.wash([rect(0, 0, W2 || W, y1)], lt(col, .15), { n: 1 }); for (var k = 1; k < n; k++) P.line(0, y1 * k / n, W2 || W, y1 * k / n, .45, .55); };
+    P.statue = function (cx, y0, hh, col) {
+      P.flat([[[cx - hh * .17, y0], [cx + hh * .17, y0], [cx + hh * .1, y0 + hh * .72], [cx + hh * .2, y0 + hh * .78], [cx - hh * .2, y0 + hh * .78], [cx - hh * .1, y0 + hh * .72]]], col, .95, .5);
+      P.flat([ell(cx, y0 + hh * .88, hh * .07, hh * .08, 10)], col, .95, .5);
+    };
+    P.shield = function (cx, y0, ww, hh, col) { P.flat([[[cx - ww / 2, y0 + hh], [cx + ww / 2, y0 + hh], [cx + ww / 2, y0 + hh * .4], [cx, y0], [cx - ww / 2, y0 + hh * .4]]], col, .95, .45); };
+    // round arch with voussoirs alternating two colours
+    P.ring = function (cx, sp, rr, t, c1, c2, n) {
+      for (var k = 0; k < n; k++) {
+        var a0 = PI * (1 - k / n), a1 = PI * (1 - (k + 1) / n);
+        P.flat([[[cx + rr * Math.cos(a0), sp + rr * Math.sin(a0)], [cx + (rr + t) * Math.cos(a0), sp + (rr + t) * Math.sin(a0)], [cx + (rr + t) * Math.cos(a1), sp + (rr + t) * Math.sin(a1)], [cx + rr * Math.cos(a1), sp + rr * Math.sin(a1)]]], k % 2 ? c2 : c1, 1, .45);
+      }
+    };
+    // finish: cut-paper rim just inside the silhouette, then the ink outline
+    P.done = function () {
+      var rw = Math.max(2, s * .11);
+      ctx.save(); ctx.globalCompositeOperation = 'source-atop'; ctx.lineJoin = 'round'; trace(P.sil);
+      ctx.strokeStyle = css(SEP, .06); ctx.lineWidth = rw * 7; ctx.stroke();
+      ctx.lineWidth = rw * 4.5; ctx.stroke();
+      ctx.strokeStyle = css(PAPER, .95); ctx.lineWidth = rw * 2; ctx.stroke();
+      ctx.restore();
+      P.sil.forEach(function (p) { P.ink(p, true, 1.25, .95); });
+    };
+    return P;
+  }
+
+  // ---------- Palazzo della Ragione: brick hall, open arcade (transparent), trifore, 1773 oval attic ----------
+  function ragione(P) {
+    var W = P.W, wash = P.wash, ink = P.ink, line = P.line, i, k, n = 7, end = 1.7, pitch = (W - 2 * end) / n, op = pitch - 2.3, rr = op / 2, yA = .8, spr = 4.9, holes = [], x0, x1, pt, sp,
+      STONE = [222, 205, 168], BRICK = [188, 100, 72], TERRA = [162, 84, 58], MARB = [241, 232, 208], PLAS = [233, 219, 186], ROOF = [178, 98, 66];
+    for (i = 0; i < n; i++) {
+      x0 = end + i * pitch + 1.15; x1 = x0 + op; pt = (i === 0 || i === n - 1); sp = pt ? spr + rr - op * .866 : spr;
+      holes.push(arch(x0, x1, yA, sp, pt));
+    }
+    wash([rect(0, -1, W, 7.8)].concat(holes), STONE, { n: 5 });
+    holes.forEach(function (hp, i) {
+      var x0 = hp[0][0], x1 = hp[hp.length - 1][0], pt = (i === 0 || i === n - 1), sp = pt ? spr + rr - op * .866 : spr;
+      if (pt) wash([arch(x0 - .5, x1 + .5, yA, sp, true), hp], BRICK, { n: 0, e: 0 });
+      else P.ring((x0 + x1) / 2, sp, rr, .5, BRICK, MARB, 9);
+      P.shade([rect(x1 + .15, yA, x1 + .6, sp)], .1);
+      ink(hp, true, 1, .9);
+    });
+    P.shade([rect(0, 7.1, W, 7.8)], .1);
+    P.steps(yA, 5, STONE);
+    P.band(0, 7.8, W, 8.35, lt(STONE, .3), .9);
+    // brick hall
+    wash([rect(0, 8.35, W, 16.8)], BRICK, { n: 5 });
+    P.courses(0, 8.35, W, 16.8, .55, dk(BRICK, .4), .35, 70);
+    // five trifore
+    for (k = 0; k < 5; k++) {
+      var cx = W * (k + .5) / 5, tw = 3.6, y0 = 10.4, sp2 = 13.4, ow = (tw - .6) / 3, xa = cx - tw / 2;
+      wash([arch(cx - tw / 2 - .55, cx + tw / 2 + .55, y0 - .25, sp2, false)], TERRA, { n: 1, e: 0 });
+      ink(arch(cx - tw / 2 - .55, cx + tw / 2 + .55, y0 - .25, sp2, false), false, .8);
+      wash([arch(xa, cx + tw / 2, y0, sp2, false)], lt(STONE, .1), { n: 0, e: 0 });
+      for (i = 0; i < 3; i++) {
+        var a0 = xa + i * (ow + .3);
+        P.dark([arch(a0, a0 + ow, y0, 11.9, false)], .85);
+        ink(arch(a0, a0 + ow, y0, 11.9, false), false, .6, .8);
+      }
+      P.flat([ell(cx, 13.9, .4, .4, 10)], [70, 52, 40], .8, .5);
+      for (i = 0; i < 2; i++) P.flat([rect(xa + (i + 1) * ow + i * .3 + .02, y0, xa + (i + 1) * ow + i * .3 + .28, 11.9)], MARB, 1, .4);
+      P.flat([rect(cx - tw / 2 - .6, y0 - .55, cx + tw / 2 + .6, y0 - .25)], lt(STONE, .2), 1, .5);
+    }
+    // Oldrado niche
+    var nx = W * .4;
+    wash([arch(nx - 1.1, nx + 1.1, 10, 12.2, false)], lt(STONE, .1), { n: 0 });
+    P.dark([arch(nx - .8, nx + .8, 10.3, 12.2, false)], .7);
+    P.flat([ell(nx, 11.1, .5, .25, 10)], MARB, 1, .4); P.flat([rect(nx - .1, 11.2, nx + .1, 11.8)], MARB, 1, .4); P.flat([ell(nx, 11.95, .12, .12, 8)], MARB, 1, .4);
+    ink(arch(nx - 1.1, nx + 1.1, 10, 12.2, false), false, .7);
+    P.band(0, 16.8, W, 17.5, lt(STONE, .25), .9); P.dentils(0, W, 16.8, 17.1, .7);
+    // 1773 attic with oval windows
+    wash([rect(0, 17.5, W, 22.2)], PLAS, { n: 3 });
+    for (k = 0; k < 9; k++) {
+      var ox = W * (k + .5) / 9;
+      wash([ell(ox, 19.8, 1.75, 1.35)], lt(STONE, .35), { n: 0, e: 0 }); ink(ell(ox, 19.8, 1.75, 1.35), true, .7);
+      P.dark([ell(ox, 19.8, 1.4, 1.02)], .85); ink(ell(ox, 19.8, 1.4, 1.02), true, .7);
+      line(ox, 18.8, ox, 20.8, .35, .55); line(ox - 1.4, 19.8, ox + 1.4, 19.8, .35, .55);
+      P.flat([rect(ox - .25, 21.1, ox + .25, 21.5)], lt(STONE, .3), 1, .4);
+    }
+    P.band(0, 22.2, W, 22.95, lt(STONE, .2), .9); P.dentils(0, W, 22.2, 22.55, .7);
+    wash([[[0, 22.95], [1.1, 24.3], [W - 1.1, 24.3], [W, 22.95]]], ROOF, { n: 2 });
+    for (k = 0; k < 3; k++) line(.5 + k * .3, 23.2 + k * .45, W - .5 - k * .3, 23.2 + k * .45, .35, .5);
+    P.sil.push([[0, -1], [0, 22.95], [1.1, 24.3], [W - 1.1, 24.3], [W, 22.95], [W, -1]]);
+    holes.forEach(function (hp) { P.sil.push(hp); });
+  }
+
+  // ---------- Palazzo dei Giureconsulti: pale stone arcade on paired columns, clock tower ----------
+  function giure(P, o) {
+    var W = P.W, wash = P.wash, ink = P.ink, line = P.line, i, b, xc = (o.towerAt == null ? .6 : o.towerAt) * W, tw = (o.towerW == null ? .075 : o.towerW) * W,
+      STONE = [229, 216, 182], PLAS = [232, 219, 186], yA = .7, holes = [], bnds = [], bays = [], L0 = 1.25, R1 = W - 1.25, crown = 6.5;
+    function bn(a, c) { var m = Math.max(1, Math.round((c - a) / 6.4)), p = (c - a) / m, res = [], j; for (j = 0; j <= m; j++) res.push(a + j * p); return res; }
+    var bl = bn(L0, xc), br = bn(xc, R1); bnds = bl.concat(br.slice(1));
+    for (i = 0; i + 1 < bnds.length; i++) {
+      var x0 = bnds[i] + 1.25, x1 = bnds[i + 1] - 1.25; holes.push(arch(x0, x1, yA, crown - (x1 - x0) / 2, false)); bays.push([x0, x1, crown - (x1 - x0) / 2]);
+    }
+    wash([rect(0, -1, W, 7.4)].concat(holes), STONE, { n: 6 });
+    holes.forEach(function (hp, i) {
+      P.dark([hp], .8); P.depth(bays[i][0], bays[i][1], yA, bays[i][2], false);
+      wash([arch(bays[i][0] - .42, bays[i][1] + .42, yA, bays[i][2], false), hp], lt(STONE, .3), { n: 0, e: 0 });
+      ink(hp, true, 1, .9);
+      P.shade([rect(bays[i][0], yA, bays[i][0] + .5, bays[i][2])], .1);
+    });
+    bnds.forEach(function (bx) {
+      [-.65, .65].forEach(function (d) {
+        var c = bx + d; if (c < -.3 || c > W + .3) return;
+        P.flat([rect(c - .4, yA + .3, c + .4, 4.5)], lt(STONE, .45), 1, .6);
+        line(c - .12, yA + .4, c - .12, 4.4, .3, .4);
+        P.flat([rect(c - .55, 4.5, c + .55, 4.85)], lt(STONE, .3), 1, .6); P.flat([rect(c - .5, yA, c + .5, yA + .3)], lt(STONE, .3), 1, .6);
+      });
+    });
+    P.steps(yA, 3, STONE);
+    P.band(0, 7.4, W, 8.2, lt(STONE, .25), .9);
+    wash([rect(0, 8.2, W, 14.6)], PLAS, { n: 6 });
+    bays.forEach(function (bay, i) {
+      var cx = (bay[0] + bay[1]) / 2, tri = i % 2 === 0;
+      P.flat([rect(cx - 1.05, 8.7, cx + 1.05, 13)], lt(STONE, .35), 1, .6);
+      P.dark([rect(cx - .75, 9.1, cx + .75, 12.6)], .85); line(cx, 9.1, cx, 12.6, .3, .5); line(cx - .75, 11, cx + .75, 11, .3, .5);
+      P.flat(tri ? [[[cx - 1.25, 13], [cx, 14.05], [cx + 1.25, 13]]] : [dome(cx, 13, 1.2, .85, 8).concat([[cx - 1.2, 13]])], lt(STONE, .3), 1, .55);
+      P.flat([rect(cx - 1.2, 8.5, cx + 1.2, 8.8)], lt(STONE, .3), 1, .5);
+    });
+    bnds.forEach(function (bx) { P.flat([rect(bx - .3, 8.2, bx + .3, 14.6)], lt(STONE, .35), 1, .5); });
+    P.band(0, 14.6, W, 15.5, lt(STONE, .25), .9); P.dentils(0, W, 14.6, 14.95, .8);
+    P.flat([rect(0, 15.5, W, 16.1)], lt(STONE, .3), 1, .6);
+    for (var bxp = .45; bxp < W; bxp += .9) line(bxp, 15.55, bxp, 16.05, .35, .6);
+    wash([[[0, 16.1], [1.2, 17], [W - 1.2, 17], [W, 16.1]]], [186, 108, 74], { n: 1 });
+    // clock tower: shaft, belfry, cornice, slate dome with lantern
+    var hw1 = tw / 2, hw2 = hw1 * .84, hw3 = hw1 * .98, cy = 22.2, R = Math.min(1.7, tw * .3), d = dome(0, 33.8, tw * .36, 2.9, 12),
+      dp = d.map(function (p) { return [xc + p[0], p[1]]; }), SLATE = [150, 160, 146];
+    wash([rect(xc - hw1, 17, xc + hw1, 28)], PLAS, { n: 3 });
+    wash([rect(xc - hw2, 28, xc + hw2, 33)], lt(PLAS, .1), { n: 1 });
+    P.flat([rect(xc - hw3, 33, xc + hw3, 33.8)], lt(STONE, .3), 1, .8);
+    for (i = 0; i < 2; i++) line(xc - hw1 + .45 + i * (tw - .9), 17, xc - hw1 + .45 + i * (tw - .9), 28, .5, .55);
+    P.flat([rect(xc - hw1, 27.5, xc + hw1, 28)], lt(STONE, .3), 1, .7);
+    P.dark([arch(xc - .8, xc + .8, 29, 30.7, false)], .85); ink(arch(xc - .8, xc + .8, 29, 30.7, false), false, .7);
+    P.dark([arch(xc - .5, xc + .5, 17.8, 19.3, false)], .8); ink(arch(xc - .5, xc + .5, 17.8, 19.3, false), false, .7);
+    P.flat([ell(xc, cy, R + .4, R + .4, 28)], lt(STONE, .25), 1, .8);
+    P.flat([ell(xc, cy, R, R, 28)], [246, 240, 222], 1, .8);
+    for (i = 0; i < 12; i++) { var an = TAU * i / 12, r0 = i % 3 ? .82 : .7; line(xc + R * r0 * Math.sin(an), cy + R * r0 * Math.cos(an), xc + R * .94 * Math.sin(an), cy + R * .94 * Math.cos(an), i % 3 ? .35 : .6, .85); }
+    line(xc, cy, xc + R * .5 * Math.sin(TAU / 6), cy + R * .5 * Math.cos(TAU / 6), .8, .95);
+    line(xc, cy, xc - R * .78 * Math.sin(TAU / 6), cy + R * .78 * Math.cos(TAU / 6), .6, .95);
+    wash([dp], SLATE, { n: 2 }); ink(dp, true, .8);
+    P.flat([rect(xc - .45, 36.7, xc + .45, 38.2)], PLAS, 1, .55); P.flat([[[xc - .55, 38.2], [xc, 40.4], [xc + .55, 38.2]]], SLATE, 1, .55); line(xc, 40.4, xc, 41.4, .5, .9);
+    P.shade([rect(xc + hw1 - .5, 17.5, xc + hw1, 27.5)], .07);
+    // silhouette: body and tower as one outline
+    var sil = [[0, -1], [0, 16.1], [1.2, 17], [xc - hw1, 17], [xc - hw1, 28], [xc - hw2, 28], [xc - hw2, 33], [xc - hw3, 33], [xc - hw3, 33.8]];
+    for (i = d.length - 1; i > 6; i--) sil.push([xc + d[i][0], d[i][1]]);
+    sil.push([xc - .45, 36.7], [xc - .45, 38.2], [xc - .55, 38.2], [xc, 40.4], [xc + .55, 38.2], [xc + .45, 38.2], [xc + .45, 36.7]);
+    for (i = 5; i >= 0; i--) sil.push([xc + d[i][0], d[i][1]]);
+    sil.push([xc + hw3, 33.8], [xc + hw3, 33], [xc + hw2, 33], [xc + hw2, 28], [xc + hw1, 28], [xc + hw1, 17], [W - 1.2, 17], [W, 16.1], [W, -1]);
+    P.sil.push(sil);
+  }
+
+  // ---------- Loggia degli Osii: black/white marble bands, two loggias, parlera balcony, statue row ----------
+  function osii(P) {
+    var W = P.W, wash = P.wash, ink = P.ink, line = P.line, i, k, WH = [243, 237, 223], BL = [72, 62, 54], holes = [], up = [], cxs = [W / 6, W / 2, W * 5 / 6], mid = W / 2;
+    cxs.forEach(function (cx) { holes.push(arch(cx - 2.2, cx + 2.2, .35, 3.1, false)); up.push(arch(cx - 1.9, cx + 1.9, 7.6, 9.4, false)); });
+    var body = [rect(0, -1, W, 12.2)].concat(holes, up);
+    wash(body, WH, { n: 3 });
+    P.clip(body, function () { for (var y = -.2; y < 12.2; y += .9) P.mark(rect(0, y, W, y + .45), BL, .88); });
+    // body rect between top of ground arches and the statue storey gets the same stripes; add outlines
+    holes.concat(up).forEach(function (hp) { P.dark([hp], .8); ink(hp, true, 1, .9); });
+    cxs.forEach(function (cx) { P.depth(cx - 2.2, cx + 2.2, .35, 3.1, false); P.depth(cx - 1.9, cx + 1.9, 7.6, 9.4, false); });
+    cxs.forEach(function (cx) {
+      P.ring(cx, 3.1, 2.2, .4, WH, BL, 9);
+      P.ring(cx, 9.4, 1.9, .35, WH, BL, 7);
+      // slender columns in the upper loggia (colonnettes at each side)
+      P.flat([rect(cx - 2.1, 7.6, cx - 1.9, 9.4)], WH, 1, .4); P.flat([rect(cx + 1.9, 7.6, cx + 2.1, 9.4)], WH, 1, .4);
+      P.flat([rect(cx - 1.9, 7.6, cx + 1.9, 7.75)], lt(BL, .2), .6, .3);
+    });
+    // parapet with heraldic shields
+    wash([rect(0, 6.5, W, 7.6)], lt(WH, .1), { n: 1, e: 0 }); line(0, 6.5, 0 + W, 6.5, .9); line(0, 7.6, W, 7.6, .9);
+    for (k = 0; k < 14; k++) { var sx = W * (k + .5) / 14; if (Math.abs(sx - mid) > 2.4) P.shield(sx, 6.65, .65, .75, k % 2 ? BL : [172, 62, 52]); }
+    // parlera balcony
+    P.flat([[[mid - 2.1, 7.6], [mid - 1.6, 5.7], [mid + 1.6, 5.7], [mid + 2.1, 7.6]]], lt(WH, .1), 1, .7);
+    P.flat([rect(mid - 2.2, 7.6, mid + 2.2, 7.95)], lt(BL, .25), 1, .8);
+    P.flat([rect(mid - 1.7, 5.9, mid + 1.7, 7.6)], WH, 1, .7);
+    // eagle (wings, body, head) flanked by two serpent curves
+    P.flat([[[mid - .15, 6.5], [mid - 1.2, 7.2], [mid - 1.35, 6.85], [mid - 1.0, 6.7], [mid - 1.2, 6.35], [mid - .7, 6.3], [mid - .2, 6.1]], [[mid + .15, 6.5], [mid + 1.2, 7.2], [mid + 1.35, 6.85], [mid + 1.0, 6.7], [mid + 1.2, 6.35], [mid + .7, 6.3], [mid + .2, 6.1]]], BL, .95, .5);
+    P.flat([ell(mid, 6.55, .28, .5, 10), ell(mid, 7.2, .17, .17, 8)], BL, .95, .5);
+    P.ink([[mid - 1.55, 6.1], [mid - 1.4, 6.6], [mid - 1.55, 7.0], [mid - 1.4, 7.3]], false, .6, .8); P.ink([[mid + 1.55, 6.1], [mid + 1.4, 6.6], [mid + 1.55, 7.0], [mid + 1.4, 7.3]], false, .6, .8);
+    P.shade([rect(mid - 1.6, 5.3, mid + 1.6, 5.7)], .08);
+    P.band(0, 11.7, W, 12.2, lt(WH, .05), .9);
+    // top storey: row of pointed niches with statues
+    wash([rect(0, 12.2, W, 15.2)], WH, { n: 2 });
+    P.clip([rect(0, 12.2, W, 15.2)], function () { for (var y = 12.2; y < 15.2; y += .9) P.mark(rect(0, y, W, y + .45), BL, .88); });
+    for (k = 0; k < 5; k++) {
+      var nx = W * (k + .5) / 5;
+      wash([arch(nx - .95, nx + .95, 12.55, 13.8, true)], lt(WH, .15), { n: 0, e: 0 });
+      P.dark([arch(nx - .75, nx + .75, 12.7, 13.75, true)], .7);
+      ink(arch(nx - .95, nx + .95, 12.55, 13.8, true), false, .8);
+      P.statue(nx, 12.7, 2.0, lt(WH, .1));
+    }
+    P.band(0, 15.2, W, 15.95, lt(WH, .05), 1); P.dentils(0, W, 15.2, 15.5, .6);
+    P.sil.push([[0, -1], [0, 15.95], [W, 15.95], [W, -1]]);
+    holes.forEach(function () { });
+  }
+
+  // ---------- Scuole Palatine: serliana arcade on paired Tuscan columns, ornate upper floor ----------
+  function palatine(P) {
+    var W = P.W, wash = P.wash, ink = P.ink, line = P.line, i, STONE = [228, 210, 168], DEEP = [214, 190, 142], yA = 1.2, holes = [], bnd = [], pitch = (W - 3.8) / 4, sp = 5.5, i0;
+    for (i = 0; i <= 4; i++) bnd.push(1.9 + i * pitch);
+    for (i = 0; i < 4; i++) holes.push(arch(bnd[i] + 1.2, bnd[i + 1] - 1.2, yA, sp, false));
+    wash([rect(0, -1, W, 8)].concat(holes), STONE, { n: 4 });
+    holes.forEach(function (hp, i) {
+      P.dark([hp], .8); P.depth(bnd[i] + 1.2, bnd[i + 1] - 1.2, yA, sp, false); wash([arch(bnd[i] + .8, bnd[i + 1] - .8, yA, sp, false), hp], lt(STONE, .3), { n: 0, e: 0 }); ink(hp, true, 1, .9);
+      P.flat([ell(bnd[i] + 1.5, 7, .25, .45, 8)], DEEP, .8, .4); P.flat([ell(bnd[i + 1] - 1.5, 7, .25, .45, 8)], DEEP, .8, .4);
+    });
+    bnd.forEach(function (bx) {
+      [-.6, .6].forEach(function (d) {
+        P.flat([rect(bx + d - .38, yA + .6, bx + d + .38, sp)], lt(STONE, .45), 1, .6); line(bx + d - .1, yA + .7, bx + d - .1, sp - .1, .3, .4);
+        P.flat([rect(bx + d - .55, sp, bx + d + .55, sp + .35)], lt(STONE, .3), 1, .6); P.flat([rect(bx + d - .55, yA, bx + d + .55, yA + .6)], lt(STONE, .3), 1, .6);
+      });
+    });
+    P.steps(yA, 6, STONE);
+    P.band(0, 8, W, 9.4, lt(STONE, .2), .9);
+    for (i = 0; i < 4; i++) { var rx = (bnd[i] + bnd[i + 1]) / 2; P.flat([ell(rx, 8.7, .62, .62, 14)], lt(STONE, .35), 1, .6); P.flat([ell(rx, 8.7, .42, .46, 12)], DEEP, 1, .4); P.flat([ell(rx, 8.62, .16, .2, 8)], lt(STONE, .4), 1, .4); }
+    wash([rect(0, 9.4, W, 16)], lt(STONE, .05), { n: 4 });
+    for (i = 0; i <= 4; i++) {
+      var off = i === 2 ? 1.25 : .6;
+      [-1, 1].forEach(function (sg) {
+        var c = bnd[i] + sg * off; P.flat([rect(c - .38, 9.6, c + .38, 15.5)], lt(STONE, .4), 1, .55);
+        P.flat([ell(c, 15.1, .3, .3, 8)], lt(STONE, .4), 1, .45); P.flat([rect(c - .5, 15.5, c + .5, 15.8)], lt(STONE, .3), 1, .55);
+      });
+    }
+    for (i = 0; i < 4; i++) {
+      var cx = (bnd[i] + bnd[i + 1]) / 2;
+      P.flat([rect(cx - 1.05, 10.3, cx + 1.05, 13.5)], lt(STONE, .35), 1, .6);
+      P.dark([rect(cx - .75, 10.7, cx + .75, 13.2)], .85); line(cx, 10.7, cx, 13.2, .3, .5);
+      P.flat([[[cx - 1.3, 13.5], [cx, 14.9], [cx + 1.3, 13.5]]], lt(STONE, .3), 1, .6);
+      P.flat([[[cx - .8, 13.5], [cx - .6, 14.4], [cx - .1, 13.9], [cx + .1, 13.9], [cx + .6, 14.4], [cx + .8, 13.5]]], DEEP, .8, .4);
+      P.shield(cx, 13.7, .5, .55, [172, 62, 52]);
+    }
+    var mx = W / 2;
+    wash([arch(mx - 1, mx + 1, 10.1, 12.6, false)], lt(STONE, .35), { n: 0, e: 0 }); ink(arch(mx - 1, mx + 1, 10.1, 12.6, false), false, .7);
+    P.dark([arch(mx - .75, mx + .75, 10.3, 12.6, false)], .6); P.statue(mx, 10.4, 2.6, lt(STONE, .35));
+    P.band(0, 16, W, 17, lt(STONE, .2), 1); P.dentils(0, W, 16, 16.45, .6);
+    P.flat([rect(0, 17, W, 17.6)], lt(STONE, .3), 1, .6); for (var bxp = .4; bxp < W; bxp += .8) line(bxp, 17.05, bxp, 17.55, .35, .6);
+    wash([[[0, 17.6], [1, 18.6], [W - 1, 18.6], [W, 17.6]]], [186, 108, 74], { n: 1 });
+    P.sil.push([[0, -1], [0, 17.6], [1, 18.6], [W - 1, 18.6], [W, 17.6], [W, -1]]);
+  }
+
+  // ---------- plain Milan street front ----------
+  function filler(P, o) {
+    var W = P.W, r = P.r, wash = P.wash, line = P.line, i, f, floors = 4 + Math.floor(r() * 3), gh = 4.6, fh = 3.35, top = gh + (floors - 1) * fh,
+      pals = [[236, 223, 190], [232, 207, 182], [226, 211, 199], [216, 223, 203], [238, 216, 172], [228, 203, 194]], wall = pals[Math.floor(r() * pals.length)],
+      shc = [[150, 168, 138], [162, 128, 98], [150, 160, 170], [140, 150, 126]], sh = shc[Math.floor(r() * shc.length)], nb = Math.max(2, Math.round(W / 3.1)), pb = W / nb,
+      roofH = r() < .55 ? 1.6 : .5, door = Math.floor(r() * nb), ROOF = [190, 150, 120];
+    wash([rect(0, -1, W, top)], wall, { n: 2, e: 0 });
+    for (i = 0; i < nb; i++) {
+      var x0 = i * pb, cx = x0 + pb / 2;
+      if (i === door) { P.dark([arch(cx - 1.1, cx + 1.1, 0, 2.6, false)], .7); P.ink(arch(cx - 1.1, cx + 1.1, 0, 2.6, false), false, .6, .8); }
+      else { P.dark([rect(x0 + .45, .45, x0 + pb - .45, 3.5)], .55); P.ink(rect(x0 + .45, .45, x0 + pb - .45, 3.5), true, .5, .7); line(cx, .45, cx, 3.5, .35, .5); }
+      P.mark(rect(x0 + .3, 3.75, x0 + pb - .3, 4.35), dk(wall, .3), .35);
+      for (f = 1; f < floors; f++) {
+        var y0 = gh + (f - 1) * fh + .55;
+        P.dark([rect(cx - .5, y0, cx + .5, y0 + 2.2)], .6);
+        [-1, 1].forEach(function (sg) {
+          var xs = sg < 0 ? cx - 1.0 : cx + .5;
+          P.flat([rect(xs, y0, xs + .5, y0 + 2.2)], sh, .8, .4); line(xs, y0 + .7, xs + .5, y0 + .7, .25, .4); line(xs, y0 + 1.45, xs + .5, y0 + 1.45, .25, .4);
+        });
+        if (f === 1) line(cx - 1.1, y0 + .1, cx + 1.1, y0 + .1, .5, .7);
+      }
+    }
+    for (f = 0; f < floors; f++) line(0, gh + f * fh - (f ? 0 : 0), W, gh + f * fh, f ? .4 : .7, f ? .35 : .55);
+    P.band(0, top, W, top + .9, lt(wall, .2), .7); P.dentils(0, W, top, top + .3, .7);
+    P.sil.push([[0, -1], [0, top + .9], [W, top + .9], [W, -1]]);
+    if (roofH > 1) { wash([[[0, top + .9], [1.2, top + .9 + roofH], [W - 1.2, top + .9 + roofH], [W, top + .9]]], ROOF, { n: 1, e: 0 }); P.sil.pop(); P.sil.push([[0, -1], [0, top + .9], [1.2, top + .9 + roofH], [W - 1.2, top + .9 + roofH], [W, top + .9], [W, -1]]); }
+  }
+
+  // ---------- Duomo west front backdrop ----------
+  function duomo(P) {
+    var W = P.W, r = P.r, wash = P.wash, line = P.line, i, k, M = [240, 233, 216], FAR = [225, 218, 202], u = function (t) { return t * W; }, mx = W / 2,
+      px = [.04, .21, .37, .63, .79, .96], pyt = [25.5, 35, 45, 45, 35, 25.5];
+    // forest of spires behind (bases hidden by the front)
+    for (i = 0; i < 20; i++) {
+      var sx = W * (.05 + .9 * i / 19) + (r() - .5) * 1.5, sh = 52 + r() * 14 + (1 - Math.abs(i - 9.5) / 9.5) * 6, sw = 1.3 + r() * .5, yb = 24;
+      P.flat([[[sx - sw, yb], [sx - sw, sh - 9], [sx - sw * .5, sh - 8], [sx, sh], [sx + sw * .5, sh - 8], [sx + sw, sh - 9], [sx + sw, yb]]], FAR, 1, .5);
+      line(sx, yb, sx, sh - 4, .3, .45);
+      for (k = 0; k < 4; k++) P.mark(rect(sx - .22, sh - 14 - k * 3, sx + .22, sh - 12.8 - k * 3), [120, 100, 80], .3);
+    }
+    // main spire with gilded figure
+    P.flat([[[mx - 2.4, 40], [mx - 1.7, 58], [mx - .6, 70], [mx, 76], [mx + .6, 70], [mx + 1.7, 58], [mx + 2.4, 40]]], lt(FAR, .2), 1, .6);
+    for (k = 0; k < 5; k++) P.mark(rect(mx - .3, 46 + k * 4.5, mx + .3, 47.4 + k * 4.5), [120, 100, 80], .3);
+    P.flat([ell(mx, 77.3, .4, .9, 8)], [214, 172, 78], 1, .5);
+    // front: stepped gable body
+    var body = [[0, -1], [0, 24.5], [u(.21), 34.5], [u(.37), 44.5], [mx, 56], [u(.63), 44.5], [u(.79), 34.5], [W, 24.5], [W, -1]];
+    wash([body], M, { n: 3 });
+    // buttresses with tall pinnacles on top
+    px.forEach(function (t, j) {
+      var x = u(t), yt = pyt[j];
+      wash([rect(x - 1.15, -1, x + 1.15, yt)], lt(M, .25), { n: 0, e: 0 });
+      line(x - 1.15, 0, x - 1.15, yt, .6, .7); line(x + 1.15, 0, x + 1.15, yt, .6, .7);
+      P.flat([[[x - 1.15, yt], [x - 1.0, yt + 8], [x - .5, yt + 9.5], [x, yt + 15], [x + .5, yt + 9.5], [x + 1.0, yt + 8], [x + 1.15, yt]]], lt(M, .2), 1, .7);
+      for (k = 0; k < 3; k++) P.dark([rect(x - .3, yt + 1 + k * 2.6, x + .3, yt + 2.5 + k * 2.6)], .55);
+    });
+    P.flat([[[mx - .9, 56], [mx - .5, 62], [mx, 68], [mx + .5, 62], [mx + .9, 56]]], lt(M, .2), 1, .7);
+    // crockets along the gable slopes
+    [[u(.37), 44.5, mx, 56], [mx, 56, u(.63), 44.5], [u(.21), 34.5, u(.37), 44.5], [u(.63), 44.5, u(.79), 34.5]].forEach(function (sg) {
+      for (k = 1; k < 8; k++) { var t = k / 8, x = sg[0] + (sg[2] - sg[0]) * t, y = sg[1] + (sg[3] - sg[1]) * t; line(x, y, x, y + .9, .4, .55); }
+    });
+    // five portals, five windows, gable window
+    for (k = 0; k < 5; k++) {
+      var cx = (u(px[k]) + u(px[k + 1])) / 2, ww = (u(px[k + 1]) - u(px[k])) * .27, c2 = k === 2, wh = c2 ? 40 : (k === 1 || k === 3 ? 34 : 28), ph = c2 ? 6.5 : 5.5;
+      P.dark([arch(cx - ww, cx + ww, 0, ph, true)], .75); P.ink(arch(cx - ww, cx + ww, 0, ph, true), false, .9);
+      P.ink(arch(cx - ww * 1.25, cx + ww * 1.25, 0, ph, true), false, .5, .7);
+      P.dark([arch(cx - ww * .55, cx + ww * .55, 14, wh - 5, true)], .55); P.ink(arch(cx - ww * .55, cx + ww * .55, 14, wh - 5, true), false, .7, .8);
+      line(cx, 14, cx, wh - 3, .3, .5); line(cx - ww * .27, 14, cx - ww * .27, wh - 6, .3, .4); line(cx + ww * .27, 14, cx + ww * .27, wh - 6, .3, .4);
+      P.flat([rect(cx - ww * .6, 8.2, cx + ww * .6, 8.5)], lt(M, .1), .8, .3);
+    }
+    [11, 12.6].forEach(function (y) { line(0, y, W, y, .5, .55); });
+    for (k = 0; k < 70; k++) line(k * W / 70 + .4, 11, k * W / 70 + .4, 12.6, .3, .4);
+    P.sil.push(body);
+  }
+
+  // ---------- Cordusio backdrop ----------
+  function cordusio(P) {
+    var W = P.W, wash = P.wash, line = P.line, i, f, S = [232, 218, 186], R = [217, 196, 160], n = 17, ph = .85, c = W / 2, pw = W * .14, SLATE = [160, 168, 158], bays = [];
+    function xm(t) { return c + (W / 2) * Math.sin(ph * (2 * t - 1)) / Math.sin(ph); }
+    function win(cx, ww, y0, y1, tri) {
+      P.flat([rect(cx - ww * 1.25, y0 - .3, cx + ww * 1.25, y1)], lt(S, .35), 1, .5);
+      P.dark([rect(cx - ww, y0, cx + ww, y1)], .8); line(cx, y0, cx, y1, .3, .5);
+      if (tri) P.flat([[[cx - ww * 1.5, y1], [cx, y1 + 1.3], [cx + ww * 1.5, y1]]], lt(S, .3), 1, .5); else P.flat([rect(cx - ww * 1.4, y1, cx + ww * 1.4, y1 + .5)], lt(S, .3), 1, .5);
+    }
+    // dome first, so the pavilion stands in front of it
+    var d = dome(c, 33.5, 5.4, 7.2, 18);
+    P.flat([rect(c - 5.4, 28, c + 5.4, 33.5)], lt(S, .1), 1, .7);
+    for (i = 0; i < 5; i++) P.dark([arch(c - 4 + i * 2, c - 3 + i * 2, 29.5, 31.5, false)], .7);
+    wash([d], SLATE, { n: 2 }); P.ink(d, true, .9);
+    for (i = 1; i < 6; i++) { var cc = Math.cos(PI * i / 6); P.ink([[c + 5.4 * cc, 33.6], [c + 5.4 * cc * .35, 33.5 + 7.2 * Math.sin(PI * i / 6) * .98], [c, 40.5]], false, .35, .5); }
+    P.flat([rect(c - .8, 40.6, c + .8, 42.2)], lt(S, .2), 1, .55); P.flat([[[c - .9, 42.2], [c, 44.4], [c + .9, 42.2]]], SLATE, 1, .55); line(c, 44.4, c, 45.2, .5, .9);
+    // main body
+    wash([rect(0, -1, W, 27)], S, { n: 4 }); wash([rect(0, -1, W, 7)], R, { n: 2 });
+    for (f = 0; f < 8; f++) line(0, f * .9, W, f * .9, .3, .35);
+    P.band(0, 7, W, 7.7, lt(S, .25), .9); P.band(0, 16.5, W, 17, lt(S, .25), .8); P.band(0, 22.4, W, 22.8, lt(S, .2), .7);
+    for (i = 0; i < n; i++) {
+      var xa = xm(i / n), xb = xm((i + 1) / n), cx = (xa + xb) / 2, ww = (xb - xa) * .26;
+      P.dark([arch(cx - ww, cx + ww, 0, 4.6, false)], .72); P.ink(arch(cx - ww, cx + ww, 0, 4.6, false), false, .6, .8);
+      win(cx, ww, 9, 14.5, i % 2 === 0); P.flat([rect(cx - ww * 1.7, 8.2, cx + ww * 1.7, 8.7)], lt(S, .3), 1, .45);
+      if (Math.abs(cx - c) > pw + ww) { win(cx, ww * .9, 18.4, 21.4, false); win(cx, ww * .7, 23.8, 25.8, false); }
+      }
+    for (i = 0; i <= n; i++) { var xp = xm(i / n); P.flat([rect(xp - .3, 7.7, xp + .3, 22.4)], lt(S, .3), 1, .35); }
+    P.band(0, 26.5, W, 27.6, lt(S, .3), 1);
+    for (i = 0; i < 90; i++) line(xm(i / 89), 27.6, xm(i / 89), 28.5, .3, .5);
+    line(0, 28.5, W, 28.5, .5, .7);
+    // end pavilions
+    [[0, W * .09], [W * .91, W]].forEach(function (e) { P.flat([rect(e[0], 26.5, e[1], 31)], lt(S, .1), 1, .7); P.dark([rect((e[0] + e[1]) / 2 - .6, 28, (e[0] + e[1]) / 2 + .6, 30)], .75); });
+    // central pavilion: columns, windows, pediment
+    P.flat([rect(c - pw, 16.5, c + pw, 29)], lt(S, .12), 1, .8);
+    for (i = 0; i <= 6; i++) { var xx = c - pw + .9 + i * (2 * pw - 1.8) / 6; P.flat([rect(xx - .35, 16.8, xx + .35, 28.4)], lt(S, .4), 1, .45); }
+    for (i = 0; i < 6; i++) { var wx = c - pw + .9 + (i + .5) * (2 * pw - 1.8) / 6; win(wx, .75, 18.4, 21.8, false); win(wx, .65, 23.6, 26.2, false); }
+    P.flat([rect(c - pw - .5, 28.4, c + pw + .5, 29.2)], lt(S, .3), 1, .8);
+    P.flat([[[c - pw - .6, 29.2], [c, 32.8], [c + pw + .6, 29.2]]], lt(S, .2), 1, .9);
+    P.flat([ell(c, 30.2, 1.1, .7, 14)], DEEPT(S), 1, .5);
+    var sil = [[0, -1], [0, 31], [W * .09, 31], [W * .09, 28.5], [c - pw - .6, 28.5], [c - pw - .6, 29.2], [c - 5.4, 32.2], [c - 5.4, 33.5]];
+    for (i = 0; i <= 18; i++) { var a = PI - PI * i / 18; sil.push([c + 5.4 * Math.cos(a), 33.5 + 7.2 * Math.sin(a)]); if (i === 9) sil.push([c - .8, 40.6], [c - .9, 42.2], [c, 44.4], [c + .9, 42.2], [c + .8, 40.6]); }
+    sil.push([c + 5.4, 32.2], [c + pw + .6, 29.2], [c + pw + .6, 28.5], [W * .91, 28.5], [W * .91, 31], [W, 31], [W, -1]);
+    P.sil.push(sil);
+    function DEEPT(c0) { return dk(c0, .12); }
+  }
+
+  var KINDS = { ragione: [ragione, 51, 0], giureconsulti: [giure, 84, 0], osii: [osii, 21, 0], palatine: [palatine, 25, 0], filler: [filler, 20, .3], duomo: [duomo, 70, .35], cordusio: [cordusio, 60, .3] };
+
+  return {
+    heights: { ragione: 25, giureconsulti: 42, osii: 17, palatine: 19, filler: 25, duomo: 78, cordusio: 45 },
+    draw: function (kind, ctx, w, h, opts) {
+      var k = KINDS[kind], o = opts || {}, P;
+      if (!k) throw new Error('Art.draw: unknown kind ' + kind);
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, h);
+      P = mk(ctx, w, h, o, kind, o.widthM || k[1], o.pale ? Math.max(k[2], .3) : k[2]);
+      k[0](P, o); P.done();
+      ctx.restore();
+    }
+  };
+})();
+
+</script>
+<script>
+// ---- src/scene.js ----
+// Where the pop-up cards stand. Pure geometry from the OpenStreetMap outlines: no drawing here.
+// World frame as in geo.js: x = metres east, y = metres north.
+var Scene = (function () {
+  // The front of a building as seen from the view point vp: the longest run of outline edges that face vp.
+  // whole = stretch the card to the full width of the outline along that front.
+  // Returns a (left end as seen from vp), b (right end), n (unit normal, towards vp), depth (how deep the building is behind the front).
+  function facade(o, vp, whole) {
+    var n = o.length - 1, area = 0, i, E = [];
+    for (i = 0; i < n; i++) area += o[i][0] * o[i + 1][1] - o[i + 1][0] * o[i][1];
+    var sgn = area > 0 ? 1 : -1;
+    for (i = 0; i < n; i++) {
+      var a = o[i], b = o[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+      if (len < 0.05) continue;
+      var nx = (sgn * dy) / len, ny = (-sgn * dx) / len;
+      E.push({ a: a, b: b, len: len, dx: dx / len, dy: dy / len, nx: nx, ny: ny, face: (vp[0] - (a[0] + b[0]) / 2) * nx + (vp[1] - (a[1] + b[1]) / 2) * ny > 0 });
+    }
+    var start = Math.max(0, E.findIndex(function (e) { return !e.face; })), best = null, cur = null;
+    for (var k = 1; k <= E.length; k++) {
+      var e = E[(start + k) % E.length];
+      if (e.face && cur && e.dx * cur.dx + e.dy * cur.dy > 0.96) { cur.len += e.len; cur.b = e.b; }
+      else cur = e.face ? { a: e.a, b: e.b, len: e.len, dx: e.dx, dy: e.dy, nx: e.nx, ny: e.ny } : null;
+      if (cur) {
+        var score = cur.len / (1 + Geo.onSeg(vp, cur.a, cur.b).d / 25);
+        if (!best || score > best.score) best = { a: cur.a, b: cur.b, nx: cur.nx, ny: cur.ny, score: score };
+      }
+    }
+    if (!best) return null;
+    var L = Math.hypot(best.b[0] - best.a[0], best.b[1] - best.a[1]), dx2 = (best.b[0] - best.a[0]) / L, dy2 = (best.b[1] - best.a[1]) / L;
+    var nx2 = best.nx, ny2 = best.ny, t0 = 0, t1 = L, depth = 0;
+    for (i = 0; i < n; i++) {
+      var px = o[i][0] - best.a[0], py = o[i][1] - best.a[1];
+      if (whole) { t0 = Math.min(t0, px * dx2 + py * dy2); t1 = Math.max(t1, px * dx2 + py * dy2); }
+      depth = Math.max(depth, -(px * nx2 + py * ny2));
+    }
+    var p0 = [best.a[0] + dx2 * t0, best.a[1] + dy2 * t0], p1 = [best.a[0] + dx2 * t1, best.a[1] + dy2 * t1];
+    // left-to-right for someone looking at the front (looking along -n): right hand = (-n.y, n.x)
+    if (dx2 * -ny2 + dy2 * nx2 < 0) { var s = p0; p0 = p1; p1 = s; }
+    return { a: p0, b: p1, n: [nx2, ny2], depth: depth, width: t1 - t0 };
+  }
+
+  function rng(seed) { var s = seed >>> 0 || 1; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+  // geom = map file, M = walk model going out (Duomo to Cordusio), heights = metres per kind.
+  function build(geom, M, heights) {
+    var cards = [], P = M.path, cum = M.cum;
+    var at = function (s) { return Geo.pointAt(P, cum, s).p; };
+
+    M.sights.forEach(function (f) {
+      var fc = facade(f.outline, at(f.focus), true);
+      if (!fc) return;
+      var card = { id: f.id, kind: f.id, a: fc.a, b: fc.b, n: fc.n, h: heights[f.id], widthM: fc.width, opts: { seed: 7 + cards.length, widthM: fc.width }, reach: 75 };
+      if (f.id === 'giureconsulti' && geom.parts.giureconsulti_tower) {
+        var ux = (fc.b[0] - fc.a[0]) / fc.width, uy = (fc.b[1] - fc.a[1]) / fc.width, lo = Infinity, hi = -Infinity;
+        geom.parts.giureconsulti_tower.outline.map(M.proj).forEach(function (p) { var t = (p[0] - fc.a[0]) * ux + (p[1] - fc.a[1]) * uy; lo = Math.min(lo, t); hi = Math.max(hi, t); });
+        card.opts.towerAt = (lo + hi) / 2 / fc.width;
+        card.opts.towerW = (hi - lo) / fc.width;
+      }
+      cards.push(card);
+      if (f.id === 'ragione') {
+        // the hall is open under its arches on both long sides: a second card on the far side, facing the square
+        var bx = -fc.n[0] * fc.depth, by = -fc.n[1] * fc.depth;
+        cards.push({ id: f.id, kind: f.id, a: [fc.b[0] + bx, fc.b[1] + by], b: [fc.a[0] + bx, fc.a[1] + by], n: [-fc.n[0], -fc.n[1]], h: card.h, widthM: fc.width, opts: card.opts, shares: card, reach: 75 });
+      }
+    });
+
+    // plain neighbours: nameless street fronts, drawn paler
+    var r = rng(11);
+    geom.neighbours.forEach(function (nb, i) {
+      var o = nb.outline.map(M.proj), loc = Geo.locate(P, o);
+      if (loc.side === 'on') return;
+      var fc = facade(o, at(loc.along), false);
+      if (!fc || fc.width < 7) return;
+      if (Geo.onSeg(at(loc.along), fc.a, fc.b).d > 45) return;
+      var parts = Math.ceil(fc.width / 26), w = fc.width / parts, ux = (fc.b[0] - fc.a[0]) / fc.width, uy = (fc.b[1] - fc.a[1]) / fc.width;
+      for (var k = 0; k < parts; k++) {
+        cards.push({
+          id: null, kind: 'filler', n: fc.n, h: heights.filler * (0.82 + 0.3 * r()), widthM: w, reach: 70,
+          a: [fc.a[0] + ux * w * k, fc.a[1] + uy * w * k], b: [fc.a[0] + ux * w * (k + 1), fc.a[1] + uy * w * (k + 1)],
+          opts: { seed: 100 + i * 7 + k, widthM: w, pale: true, variant: (i * 3 + k) % 6 },
+        });
+      }
+    });
+
+    // backdrops: a flat card across the line of sight, on the near face of the real outline
+    function across(id, from, dir, front, maxW) {
+      var o = M.byId[id].outline, lo = Infinity, hi = -Infinity, px = -dir[1], py = dir[0];
+      o.forEach(function (p) { var t = (p[0] - from[0]) * px + (p[1] - from[1]) * py; lo = Math.min(lo, t); hi = Math.max(hi, t); });
+      var mid = (lo + hi) / 2, w = Math.min(hi - lo, maxW);
+      var c = [from[0] + dir[0] * front + px * mid, from[1] + dir[1] * front + py * mid];
+      // viewer looks along dir; their left is +perp
+      cards.push({ id: id, kind: id, backdrop: true, a: [c[0] + (px * w) / 2, c[1] + (py * w) / 2], b: [c[0] - (px * w) / 2, c[1] - (py * w) / 2], n: [-dir[0], -dir[1]], h: heights[id], widthM: w, opts: { seed: 900 + cards.length, widthM: w, pale: true }, reach: 1e9 });
+    }
+    var start = at(0), end = at(M.total);
+    // Duomo: seen from the start of the walk, at the nearest face of its outline along that line of sight
+    var dc = Walk.centroid(M.byId.duomo.outline), dd = Math.hypot(dc[0] - start[0], dc[1] - start[1]), ddir = [(dc[0] - start[0]) / dd, (dc[1] - start[1]) / dd], near = Infinity;
+    M.byId.duomo.outline.forEach(function (p) { near = Math.min(near, (p[0] - start[0]) * ddir[0] + (p[1] - start[1]) * ddir[1]); });
+    across('duomo', start, ddir, near, 110);
+    // Cordusio: straight ahead at the end of the walk, on the far edge of the square's outline
+    var ed = Geo.pointAt(P, cum, M.total).dir, far = 0;
+    M.byId.cordusio.outline.forEach(function (p) { far = Math.max(far, (p[0] - end[0]) * ed[0] + (p[1] - end[1]) * ed[1]); });
+    across('cordusio', end, ed, far, 90);
+
+    // ground page: the area the printed street map covers
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    P.forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
+    var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, half = Math.max(x1 - x0, y1 - y0) / 2 + 95;
+    return { cards: cards, ground: { x0: cx - half, y0: cy - half, x1: cx + half, y1: cy + half } };
+  }
+
+  return { facade: facade, build: build, rng: rng };
+})();
+if (typeof module !== 'undefined') module.exports = Scene;
+
+</script>
+<script>
+// ---- src/gl.js ----
+// The pop-up street: plain WebGL2. Flat textured cards standing on a printed paper ground.
+// GL frame: X = east, Y = up, Z = south (so world north y maps to -Z).
+var View3D = (function () {
+  var VS = '#version 300 es\n' +
+    'in vec2 aUV; uniform mat4 uVP; uniform vec3 uA, uB, uUp; out vec2 vUV; out float vD;\n' +
+    'void main(){ vec3 p = mix(uA, uB, aUV.x) + uUp * aUV.y; vUV = vec2(aUV.x, 1.0 - aUV.y); gl_Position = uVP * vec4(p, 1.0); vD = gl_Position.w; }';
+  var FS = '#version 300 es\nprecision mediump float;\n' +
+    'in vec2 vUV; in float vD; uniform sampler2D uTex; uniform vec3 uTint, uHaze; uniform float uMode; out vec4 o;\n' +
+    'void main(){\n' +
+    '  if (uMode > 0.5) {\n' + // soft shadow of a standing paper card, darkest at the fold
+    '    float a = 0.30 * pow(vUV.y, 1.6) * smoothstep(0.0, 0.05, vUV.x) * smoothstep(0.0, 0.05, 1.0 - vUV.x);\n' +
+    '    o = vec4(vec3(0.23, 0.165, 0.10) * a, a); return;\n' +
+    '  }\n' +
+    '  vec4 c = texture(uTex, vUV);\n' +
+    '  if (c.a < 0.5) discard;\n' + // cut paper: hard edge, see-through holes
+    '  vec3 rgb = c.rgb / c.a * uTint;\n' +
+    '  o = vec4(mix(rgb, uHaze, clamp(vD / 520.0, 0.0, 0.5)), 1.0);\n' +
+    '}';
+  var FOVY = (88 * Math.PI) / 180, EYE = 1.65, PAPER = '#efe4cc', INK = '#3b2a1a';
+  var WASH = { ragione: '#c98463', giureconsulti: '#ddd3bb', osii: '#b9b4aa', palatine: '#dcc48f', filler: '#e6dcc4', duomo: '#ece6d8', cordusio: '#e2d8c2' };
+  var FALLBACK_H = { ragione: 20, giureconsulti: 30, osii: 16, palatine: 17, filler: 21, duomo: 70, cordusio: 32 };
+
+  function mul(a, b) {
+    var o = new Float32Array(16);
+    for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+    return o;
+  }
+
+  // Plain card, used when the drawn fronts are not loaded (stage 3) or with ?plain=1.
+  function plain(kind, ctx, w, h) {
+    ctx.fillStyle = WASH[kind] || '#ddd';
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = INK; ctx.lineWidth = Math.max(3, w / 220);
+    ctx.strokeRect(ctx.lineWidth / 2, ctx.lineWidth / 2, w - ctx.lineWidth, h - ctx.lineWidth);
+    if (kind === 'ragione') { // keep the see-through arches even on plain cards
+      for (var i = 0; i < 7; i++) ctx.clearRect((w * (i + 0.2)) / 7, h * 0.72, (w * 0.6) / 7, h * 0.28);
+    }
+  }
+
+  function paintGround(ctx, size, g, M, cards) {
+    var X = function (p) { return ((p[0] - g.x0) / (g.x1 - g.x0)) * size; }, Y = function (p) { return ((g.y1 - p[1]) / (g.y1 - g.y0)) * size; };
+    var k = size / (g.x1 - g.x0), r = Scene.rng(5), i;
+    var poly = function (o) { ctx.beginPath(); o.forEach(function (p, j) { if (j) ctx.lineTo(X(p), Y(p)); else ctx.moveTo(X(p), Y(p)); }); };
+    ctx.fillStyle = PAPER; ctx.fillRect(0, 0, size, size);
+    for (i = 0; i < 1400; i++) { ctx.fillStyle = 'rgba(59,42,26,' + (0.02 + 0.05 * r()).toFixed(3) + ')'; ctx.fillRect(r() * size, r() * size, 1 + r() * 2, 1 + r() * 2); }
+    ctx.lineJoin = ctx.lineCap = 'round';
+    poly(M.path); ctx.strokeStyle = 'rgba(214,196,158,.75)'; ctx.lineWidth = 15 * k; ctx.stroke();
+    poly(M.path); ctx.strokeStyle = 'rgba(226,210,176,.6)'; ctx.lineWidth = 19 * k; ctx.stroke();
+    M.neighbourOutlines.forEach(function (o) { poly(o); ctx.fillStyle = 'rgba(228,216,188,.85)'; ctx.fill(); ctx.strokeStyle = 'rgba(59,42,26,.22)'; ctx.lineWidth = 1.2; ctx.stroke(); });
+    M.sights.forEach(function (f) { poly(f.outline); ctx.fillStyle = WASH[f.id]; ctx.globalAlpha = 0.45; ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = 'rgba(59,42,26,.55)'; ctx.lineWidth = 1.6; ctx.stroke(); });
+    // fold lines under every card, and the walking line
+    ctx.setLineDash([5, 4]); ctx.strokeStyle = 'rgba(59,42,26,.5)'; ctx.lineWidth = 1.4;
+    cards.forEach(function (c) { if (!c.backdrop) { poly([c.a, c.b]); ctx.stroke(); } });
+    ctx.setLineDash([]);
+  }
+
+  function create(canvas, geom, M) {
+    var gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' });
+    if (!gl) return null;
+    var usePlain = /[?&]plain\b/.test(location.search) || !window.Art;
+    var heights = usePlain ? FALLBACK_H : Art.heights;
+    M.neighbourOutlines = geom.neighbours.map(function (n) { return n.outline.map(M.proj); });
+    var scene = Scene.build(geom, M, heights), cards = scene.cards, g = scene.ground;
+
+    function shader(type, src) {
+      var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    }
+    var prog = gl.createProgram();
+    gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS));
+    gl.bindAttribLocation(prog, 0, 'aUV'); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    var U = {};
+    ['uVP', 'uA', 'uB', 'uUp', 'uTex', 'uTint', 'uHaze', 'uMode'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    var maxTex = Math.min(2048, gl.getParameter(gl.MAX_TEXTURE_SIZE));
+
+    function texture(cv) {
+      var t = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      return t;
+    }
+    function canvasOf(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+
+    // one texture per card, drawn once in code
+    cards.forEach(function (c) {
+      if (c.shares) { c.tex = c.shares.tex; c.ctx = c.shares.ctx; c.cw = c.shares.cw; c.ch = c.shares.ch; return; }
+      var w = Math.round(Math.max(256, Math.min(maxTex, c.widthM * (c.id && !c.backdrop ? 26 : 16)))), h = Math.max(64, Math.round((w * c.h) / c.widthM));
+      if (h > maxTex) { w = Math.round((w * maxTex) / h); h = maxTex; }
+      var cv = canvasOf(w, h), ctx = cv.getContext('2d', { willReadFrequently: true });
+      if (usePlain) plain(c.kind, ctx, w, h); else Art.draw(c.kind, ctx, w, h, c.opts);
+      c.tex = texture(cv); c.ctx = ctx; c.cw = w; c.ch = h; c.f = 0; c.up = false;
+    });
+    cards.forEach(function (c) { c.f = 0; c.up = false; });
+    var gc = canvasOf(1024, 1024);
+    paintGround(gc.getContext('2d'), 1024, g, M, cards);
+    var groundTex = texture(gc);
+    var one = canvasOf(2, 2), octx = one.getContext('2d'); octx.fillStyle = '#eadfc6'; octx.fillRect(0, 0, 2, 2);
+    var paperTex = texture(one);
+
+    var cam = null, VP = null, basis = null, t0 = null, lost = false, api;
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (lost) return; lost = true; if (api.onLost) api.onLost(); });
+    canvas.addEventListener('webglcontextrestored', function () { if (lost && api.onRestored) { var f = api.onRestored; api.onRestored = null; f(); } });
+
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    }
+    function setCamera(c) {
+      var cp = Math.cos(c.pitch), f = [Math.cos(c.view) * cp, Math.sin(c.pitch), -Math.sin(c.view) * cp];
+      var r = [-f[2], 0, f[0]], rl = Math.hypot(r[0], r[2]); r[0] /= rl; r[2] /= rl;
+      var u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+      var e = [c.p[0], EYE, -c.p[1]], aspect = canvas.width / canvas.height, t = 1 / Math.tan(FOVY / 2), near = 0.3, far = 1200;
+      var V = new Float32Array([r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0,
+        -(r[0] * e[0] + r[1] * e[1] + r[2] * e[2]), -(u[0] * e[0] + u[1] * e[1] + u[2] * e[2]), f[0] * e[0] + f[1] * e[1] + f[2] * e[2], 1]);
+      var P = new Float32Array([t / aspect, 0, 0, 0, 0, t, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, (2 * far * near) / (near - far), 0]);
+      VP = mul(P, V);
+      basis = { e: e, f: f, r: r, u: u, tx: Math.tan(FOVY / 2) * aspect, ty: Math.tan(FOVY / 2) };
+    }
+    // The card's top edge offset, folding up from flat on the page (f = 0) to upright (f = 1), with a small paper wobble past upright.
+    function upVec(c) {
+      var x = c.f - 1, e = 1 + 2.1 * x * x * x + 1.1 * x * x, phi = (1 - e) * Math.PI / 2;
+      return [-c.n[0] * Math.sin(phi) * c.h, Math.cos(phi) * c.h + 0.0, c.n[1] * Math.sin(phi) * c.h];
+    }
+    function quad(a, b, up, tex, mode) {
+      gl.uniform3fv(U.uA, a); gl.uniform3fv(U.uB, b); gl.uniform3fv(U.uUp, up); gl.uniform1f(U.uMode, mode);
+      if (tex) gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+
+    function frame(c, t, dt, o) {
+      if (lost) return;
+      resize();
+      cam = c;
+      if (t0 == null) t0 = t;
+      setCamera(c);
+      cards.forEach(function (k) {
+        var d = Geo.onSeg(c.p, k.a, k.b).d;
+        if (o.reduced || k.backdrop) { k.f = 1; return; } // reduced motion: no folding
+        if (d < k.reach) k.up = true; else if (d > k.reach + 20) k.up = false;
+        var target = k.up && t - t0 > 0.25 + Math.min(d, 90) * 0.016 ? 1 : 0;
+        k.f = Math.max(0, Math.min(1, k.f + Math.max(-dt / 0.7, Math.min(dt / 0.9, target - k.f))));
+      });
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
+      gl.uniformMatrix4fv(U.uVP, false, VP);
+      gl.uniform3fv(U.uTint, o.evening ? [0.9, 0.72, 0.62] : [1, 1, 1]);
+      gl.uniform3fv(U.uHaze, o.evening ? [0.91, 0.73, 0.55] : [0.96, 0.93, 0.85]);
+      quad([c.p[0] - 1500, -0.08, -c.p[1] + 1500], [c.p[0] + 1500, -0.08, -c.p[1] + 1500], [0, 0, -3000], paperTex, 0);
+      quad([g.x0, 0, -g.y0], [g.x1, 0, -g.y0], [0, 0, -(g.y1 - g.y0)], groundTex, 0);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      cards.forEach(function (k) {
+        if (k.backdrop || k.f < 0.05) return;
+        var len = k.h * 0.24 * k.f;
+        quad([k.a[0], 0.03, -k.a[1]], [k.b[0], 0.03, -k.b[1]], [0.78 * len, 0, -0.62 * len], null, 1);
+      });
+      gl.disable(gl.BLEND); gl.depthMask(true);
+      cards.forEach(function (k) { quad([k.a[0], 0.05, -k.a[1]], [k.b[0], 0.05, -k.b[1]], upVec(k), k.tex, 0); });
+    }
+
+    // Which sight is under this screen point? Nearest card hit wins; see-through holes let the tap pass.
+    function pick(clientX, clientY) {
+      if (!basis) return null;
+      var rc = canvas.getBoundingClientRect(), nx = ((clientX - rc.left) / rc.width) * 2 - 1, ny = 1 - ((clientY - rc.top) / rc.height) * 2;
+      var b = basis, D = [0, 1, 2].map(function (i) { return b.f[i] + b.r[i] * nx * b.tx + b.u[i] * ny * b.ty; });
+      var best = null, bt = Infinity;
+      cards.forEach(function (k) {
+        if (k.f < 0.9) return;
+        var A = [k.a[0], 0.05, -k.a[1]], e1 = [k.b[0] - k.a[0], 0, -(k.b[1] - k.a[1])], e2 = upVec(k);
+        // solve A + u e1 + v e2 = E + t D  (Cramer)
+        var q = [b.e[0] - A[0], b.e[1] - A[1], b.e[2] - A[2]], m = [-D[0], -D[1], -D[2]];
+        var det = function (x, y, z) { return x[0] * (y[1] * z[2] - y[2] * z[1]) - y[0] * (x[1] * z[2] - x[2] * z[1]) + z[0] * (x[1] * y[2] - x[2] * y[1]); };
+        var d = det(e1, e2, m);
+        if (Math.abs(d) < 1e-9) return;
+        var u = det(q, e2, m) / d, v = det(e1, q, m) / d, t = det(e1, e2, q) / d;
+        if (t <= 0 || t >= bt || u < 0 || u > 1 || v < 0 || v > 1) return;
+        var a = 255;
+        try { a = k.ctx.getImageData(Math.min(k.cw - 1, Math.floor(u * k.cw)), Math.min(k.ch - 1, Math.floor((1 - v) * k.ch)), 1, 1).data[3]; } catch (err) {}
+        if (a < 128) return;
+        bt = t; best = k;
+      });
+      return best && best.id;
+    }
+
+    api = { frame: frame, pick: pick, resize: resize, cards: cards, onLost: null, onRestored: null, plain: usePlain };
+    return api;
+  }
+
+  return { create: create };
+})();
+
+</script>
+<script>
+// ---- src/app.js ----
+// The walk: state, guide, controls, captions, story cards, flat strip map.
+// Every word shown comes from the content file (window.__CONTENT). Every position from the map file (window.__GEOM).
+(function () {
+  'use strict';
+  var GEOM = window.__GEOM, CONTENT = window.__CONTENT;
+  var qs = new URLSearchParams(location.search);
+  var $ = function (id) { return document.getElementById(id); };
+  var app = $('app'), svg = $('map'), NS = 'http://www.w3.org/2000/svg';
+  var reduceQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduced = function () { return reduceQ.matches; };
+
+  // Tuning
+  var SPEED = 2.2; // guide walking pace, metres a second
+  var HOLD = 4; // seconds the guide pauses at each sight
+  var LOOK = 1.3; // radians the Look buttons turn the head (about 75 degrees)
+  var STEP = 4.5; // metres the walker steps back across the street when looking sideways
+  var DRAG_M = 0.22; // metres walked per pixel dragged
+  var DRAG_R = 0.006; // radians turned per pixel swiped
+  var SLOW_FPS = 22; // below this, offer the flat map
+  var SQUARE = { through: 'ragione', face: ['osii', 'palatine'] }; // "step into the square"
+  var WASH = { ragione: '#c98463', giureconsulti: '#ddd3bb', osii: '#b9b4aa', palatine: '#dcc48f' };
+
+  var S = {
+    lang: CONTENT.meta.default, reverse: false, s: 0, yaw: 0, yawT: 0, pitch: 0.12, guided: true, hold: 0, cur: -1, next: 0,
+    flat: false, sq: 0, sqT: 0, speak: false, evening: false, rain: false, tilt: false, sheet: null, fps: 0, perfAsked: false,
+  };
+  var M, T, stops, sq, XY, walls = [], view = null, have3d = false, capKey = '', capIds = {};
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var angDiff = function (a, b) { var d = a - b; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
+  var neighbours = [], stripSize = '', lastDrag = 0, spoken = '';
+
+  // ---------- model ----------
+  function setModel() {
+    M = Walk.build(GEOM, S.reverse);
+    stops = M.places.concat(M.sights).sort(function (a, b) { return a.cue - b.cue || (a.kind === 'place' ? (a.cue ? 1 : -1) : 0); });
+    walls = M.sights.map(function (f) { return f.outline; }).concat(GEOM.neighbours.map(function (n) { return n.outline.map(M.proj); }));
+    neighbours = GEOM.neighbours.map(function (n) { return n.outline.map(M.proj); });
+    // Square: from the street at the "through" sight, towards the middle of the two sights it faces,
+    // stopping about a third of the way past the far wall of the "through" sight.
+    var th = M.byId[SQUARE.through], f0 = M.byId[SQUARE.face[0]], f1 = M.byId[SQUARE.face[1]];
+    var A = Geo.pointAt(M.path, M.cum, th.focus).p, c0 = Walk.centroid(f0.outline), c1 = Walk.centroid(f1.outline);
+    var G = [(c0[0] + c1[0]) / 2, (c0[1] + c1[1]) / 2], tx = 0, o = th.outline;
+    for (var i = 0; i < o.length - 1; i++) {
+      var dx = G[0] - A[0], dy = G[1] - A[1], ex = o[i + 1][0] - o[i][0], ey = o[i + 1][1] - o[i][1], den = dx * ey - dy * ex;
+      if (!den) continue;
+      var t = ((o[i][0] - A[0]) * ey - (o[i][1] - A[1]) * ex) / den, u = ((o[i][0] - A[0]) * dy - (o[i][1] - A[1]) * dx) / den;
+      if (t > tx && t < 1 && u >= 0 && u <= 1) tx = t;
+    }
+    var k = tx + (1 - tx) * 0.35;
+    sq = { s: th.focus, A: A, T: [A[0] + (G[0] - A[0]) * k, A[1] + (G[1] - A[1]) * k], G: G };
+    sq.h = Math.atan2(G[1] - sq.T[1], G[0] - sq.T[0]);
+    capKey = '';
+  }
+
+  // Where the walker stands and faces. h = heading, view = heading plus head turn (radians, anticlockwise from east).
+  function cam() {
+    var at = Geo.pointAt(M.path, M.cum, S.s);
+    var a = Geo.pointAt(M.path, M.cum, S.s - 4).dir, b = Geo.pointAt(M.path, M.cum, S.s + 4).dir;
+    var h = Math.atan2(a[1] + b[1], a[0] + b[0]), p = at.p, k = S.sq * S.sq * (3 - 2 * S.sq);
+    // Step back across the street when the head turns, to take in more of the front: at most STEP metres,
+    // and never closer than 3.5 m to a wall on that side.
+    var lx = -Math.sin(h), ly = Math.cos(h), want = -Math.sin(clamp(S.yaw, -Math.PI / 2, Math.PI / 2)) * STEP * (1 - k), room = STEP + 3.5;
+    if (Math.abs(want) > 0.05) {
+      var sgn = want > 0 ? 1 : -1;
+      walls.forEach(function (o) {
+        for (var i = 0; i < o.length - 1; i++) {
+          var r = Geo.onSeg(p, o[i], o[i + 1]);
+          if (((r.q[0] - p[0]) * lx + (r.q[1] - p[1]) * ly) * sgn > 0) room = Math.min(room, r.d);
+        }
+      });
+      var d = sgn * Math.min(Math.abs(want), Math.max(0, room - 3.5));
+      p = [p[0] + lx * d, p[1] + ly * d];
+    }
+    if (S.sq > 0) {
+      p = [sq.A[0] + (sq.T[0] - sq.A[0]) * k, sq.A[1] + (sq.T[1] - sq.A[1]) * k];
+      h += angDiff(sq.h, h) * k;
+    }
+    return { p: p, h: h, view: h + S.yaw, pitch: S.pitch };
+  }
+
+  // ---------- captions ----------
+  function lines() {
+    if (S.sq > 0.5) {
+      return SQUARE.face.map(function (id) {
+        var f = M.byId[id], c = Walk.centroid(f.outline);
+        var b = angDiff(Math.atan2(c[1] - sq.T[1], c[0] - sq.T[0]), sq.h);
+        return { f: f, key: b > 0 ? 'left' : 'right' };
+      }).sort(function (a, b) { return a.key < b.key ? -1 : 1; });
+    }
+    return Walk.captions(M, S.s).map(function (f) { return { f: f, key: f.key }; });
+  }
+  var textOf = function (f) { return (f.kind === 'sight' ? T.sights : T.places)[f.id]; };
+
+  function renderCaption() {
+    var ls = lines(), key = S.lang + '|' + ls.map(function (l) { return l.f.id + ':' + l.key; }).join(',');
+    if (key === capKey) return;
+    capKey = key; capIds = {};
+    var box = $('caption');
+    box.textContent = '';
+    ls.forEach(function (l) {
+      capIds[l.f.id] = 1;
+      var b = document.createElement(l.f.kind === 'sight' ? 'button' : 'div');
+      b.className = 'line ' + l.f.kind;
+      b.dataset.id = l.f.id; b.dataset.side = l.key;
+      var s = document.createElement('span'); s.className = 'side'; s.textContent = T.side[l.key];
+      var t = document.createElement('span'); t.className = 'text'; t.textContent = textOf(l.f).caption;
+      b.appendChild(s); b.appendChild(t);
+      if (l.f.kind === 'sight') b.addEventListener('click', function () { if (performance.now() - lastDrag < 400) return; takeControl(); syncButtons(); openSheet(l.f.id, l.key); });
+      box.appendChild(b);
+    });
+    say(ls);
+    svg.querySelectorAll('.mark').forEach(function (g) { g.classList.toggle('on', !!capIds[g.dataset.id]); });
+  }
+
+  // Read the caption aloud. Only lines not already spoken are read, so a redraw never restarts a sentence.
+  function say(ls, force) {
+    if (!S.speak || !window.speechSynthesis) return;
+    var fresh = ls.filter(function (l) { return force || spoken.indexOf('|' + S.lang + l.f.id + l.key + '|') < 0; });
+    spoken = '|' + ls.map(function (l) { return S.lang + l.f.id + l.key; }).join('||') + '|';
+    if (!fresh.length) return;
+    var u = new SpeechSynthesisUtterance(fresh.map(function (l) { return T.side[l.key] + '. ' + textOf(l.f).caption; }).join(' '));
+    u.lang = T.speech;
+    speechSynthesis.speak(u); // queued after anything still being read
+  }
+
+  function openSheet(id, key) {
+    var f = M.byId[id];
+    if (!f || f.kind !== 'sight') return;
+    S.sheet = id; S.sheetKey = key || S.sheetKey || f.key;
+    $('sheetSide').textContent = T.side[S.sheetKey];
+    $('sheetName').textContent = T.sights[id].name;
+    $('sheetStory').textContent = T.sights[id].story;
+    $('sheet').hidden = false;
+  }
+  function closeSheet() { S.sheet = null; S.sheetKey = null; $('sheet').hidden = true; }
+  // the side word for a sight right now: the one in its caption if it has one, else its street side
+  function keyNow(id) { var l = lines().filter(function (x) { return x.f.id === id; })[0]; return l ? l.key : M.byId[id].key; }
+
+  // ---------- flat strip map ----------
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function buildStrip() {
+    var W = svg.clientWidth || svg.getBoundingClientRect().width, H = svg.clientHeight || svg.getBoundingClientRect().height;
+    if (!W || !H) return;
+    stripSize = W + 'x' + H;
+    var vert = H > W * 0.8, lo = -25, hi = 25;
+    M.sights.forEach(function (f) { f.outline.forEach(function (p) { var c = Walk.strip(M, p); lo = Math.min(lo, c.l - 8); hi = Math.max(hi, c.l + 8); }); });
+    var a0 = -16, a1 = M.total + 16, along = vert ? H : W, across = vert ? W : H;
+    var ka = along / (a1 - a0), kl = across / (hi - lo);
+    ka = Math.min(ka, kl * 1.8); kl = Math.min(kl, ka * 1.8);
+    var offA = (along - ka * (a1 - a0)) / 2, offL = (across - kl * (hi - lo)) / 2;
+    // Walking direction runs left-to-right (small strip) or bottom-to-top (full screen). Left of the walk is up / left.
+    XY = function (a, l) { var u = offA + (a - a0) * ka, v = offL + (hi - l) * kl; return vert ? [v, H - u] : [u, v]; };
+    var pts = function (o) { return o.map(function (p) { var c = Walk.strip(M, p); return XY(c.a, c.l).map(function (v) { return v.toFixed(1); }).join(','); }).join(' '); };
+    svg.textContent = '';
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('aria-label', T.ui.map);
+    neighbours.forEach(function (o) { el('polygon', { points: pts(o), fill: '#e7dcc1', stroke: 'rgba(59,42,26,.25)', 'stroke-width': 1 }); });
+    M.sights.forEach(function (f) { el('polygon', { points: pts(f.outline), fill: WASH[f.id] || '#d8c9a8', stroke: '#3b2a1a', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }); });
+    var p0 = XY(0, 0), p1 = XY(M.total, 0), ux = (p1[0] - p0[0]) / Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), uy = (p1[1] - p0[1]) / Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+    el('line', { x1: p0[0], y1: p0[1], x2: p1[0], y2: p1[1], stroke: '#3b2a1a', 'stroke-width': 2.5, 'stroke-dasharray': '7 5', 'stroke-linecap': 'round' });
+    el('path', { d: 'M' + (p1[0] + ux * 11) + ',' + (p1[1] + uy * 11) + ' L' + (p1[0] - uy * 6) + ',' + (p1[1] + ux * 6) + ' L' + (p1[0] + uy * 6) + ',' + (p1[1] - ux * 6) + 'Z', fill: '#3b2a1a' });
+    M.places.forEach(function (f) {
+      var end = f.focus > 0, t = el('text', vert
+        ? { x: p0[0] + 14, y: end ? p1[1] - 2 : p0[1] + 16, 'text-anchor': 'start' }
+        : { x: end ? W - 6 : 6, y: H - 8, 'text-anchor': end ? 'end' : 'start' });
+      t.textContent = T.places[f.id].name;
+    });
+    M.sights.forEach(function (f) {
+      var c = Walk.strip(M, Walk.centroid(f.outline)), p = XY(f.focus, c.l);
+      p = [clamp(p[0], 18, W - 18), clamp(p[1], 18, H - 18)];
+      var g = el('g', { class: 'mark', 'data-id': f.id, transform: 'translate(' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ')', role: 'button', tabindex: 0, 'aria-label': T.sights[f.id].name });
+      el('circle', { r: 23, fill: 'transparent' }, g);
+      el('circle', { r: 13, class: 'dot' }, g);
+      el('text', {}, g).textContent = CONTENT.meta.order.indexOf(f.id) + 1;
+      g.addEventListener('click', function () { if (performance.now() - lastDrag > 400) jump(f.id); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') jump(f.id); });
+    });
+    var me = el('g', { id: 'me', 'aria-label': T.ui.you });
+    el('path', { d: 'M0,0 L20,-11 A23,23 0 0 1 20,11 Z', fill: 'rgba(138,59,34,.32)' }, me);
+    el('circle', { r: 7, fill: '#8a3b22', stroke: '#f8f1df', 'stroke-width': 2 }, me);
+    capKey = '';
+  }
+  function updateStrip(c) {
+    var me = $('me');
+    if (!me || !XY) return;
+    var a = Walk.strip(M, c.p), b = Walk.strip(M, [c.p[0] + Math.cos(c.view) * 4, c.p[1] + Math.sin(c.view) * 4]);
+    var p = XY(a.a, a.l), q = XY(b.a, b.l);
+    me.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ') rotate(' + ((Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI).toFixed(1) + ')');
+  }
+
+  // ---------- guide and controls ----------
+  function takeControl() {
+    if (!S.guided) return;
+    S.guided = false; S.hold = 0;
+    syncButtons();
+  }
+  function startGuide() {
+    S.guided = true; S.sqT = 0; S.hold = 0; S.cur = -1;
+    if (S.s >= M.total - 0.5) S.s = 0;
+    S.next = 0;
+    while (S.next < stops.length && stops[S.next].cue < S.s - 0.5) S.next++;
+    closeSheet();
+    syncButtons();
+  }
+  function lookAt(f) { return clamp(Walk.bearing(M, S.s, Walk.centroid(f.outline)), -1.75, 1.75); }
+  function jump(id) {
+    var f = M.byId[id];
+    takeControl();
+    S.sqT = 0; S.sq = 0;
+    S.s = f.focus;
+    S.yawT = lookAt(f);
+    if (reduced()) S.yaw = S.yawT;
+  }
+  function update(dt) {
+    var k = reduced() ? 1 : 1 - Math.exp(-dt * 3.2);
+    if (S.sqT) {
+      if (Math.abs(S.s - sq.s) > 0.2) S.s = reduced() ? sq.s : S.s + clamp(sq.s - S.s, -12 * dt, 12 * dt);
+      else S.sq = reduced() ? 1 : Math.min(1, S.sq + dt / 2.4);
+    } else if (S.sq > 0) S.sq = reduced() ? 0 : Math.max(0, S.sq - dt / 2.4);
+    var looking = false;
+    if (S.guided) {
+      if (S.hold > 0) {
+        S.hold -= dt;
+        var f = stops[S.cur];
+        looking = f.kind === 'sight';
+        S.yawT = looking ? lookAt(f) : 0;
+      } else if (S.next >= stops.length) {
+        S.guided = false; syncButtons();
+      } else {
+        var tgt = stops[S.next].cue;
+        S.yawT = 0;
+        S.s = reduced() ? tgt : Math.min(tgt, S.s + SPEED * dt); // reduced motion: the guide steps from stop to stop
+        if (S.s >= tgt - 1e-6) { S.cur = S.next++; S.hold = HOLD; }
+      }
+    }
+    S.yaw += (S.yawT - S.yaw) * k;
+    S.pitch += ((looking || Math.abs(S.yaw) > 0.6 || S.sq > 0.5 ? 0.36 : 0.12) - S.pitch) * k;
+  }
+
+  function syncButtons() {
+    var u = T.ui;
+    document.title = u.title;
+    $('guide').textContent = S.guided ? u.guiding : u.guide; $('guide').setAttribute('aria-pressed', S.guided);
+    $('lookL').textContent = u.look_left; $('lookR').textContent = u.look_right;
+    $('reverse').textContent = u.reverse; $('reverse').setAttribute('aria-pressed', S.reverse);
+    $('square').textContent = S.sqT ? u.square_out : u.square_in; $('square').setAttribute('aria-pressed', !!S.sqT);
+    $('flat').textContent = S.flat ? u.street : u.flat; $('flat').hidden = !have3d;
+    $('more').textContent = u.more;
+    $('speak').textContent = u.speak; $('speak').setAttribute('aria-pressed', S.speak); $('speak').hidden = !window.speechSynthesis;
+    $('evening').textContent = u.evening; $('evening').setAttribute('aria-pressed', S.evening); $('evening').hidden = S.flat;
+    $('rainBtn').textContent = u.rain; $('rainBtn').setAttribute('aria-pressed', S.rain); $('rainBtn').hidden = S.flat;
+    $('tilt').textContent = u.tilt; $('tilt').setAttribute('aria-pressed', S.tilt);
+    $('sheetClose').textContent = u.close;
+    $('slowYes').textContent = u.slow_yes; $('slowNo').textContent = have3d ? u.slow_no : u.close;
+    $('slowText').textContent = have3d ? u.slow : u.no3d; $('slowYes').hidden = !have3d;
+    $('credit').textContent = T.ui.credit;
+    $('notice').textContent = T.notice || ''; $('notice').hidden = !T.notice;
+    app.classList.toggle('flat', S.flat);
+    app.classList.toggle('evening', S.evening && !S.flat);
+    $('rain').hidden = !S.rain || S.flat;
+  }
+  function setLang(l) {
+    S.lang = l; T = CONTENT[l];
+    document.documentElement.lang = l;
+    var box = $('lang'), ls = Object.keys(CONTENT).filter(function (k) { return k !== 'meta'; });
+    box.textContent = '';
+    if (ls.length > 1) ls.forEach(function (k) {
+      var b = document.createElement('button');
+      b.textContent = CONTENT[k].label; b.setAttribute('aria-pressed', k === l); b.setAttribute('lang', k);
+      b.addEventListener('click', function () { setLang(k); });
+      box.appendChild(b);
+    });
+    syncButtons(); buildStrip();
+    if (S.sheet) openSheet(S.sheet);
+    capKey = '';
+  }
+  function setFlat(on) {
+    S.flat = on;
+    syncButtons();
+    requestAnimationFrame(function () { buildStrip(); if (view) view.resize(); });
+  }
+
+  function on(id, fn, keepGuide) { $(id).addEventListener('click', function (e) { if (!keepGuide) takeControl(); fn(e); syncButtons(); }); }
+  function wire() {
+    on('guide', function () { if (S.guided) takeControl(); else startGuide(); }, true);
+    on('lookL', function () { S.yawT = Math.abs(S.yawT - LOOK) < 0.1 ? 0 : LOOK; });
+    on('lookR', function () { S.yawT = Math.abs(S.yawT + LOOK) < 0.1 ? 0 : -LOOK; });
+    on('reverse', function () {
+      var keep = M.total - S.s;
+      S.reverse = !S.reverse; S.sqT = 0; S.sq = 0;
+      setModel(); buildStrip();
+      S.s = keep; S.yaw = S.yawT = 0;
+    });
+    on('square', function () { S.sqT = S.sqT ? 0 : 1; S.yawT = 0; });
+    on('flat', function () { setFlat(!S.flat); });
+    on('more', function () { var m = $('menu'); m.hidden = !m.hidden; $('more').setAttribute('aria-expanded', !m.hidden); requestAnimationFrame(function () { buildStrip(); if (view) view.resize(); }); }, true);
+    on('speak', function () { S.speak = !S.speak; speechSynthesis.cancel(); spoken = ''; if (S.speak) say(lines(), true); }, true); // first speech must start inside the tap (iPhone rule)
+    on('evening', function () { S.evening = !S.evening; }, true);
+    on('rainBtn', function () { S.rain = !S.rain; }, true);
+    on('tilt', toggleTilt);
+    on('sheetClose', closeSheet, true);
+    on('slowYes', function () { $('slow').hidden = true; setFlat(true); }, true);
+    on('slowNo', function () { $('slow').hidden = true; }, true);
+
+    // Drag up/down = walk, swipe sideways = look, tap = pick a building. Works on the street view and on the strip.
+    var g = null;
+    function down(e) {
+      if (e.target.closest && e.target.closest('button:not(.line), #slow, #lang')) return; // a drag may start on a caption
+      takeControl(); syncButtons();
+      g = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, axis: null, id: e.pointerId, target: e.currentTarget, mark: e.target.closest && e.target.closest('.mark') };
+    }
+    function move(e) {
+      if (!g || e.pointerId !== g.id) return;
+      var dx = e.clientX - g.x, dy = e.clientY - g.y;
+      if (!g.axis) {
+        if (Math.hypot(e.clientX - g.x0, e.clientY - g.y0) < 8) return;
+        g.axis = Math.abs(e.clientX - g.x0) > Math.abs(e.clientY - g.y0) ? 'x' : 'y';
+      }
+      g.x = e.clientX; g.y = e.clientY;
+      if (g.axis === 'y' && !S.sqT) S.s = clamp(S.s - dy * DRAG_M, 0, M.total);
+      if (g.axis === 'x') S.yaw = S.yawT = clamp(S.yaw + dx * DRAG_R, -Math.PI, Math.PI);
+      e.preventDefault();
+    }
+    function up(e) {
+      if (!g || e.pointerId !== g.id) return;
+      if (g.axis) lastDrag = performance.now();
+      if (!g.axis && g.target.id === 'stage' && view && !S.flat && e.target.id === 'gl') {
+        var id = view.pick(e.clientX, e.clientY);
+        closeSheet();
+        if (id && M.byId[id] && M.byId[id].kind === 'sight') openSheet(id, keyNow(id));
+      }
+      g = null;
+    }
+    ['stage', 'strip'].forEach(function (id) { $(id).addEventListener('pointerdown', down); });
+    window.addEventListener('pointermove', move, { passive: false });
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', function () { g = null; });
+    // no page scroll, no pinch zoom, no double-tap zoom
+    document.addEventListener('touchmove', function (e) { if (!e.target.closest('#sheet')) e.preventDefault(); }, { passive: false });
+    document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+    document.addEventListener('dblclick', function (e) { e.preventDefault(); });
+    window.addEventListener('keydown', function (e) {
+      var k = { ArrowUp: [3, 0], ArrowDown: [-3, 0], ArrowLeft: [0, 0.2], ArrowRight: [0, -0.2] }[e.key];
+      if (!k) return;
+      takeControl(); syncButtons();
+      if (!S.sqT) S.s = clamp(S.s + k[0], 0, M.total);
+      S.yawT = clamp(S.yawT + k[1], -Math.PI, Math.PI);
+    });
+    var rz;
+    window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { buildStrip(); if (view) view.resize(); }, 80); });
+    // keep the strip drawn at its true size whenever the layout changes
+    if (window.ResizeObserver) new ResizeObserver(function () { if ((svg.clientWidth + 'x' + svg.clientHeight) !== stripSize) buildStrip(); }).observe($('strip'));
+  }
+
+  // Turn the phone to look around (only offered where the browser allows it).
+  var tilt0 = null;
+  function onTilt(e) {
+    if (e.alpha == null || !S.tilt) return;
+    // Compass direction the back of the phone points, from all three angles (alpha alone flips when the phone is upright).
+    var r = Math.PI / 180, a = e.alpha * r, b = e.beta * r, c = e.gamma * r;
+    var vx = -Math.cos(a) * Math.sin(c) - Math.sin(a) * Math.sin(b) * Math.cos(c), vy = -Math.sin(a) * Math.sin(c) + Math.cos(a) * Math.sin(b) * Math.cos(c);
+    if (Math.abs(vx) + Math.abs(vy) < 0.05) return; // lying flat: no heading
+    var head = Math.atan2(vx, vy);
+    if (tilt0 == null) tilt0 = head;
+    S.yaw = S.yawT = angDiff(tilt0, head); // turning the phone to the left looks left
+  }
+  function toggleTilt() {
+    if (S.tilt) { S.tilt = false; window.removeEventListener('deviceorientation', onTilt); return; }
+    var go = function () { S.tilt = true; tilt0 = null; window.addEventListener('deviceorientation', onTilt); syncButtons(); };
+    var D = window.DeviceOrientationEvent;
+    if (D && D.requestPermission) D.requestPermission().then(function (r) { if (r === 'granted') go(); else $('tilt').hidden = true; }).catch(function () { $('tilt').hidden = true; });
+    else go();
+  }
+  function probeTilt() {
+    if (!window.DeviceOrientationEvent || !window.isSecureContext || !('ontouchstart' in window)) return;
+    $('tilt').hidden = false;
+  }
+
+  // ---------- frame loop ----------
+  var last = 0, acc = 0, frames = 0, windows = 0, dbg = qs.has('debug');
+  function frame(now) {
+    var dt = Math.min(0.1, (now - last) / 1000 || 0);
+    last = now;
+    if (!S.first) S.first = performance.now();
+    update(dt);
+    var c = cam();
+    renderCaption();
+    updateStrip(c);
+    if (view && !S.flat) view.frame(c, now / 1000, dt, { evening: S.evening, reduced: reduced() });
+    acc += dt; frames++;
+    if (acc >= 2) {
+      S.fps = frames / acc; acc = 0; frames = 0; windows++;
+      if (have3d && !S.flat && !S.perfAsked && windows >= 3 && S.fps < SLOW_FPS && !qs.has('noperf')) { S.perfAsked = true; $('slow').hidden = false; }
+    }
+    if (dbg) {
+      $('debug').hidden = false;
+      $('debug').textContent = 'fps ' + S.fps.toFixed(0) + (S.flat ? ' (flat)' : '') + '   at ' + S.s.toFixed(1) + ' / ' + M.total.toFixed(1) + ' m\n' +
+        'sight          side   along   off\n' +
+        M.sights.concat(M.places).map(function (f) { return f.id.padEnd(15) + f.side.padEnd(7) + f.along.toFixed(1).padStart(5) + f.off.toFixed(1).padStart(6); }).join('\n') +
+        '\nset back > ' + Walk.TUNE.setBack + ' m, caption within ' + Walk.TUNE.radius + ' m';
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- start ----------
+  T = CONTENT[S.lang];
+  setModel();
+  if (window.View3D && !qs.has('flat')) {
+    try { view = View3D.create($('gl'), GEOM, Walk.build(GEOM, false)); } catch (err) { console.warn('3D view unavailable: ' + err.message); view = null; }
+  }
+  have3d = !!view;
+  // GPU context lost (phones do this in the background): carry on flat, and go back to 3D when it returns.
+  function hook() {
+    view.onLost = function () { view = null; have3d = false; setFlat(true); };
+    view.onRestored = function () {
+      try { view = View3D.create($('gl'), GEOM, Walk.build(GEOM, false)); } catch (err) { view = null; }
+      if (view) { have3d = true; hook(); setFlat(false); }
+    };
+  }
+  if (view) hook();
+  S.flat = !have3d;
+  wire();
+  setLang(S.lang);
+  probeTilt();
+  if (!have3d && !qs.has('flat') && window.View3D) $('slow').hidden = false; // tell the walker why the map is flat
+  startGuide();
+  window.__walk = { S: S, model: function () { return M; }, captionIds: function () { return Object.keys(capIds); }, cam: cam, view: function () { return view; } };
+  requestAnimationFrame(function (t) { last = t; buildStrip(); requestAnimationFrame(frame); });
+})();
+
+</script>
+</body>
+</html>
