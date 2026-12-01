@@ -96,6 +96,8 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
   </div>
   <div id="strip"><svg id="map" xmlns="http://www.w3.org/2000/svg" role="img"></svg></div>
   <div id="menu" hidden>
+    <button id="rich" aria-pressed="true"></button>
+    <button id="simple" aria-pressed="false"></button>
     <button id="speak" aria-pressed="false"></button>
     <button id="evening" aria-pressed="false"></button>
     <button id="rainBtn" aria-pressed="false"></button>
@@ -117,7 +119,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
  <div id="credit"></div>
 </div>
 <script>window.__GEOM={"credit":"© OpenStreetMap contributors","licence":"ODbL 1.0, https://www.openstreetmap.org/copyright","source":"Overpass API, one request","fetched":"2026-12-01T11:00:36Z","path":{"osm":["way/286239217","way/352982541","way/1261410656"],"osm_names":["Via dei Mercanti","Via Mercanti"],"line":[[9.1884654,45.4647088],[9.188246,45.4648046],[9.1880623,45.4648788],[9.1878818,45.4649518],[9.1876296,45.4650538],[9.1875662,45.4650772],[9.1873971,45.4651438],[9.1873822,45.4651495],[9.1873246,45.4651718],[9.1868373,45.4653592]]},"sights":{"ragione":{"osm":"way/27626058","osm_name":"Palazzo della Ragione","outline":[[9.1874408,45.4648353],[9.187446,45.4648422],[9.1874746,45.4648767],[9.1875583,45.4649791],[9.1878086,45.4648785],[9.1878236,45.4648724],[9.1881199,45.4647533],[9.1880065,45.4646053],[9.1878852,45.4646551],[9.1877139,45.4647255],[9.1874408,45.4648353]]},"giureconsulti":{"osm":"way/27626227","osm_name":"Palazzo dei Giureconsulti","outline":[[9.1874811,45.4651957],[9.1875072,45.4651837],[9.1876791,45.4651213],[9.1880092,45.4649906],[9.1880464,45.4650403],[9.1881154,45.4650111],[9.1880823,45.4649624],[9.1882044,45.4649145],[9.1883916,45.464841],[9.1884332,45.4648806],[9.1884327,45.4649478],[9.1884013,45.4649902],[9.1878665,45.4651989],[9.1877673,45.4652376],[9.1875726,45.4653122],[9.1874811,45.4651957]]},"osii":{"osm":"way/435768737","osm_name":"Loggia degli Osii","outline":[[9.1877523,45.4644545],[9.1877325,45.4644653],[9.1876225,45.4645251],[9.1875312,45.4645747],[9.1874791,45.4645313],[9.1875597,45.4644822],[9.1875646,45.4644867],[9.1876133,45.4644607],[9.1877054,45.4644114],[9.1877523,45.4644545]]},"palatine":{"osm":"way/435768740","osm_name":"Scuole Palatine","outline":[[9.1872512,45.4647251],[9.1872674,45.4647169],[9.1873002,45.4647017],[9.1875055,45.4645951],[9.1875359,45.4645793],[9.1875312,45.4645747],[9.1874791,45.4645313],[9.1873967,45.4644699],[9.1871799,45.4646056],[9.1871479,45.4646263],[9.1872512,45.4647251]]}},"parts":{"giureconsulti_tower":{"osm":"way/440457155","osm_name":"Torre del Palazzo dei Giureconsulti","outline":[[9.1880092,45.4649906],[9.1880464,45.4650403],[9.1881126,45.4650105],[9.1880823,45.4649624],[9.188045,45.4649768],[9.1880092,45.4649906]]}},"backdrops":{"duomo":{"osm":"relation/18017026","osm_name":"Duomo di Milano","outline":[[9.192292,45.4644589],[9.1923921,45.4644585],[9.1923923,45.4644774],[9.192444,45.4644772],[9.1924435,45.4644376],[9.1924177,45.4644377],[9.192417,45.464384],[9.1924541,45.4643838],[9.1924538,45.4643584],[9.1925769,45.4642699],[9.1925921,45.4642804],[9.1926144,45.4642643],[9.1926142,45.4642446],[9.192592,45.4642445],[9.1925905,45.4641142],[9.1926126,45.464114],[9.1926124,45.4640928],[9.19259,45.4640776],[9.1925749,45.4640881],[9.1924496,45.4640027],[9.1924493,45.4639773],[9.1924122,45.4639775],[9.1924116,45.4639292],[9.1924374,45.463929],[9.192437,45.4638897],[9.1923853,45.4638899],[9.1923855,45.4639087],[9.1922855,45.4639091],[9.1922852,45.4638904],[9.192245,45.4638905],[9.1922453,45.4639093],[9.1921695,45.4639097],[9.1921693,45.4638917],[9.1921686,45.4638377],[9.1922017,45.4638376],[9.1922012,45.4637935],[9.192134,45.4637938],[9.1921343,45.4638158],[9.1920977,45.463816],[9.1920976,45.4638134],[9.1920892,45.4638134],[9.1920808,45.4638134],[9.1920808,45.4638161],[9.1920443,45.4638162],[9.192044,45.4637942],[9.191999,45.4637944],[9.1919993,45.4638164],[9.1919464,45.4637835],[9.1918414,45.463784],[9.1917893,45.4638174],[9.191789,45.4637953],[9.191744,45.4637955],[9.1917443,45.4638176],[9.1916543,45.4638179],[9.191654,45.4637959],[9.1915868,45.4637962],[9.1915873,45.4638403],[9.1916247,45.4638401],[9.1916254,45.4638941],[9.1916256,45.463912],[9.191548,45.4639124],[9.1915477,45.4638936],[9.1915075,45.4638938],[9.1915078,45.4639125],[9.1914257,45.4639129],[9.1914254,45.4638941],[9.1913852,45.4638943],[9.1913855,45.4639131],[9.1913025,45.4639134],[9.1913022,45.4638947],[9.191262,45.4638949],[9.1912623,45.4639136],[9.1911797,45.463914],[9.1911795,45.4638952],[9.1911393,45.4638954],[9.1911395,45.4639142],[9.1910574,45.4639145],[9.1910572,45.4638958],[9.191017,45.4638959],[9.1910172,45.4639147],[9.1909338,45.4639151],[9.1909336,45.4638963],[9.1908934,45.4638965],[9.1908936,45.4639152],[9.1908114,45.4639156],[9.1908112,45.4638968],[9.190771,45.463897],[9.1907712,45.4639158],[9.1906891,45.4639161],[9.1906887,45.4638884],[9.1906066,45.4638888],[9.1906069,45.4639163],[9.1906073,45.463946],[9.1906304,45.463946],[9.1906308,45.4639746],[9.1906311,45.4640031],[9.1906079,45.4640032],[9.1906083,45.4640332],[9.1906315,45.4640331],[9.1906318,45.4640611],[9.1906321,45.464089],[9.190609,45.4640891],[9.1906093,45.464119],[9.1906097,45.464149],[9.1906328,45.4641489],[9.1906333,45.4641848],[9.1906303,45.4641848],[9.1906303,45.4641899],[9.1906304,45.4641951],[9.1906334,45.4641951],[9.1906338,45.464231],[9.1906107,45.4642311],[9.190611,45.4642611],[9.1906114,45.464291],[9.1906345,45.4642909],[9.1906348,45.464319],[9.1906352,45.4643471],[9.1906121,45.4643472],[9.1906124,45.4643771],[9.1906356,45.464377],[9.190636,45.4644061],[9.1906363,45.4644351],[9.1906131,45.4644351],[9.1906135,45.4644661],[9.1906138,45.4644931],[9.190696,45.4644927],[9.1906956,45.4644659],[9.1907778,45.4644656],[9.190778,45.4644845],[9.1908182,45.4644843],[9.190818,45.4644654],[9.1909002,45.464465],[9.1909004,45.464484],[9.1909406,45.4644838],[9.1909404,45.4644649],[9.1910238,45.4644645],[9.191024,45.4644834],[9.1910642,45.4644833],[9.191064,45.4644643],[9.1911461,45.464464],[9.1911463,45.4644829],[9.1911865,45.4644827],[9.1911863,45.4644638],[9.1912688,45.4644634],[9.1912691,45.4644824],[9.1913093,45.4644822],[9.191309,45.4644632],[9.191392,45.4644629],[9.1913923,45.4644818],[9.1914321,45.4644816],[9.1914322,45.4644627],[9.1915143,45.4644623],[9.1915146,45.4644813],[9.1915548,45.4644811],[9.1915545,45.4644624],[9.1916322,45.4644618],[9.1916324,45.4644788],[9.1916326,45.4644957],[9.191633,45.4645296],[9.1915956,45.4645297],[9.1915961,45.4645752],[9.1916633,45.4645749],[9.1916631,45.4645522],[9.1917531,45.4645518],[9.1917533,45.4645745],[9.1917983,45.4645743],[9.1917981,45.4645516],[9.1918511,45.4645853],[9.1919561,45.4645848],[9.192008,45.4645507],[9.1920083,45.4645734],[9.1920533,45.4645732],[9.192053,45.4645505],[9.1921431,45.4645501],[9.1921433,45.4645728],[9.1922105,45.4645725],[9.19221,45.464527],[9.1921769,45.4645272],[9.1921765,45.4644933],[9.1921763,45.4644764],[9.192176,45.4644595],[9.1922518,45.4644591],[9.1922521,45.464478],[9.1922923,45.4644779],[9.192292,45.4644589]]},"cordusio":{"osm":"way/145016432","osm_name":"Piazza Cordusio","outline":[[9.186248,45.4656768],[9.1863432,45.4657153],[9.1863852,45.4657279],[9.1864263,45.4657391],[9.186471,45.4657472],[9.1864918,45.4657513],[9.1865105,45.4657513],[9.1865291,45.4657516],[9.1865449,45.4657509],[9.1865632,45.4657489],[9.1865824,45.4657466],[9.1866048,45.465743],[9.1866242,45.4657392],[9.1866454,45.465734],[9.1866667,45.4657274],[9.1866879,45.4657201],[9.1867039,45.4657142],[9.1867236,45.4657055],[9.1867476,45.4656925],[9.1867667,45.465682],[9.1867797,45.4656726],[9.1867886,45.4656667],[9.1868116,45.4656518],[9.186836,45.4656329],[9.1868531,45.4656151],[9.186865,45.4656032],[9.1868723,45.4655632],[9.1868712,45.4655557],[9.1868722,45.4655254],[9.1868701,45.4654965],[9.1868678,45.4654635],[9.1868614,45.465437],[9.1868635,45.4654268],[9.1868373,45.4653592],[9.1868203,45.4653152],[9.1868027,45.4652862],[9.1867286,45.4651954],[9.1867217,45.4651985],[9.1866934,45.4651733],[9.1866491,45.4651372],[9.186657,45.4651307],[9.1866107,45.4650981],[9.1865698,45.4650725],[9.1865494,45.4650597],[9.1865245,45.4650877],[9.1865123,45.4651025],[9.1864974,45.4651184],[9.186476,45.4651412],[9.1864476,45.465174],[9.1863901,45.4651855],[9.1862914,45.4652499],[9.1861352,45.4653675],[9.1861213,45.465378],[9.1861058,45.4653896],[9.1860368,45.4654342],[9.1860523,45.4654512],[9.1861981,45.4656195],[9.186248,45.4656768]]}},"neighbours":[{"osm":"way/44832903","outline":[[9.186392,45.4660509],[9.1864474,45.4659161],[9.1865105,45.4657513],[9.1865291,45.4657516],[9.1865449,45.4657509],[9.1865632,45.4657489],[9.1865824,45.4657466],[9.1866048,45.465743],[9.1866242,45.4657392],[9.1866454,45.465734],[9.1866667,45.4657274],[9.1866879,45.4657201],[9.1867039,45.4657142],[9.1867236,45.4657055],[9.1867476,45.4656925],[9.1867667,45.465682],[9.1867797,45.4656726],[9.1867886,45.4656667],[9.1869843,45.4656672],[9.1880412,45.4656669],[9.188188,45.4658307],[9.1878669,45.4660143],[9.1876683,45.4661279],[9.1876496,45.4661389],[9.1876078,45.4661636],[9.1875757,45.4661755],[9.187533,45.4661912],[9.1865923,45.4660747],[9.1863988,45.4660512],[9.186392,45.4660509]]},{"osm":"way/45179237","outline":[[9.1872586,45.4652817],[9.1871732,45.4653169],[9.1868614,45.465437],[9.1868678,45.4654635],[9.1868701,45.4654965],[9.1868722,45.4655254],[9.1868712,45.4655557],[9.1873097,45.4655557],[9.1874252,45.4655544],[9.1874246,45.4654669],[9.1874108,45.4654526],[9.1873549,45.465398],[9.1872586,45.4652817]]},{"osm":"way/83605157","outline":[[9.1880944,45.4654732],[9.1882357,45.4654118],[9.1883259,45.4653707],[9.1883394,45.465363],[9.1883009,45.4653161],[9.1881917,45.4653626],[9.1881524,45.4653131],[9.1882578,45.4652683],[9.1881695,45.465119],[9.1878913,45.4652292],[9.1878835,45.4652479],[9.1879014,45.46527],[9.187974,45.4653464],[9.1880944,45.4654732]]},{"osm":"way/298674402","outline":[[9.1867076,45.4655211],[9.1867823,45.4655189],[9.1867813,45.4655022],[9.1867066,45.4655044],[9.1867076,45.4655211]]},{"osm":"way/369882289","outline":[[9.1872586,45.4652817],[9.1873336,45.4652511],[9.1874252,45.4652137],[9.1874715,45.4652724],[9.1875287,45.465345],[9.1875411,45.4653607],[9.1874504,45.4653897],[9.1874335,45.4653681],[9.1873549,45.465398],[9.1872586,45.4652817]]},{"osm":"way/369882292","outline":[[9.1874252,45.4655544],[9.1874839,45.4655545],[9.187874,45.4655552],[9.1878873,45.4655383],[9.1879021,45.4655195],[9.1877273,45.4653262],[9.187682,45.4653203],[9.1875807,45.4653605],[9.1875411,45.4653607],[9.1874504,45.4653897],[9.1874648,45.46545],[9.1874108,45.4654526],[9.1874246,45.4654669],[9.1874252,45.4655544]]},{"osm":"way/369882296","outline":[[9.188437,45.4653199],[9.1884369,45.4651811],[9.1884369,45.4650463],[9.1883636,45.4650442],[9.1881695,45.465119],[9.1882578,45.4652683],[9.1883009,45.4653161],[9.1883394,45.465363],[9.188437,45.4653199]]},{"osm":"way/435768732","outline":[[9.1884282,45.4644576],[9.188271,45.4644591],[9.1882755,45.4645134],[9.1882247,45.4645149],[9.188176,45.4644515],[9.1880441,45.4645048],[9.1882181,45.4647145],[9.1884299,45.464628],[9.1884282,45.46454],[9.1884282,45.4644576]]},{"osm":"way/435768741","outline":[[9.1872674,45.4647169],[9.1873146,45.464769],[9.1873586,45.4648176],[9.1873992,45.4648624],[9.1874203,45.4648533],[9.1874336,45.4648476],[9.187446,45.4648422],[9.1874746,45.4648767],[9.1874605,45.4648829],[9.1874239,45.4648989],[9.1873739,45.4649207],[9.1873648,45.4649093],[9.1872838,45.4649423],[9.1872281,45.4648749],[9.1872363,45.4648709],[9.1871964,45.4648218],[9.1871565,45.4647886],[9.1872248,45.464741],[9.1872512,45.4647251],[9.1872674,45.4647169]]},{"osm":"way/435768743","outline":[[9.1870198,45.4648266],[9.1870507,45.4648444],[9.1870599,45.4648558],[9.1870735,45.4648726],[9.1870896,45.4648661],[9.1871848,45.4649827],[9.1872475,45.4649571],[9.1872838,45.4649423],[9.1873648,45.4649093],[9.1873739,45.4649207],[9.1874579,45.4650224],[9.1873383,45.4650704],[9.1873374,45.4650707],[9.1872175,45.4651188],[9.187214,45.4651144],[9.1871731,45.4650598],[9.1871304,45.4650766],[9.1871081,45.4650486],[9.1871388,45.4650364],[9.1870301,45.4648999],[9.1870173,45.4649009],[9.1869678,45.4648694],[9.1870198,45.4648266]]},{"osm":"way/435768745","outline":[[9.1871565,45.4647886],[9.1871964,45.4648218],[9.1872363,45.4648709],[9.1872281,45.4648749],[9.1872838,45.4649423],[9.1872475,45.4649571],[9.1871848,45.4649827],[9.1870896,45.4648661],[9.1870735,45.4648726],[9.1870599,45.4648558],[9.1871093,45.4648214],[9.1871565,45.4647886]]},{"osm":"relation/1227161","outline":[[9.1899175,45.4648568],[9.1898781,45.464857],[9.1898771,45.4647542],[9.1897943,45.464754],[9.1897927,45.4647918],[9.1897766,45.4647916],[9.1896225,45.4647901],[9.1896067,45.4647834],[9.1896022,45.4647831],[9.1892507,45.4647844],[9.1890432,45.4647852],[9.1888752,45.4647862],[9.1887818,45.4647857],[9.1886231,45.4647869],[9.1886223,45.464824],[9.1886237,45.4648631],[9.188626,45.4650895],[9.188646,45.4650895],[9.1891857,45.4650866],[9.1891851,45.4649451],[9.1891848,45.4649095],[9.1892096,45.4649098],[9.1892538,45.4649092],[9.1893067,45.4649102],[9.189331,45.4649101],[9.1893323,45.4649459],[9.1893332,45.4653288],[9.1893333,45.4653698],[9.1893344,45.4653483],[9.1893345,45.465544],[9.1897787,45.4655427],[9.1898305,45.4654815],[9.1899148,45.4654418],[9.1899175,45.4648568]]},{"osm":"relation/6462575","outline":[[9.1879358,45.4643743],[9.1879165,45.4643838],[9.1877783,45.4644519],[9.1877601,45.4644608],[9.1877523,45.4644545],[9.1877054,45.4644114],[9.1876869,45.4643924],[9.1876964,45.4643857],[9.1876153,45.4643319],[9.187685,45.4642906],[9.1878194,45.4643088],[9.1878387,45.4642963],[9.1879277,45.4642402],[9.1879274,45.4641964],[9.187927,45.464143],[9.1881374,45.4640115],[9.1883468,45.4638805],[9.1884232,45.4639398],[9.1884256,45.4641917],[9.1884282,45.4644576],[9.188271,45.4644591],[9.1882689,45.4644328],[9.1881628,45.4644344],[9.188176,45.4644515],[9.1880441,45.4645048],[9.1879358,45.4643743]]},{"osm":"relation/6462576","outline":[[9.1871076,45.4646425],[9.1870226,45.4647079],[9.1869831,45.4647383],[9.1867332,45.4649279],[9.1865494,45.4650597],[9.1865698,45.4650725],[9.1866107,45.4650981],[9.1866563,45.465131],[9.1866491,45.4651372],[9.1866934,45.4651733],[9.1867217,45.4651985],[9.1867286,45.4651954],[9.1867678,45.4652379],[9.1868027,45.4652862],[9.1871918,45.4651324],[9.1871855,45.4651239],[9.187214,45.4651144],[9.1871731,45.4650598],[9.1871304,45.4650766],[9.1871081,45.4650486],[9.1871388,45.4650364],[9.1870301,45.4648999],[9.1870173,45.4649009],[9.1869678,45.4648694],[9.1870198,45.4648266],[9.1870507,45.4648444],[9.1870599,45.4648558],[9.1871093,45.4648214],[9.1871565,45.4647886],[9.1872248,45.464741],[9.1872512,45.4647251],[9.1871479,45.4646263],[9.1871076,45.4646425]]}]};</script>
-<script>window.__CONTENT={"meta":{"status":"Test copy. It needs a proper fact check before any launch.","fact_trail":"Piazza Mercanti pages on introducingmilan.com, aviewoncities.com, mitosettembremusica.it, thetrainline.com, foresyteapp.com and aaa.com.","default":"en","order":["ragione","giureconsulti","osii","palatine"]},"en":{"label":"English","speech":"en-GB","notice":"","ui":{"title":"Via Mercanti walk","guide":"Guide me","look_left":"Look left","look_right":"Look right","reverse":"Reverse walk","story":"Story","close":"Close","flat":"Flat map","street":"3D street","more":"More","speak":"Read aloud","evening":"Evening light","rain":"Rain","tilt":"Turn phone to look","square_in":"Step into the square","square_out":"Back to the street","slow":"The 3D street is running slowly on this phone.","slow_yes":"Use the flat map","slow_no":"Keep 3D","no3d":"This phone cannot show the 3D street. Here is the flat map.","map":"Map of the walk","you":"You are here","to":"to","credit":"© OpenStreetMap contributors","resume":"Continue the walk","pause":"Pause"},"side":{"left":"On your left","right":"On your right","left_far":"Set back on your left","right_far":"Set back on your right","ahead":"Ahead","behind":"Behind you"},"places":{"duomo":{"name":"Duomo","caption":"You're at the Duomo's north-west corner. This street is young for Milan. It was cut through the old market precinct in 1865, to join the Duomo and Cordusio."},"cordusio":{"name":"Piazza Cordusio","caption":"Piazza Cordusio. The walk ends here."}},"sights":{"ragione":{"name":"Palazzo della Ragione","caption":"Palazzo della Ragione. Milan's red-brick hall of justice, opened in 1233.","story":"Under the open arches, the city held a market every day. Upstairs, judges sat until the 1700s. The top storey came later, in 1773. Walk under the arches to reach the old Merchants' Square."},"giureconsulti":{"name":"Palazzo dei Giureconsulti","caption":"Palazzo dei Giureconsulti, ordered in 1561. Look up at the clock tower.","story":"Pope Pius IV, a Milanese, ordered this palace. Vincenzo Seregni designed it. It once housed the Chamber of Commerce. For years, Milan's working day ran by its clock."},"osii":{"name":"Loggia degli Osii","caption":"The Loggia degli Osii, from 1316, in black and white marble.","story":"Matteo Visconti, lord of Milan, had it built. Its balcony was the city's noticeboard. Laws and verdicts were called out from there."},"palatine":{"name":"Scuole Palatine","caption":"The Scuole Palatine, a Baroque front from 1645.","story":"Milan's top school taught here from the Middle Ages on."}}},"it":{"label":"Italiano","speech":"it-IT","notice":"machine-made, not checked","ui":{"title":"Passeggiata in Via Mercanti","guide":"Guidami","look_left":"Guarda a sinistra","look_right":"Guarda a destra","reverse":"Inverti percorso","story":"Storia","close":"Chiudi","flat":"Mappa piatta","street":"Strada 3D","more":"Altro","speak":"Leggi ad alta voce","evening":"Luce della sera","rain":"Pioggia","tilt":"Gira il telefono per guardare","square_in":"Entra nella piazza","square_out":"Torna in strada","slow":"La strada 3D è lenta su questo telefono.","slow_yes":"Usa la mappa piatta","slow_no":"Tieni il 3D","no3d":"Questo telefono non può mostrare la strada 3D. Ecco la mappa piatta.","map":"Mappa della passeggiata","you":"Sei qui","to":"a","credit":"© OpenStreetMap contributors","resume":"Continua la passeggiata","pause":"Pausa"},"side":{"left":"Alla tua sinistra","right":"Alla tua destra","left_far":"Arretrato, alla tua sinistra","right_far":"Arretrato, alla tua destra","ahead":"Davanti a te","behind":"Dietro di te"},"places":{"duomo":{"name":"Duomo","caption":"Sei all'angolo nord-ovest del Duomo. Questa via è giovane per Milano. Fu aperta attraverso l'antico quartiere del mercato nel 1865, per unire il Duomo e il Cordusio."},"cordusio":{"name":"Piazza Cordusio","caption":"Piazza Cordusio. La passeggiata finisce qui."}},"sights":{"ragione":{"name":"Palazzo della Ragione","caption":"Palazzo della Ragione. Il palazzo di giustizia in mattoni rossi di Milano, aperto nel 1233.","story":"Sotto gli archi aperti, la città teneva mercato ogni giorno. Al piano di sopra, i giudici sedettero fino al Settecento. L'ultimo piano arrivò più tardi, nel 1773. Passa sotto gli archi per raggiungere l'antica Piazza dei Mercanti."},"giureconsulti":{"name":"Palazzo dei Giureconsulti","caption":"Palazzo dei Giureconsulti, ordinato nel 1561. Guarda in alto, verso la torre dell'orologio.","story":"Papa Pio IV, milanese, ordinò questo palazzo. Lo progettò Vincenzo Seregni. Un tempo ospitava la Camera di Commercio. Per anni, la giornata di lavoro di Milano seguì il suo orologio."},"osii":{"name":"Loggia degli Osii","caption":"La Loggia degli Osii, del 1316, in marmo bianco e nero.","story":"La fece costruire Matteo Visconti, signore di Milano. Il suo balcone era la bacheca della città. Da lì si proclamavano leggi e sentenze."},"palatine":{"name":"Scuole Palatine","caption":"Le Scuole Palatine, una facciata barocca del 1645.","story":"Qui insegnò la scuola più importante di Milano, dal Medioevo in poi."}}}};</script>
+<script>window.__CONTENT={"meta":{"status":"Test copy. It needs a proper fact check before any launch.","fact_trail":"Piazza Mercanti pages on introducingmilan.com, aviewoncities.com, mitosettembremusica.it, thetrainline.com, foresyteapp.com and aaa.com.","default":"en","order":["ragione","giureconsulti","osii","palatine"]},"en":{"label":"English","speech":"en-GB","notice":"","ui":{"title":"Via Mercanti walk","guide":"Guide me","look_left":"Look left","look_right":"Look right","reverse":"Reverse walk","story":"Story","close":"Close","flat":"Flat map","street":"3D street","more":"More","speak":"Read aloud","evening":"Evening light","rain":"Rain","tilt":"Turn phone to look","square_in":"Step into the square","square_out":"Back to the street","slow":"The 3D street is running slowly on this phone.","slow_yes":"Use the flat map","slow_no":"Keep 3D","no3d":"This phone cannot show the 3D street. Here is the flat map.","map":"Map of the walk","you":"You are here","to":"to","credit":"© OpenStreetMap contributors","resume":"Continue the walk","pause":"Pause","rich":"Rich","simple":"Simple"},"side":{"left":"On your left","right":"On your right","left_far":"Set back on your left","right_far":"Set back on your right","ahead":"Ahead","behind":"Behind you"},"places":{"duomo":{"name":"Duomo","caption":"You're at the Duomo's north-west corner. This street is young for Milan. It was cut through the old market precinct in 1865, to join the Duomo and Cordusio."},"cordusio":{"name":"Piazza Cordusio","caption":"Piazza Cordusio. The walk ends here."}},"sights":{"ragione":{"name":"Palazzo della Ragione","caption":"Palazzo della Ragione. Milan's red-brick hall of justice, opened in 1233.","story":"Under the open arches, the city held a market every day. Upstairs, judges sat until the 1700s. The top storey came later, in 1773. Walk under the arches to reach the old Merchants' Square."},"giureconsulti":{"name":"Palazzo dei Giureconsulti","caption":"Palazzo dei Giureconsulti, ordered in 1561. Look up at the clock tower.","story":"Pope Pius IV, a Milanese, ordered this palace. Vincenzo Seregni designed it. It once housed the Chamber of Commerce. For years, Milan's working day ran by its clock."},"osii":{"name":"Loggia degli Osii","caption":"The Loggia degli Osii, from 1316, in black and white marble.","story":"Matteo Visconti, lord of Milan, had it built. Its balcony was the city's noticeboard. Laws and verdicts were called out from there."},"palatine":{"name":"Scuole Palatine","caption":"The Scuole Palatine, a Baroque front from 1645.","story":"Milan's top school taught here from the Middle Ages on."}}},"it":{"label":"Italiano","speech":"it-IT","notice":"machine-made, not checked","ui":{"title":"Passeggiata in Via Mercanti","guide":"Guidami","look_left":"Guarda a sinistra","look_right":"Guarda a destra","reverse":"Inverti percorso","story":"Storia","close":"Chiudi","flat":"Mappa piatta","street":"Strada 3D","more":"Altro","speak":"Leggi ad alta voce","evening":"Luce della sera","rain":"Pioggia","tilt":"Gira il telefono per guardare","square_in":"Entra nella piazza","square_out":"Torna in strada","slow":"La strada 3D è lenta su questo telefono.","slow_yes":"Usa la mappa piatta","slow_no":"Tieni il 3D","no3d":"Questo telefono non può mostrare la strada 3D. Ecco la mappa piatta.","map":"Mappa della passeggiata","you":"Sei qui","to":"a","credit":"© OpenStreetMap contributors","resume":"Continua la passeggiata","pause":"Pausa","rich":"Ricco","simple":"Semplice"},"side":{"left":"Alla tua sinistra","right":"Alla tua destra","left_far":"Arretrato, alla tua sinistra","right_far":"Arretrato, alla tua destra","ahead":"Davanti a te","behind":"Dietro di te"},"places":{"duomo":{"name":"Duomo","caption":"Sei all'angolo nord-ovest del Duomo. Questa via è giovane per Milano. Fu aperta attraverso l'antico quartiere del mercato nel 1865, per unire il Duomo e il Cordusio."},"cordusio":{"name":"Piazza Cordusio","caption":"Piazza Cordusio. La passeggiata finisce qui."}},"sights":{"ragione":{"name":"Palazzo della Ragione","caption":"Palazzo della Ragione. Il palazzo di giustizia in mattoni rossi di Milano, aperto nel 1233.","story":"Sotto gli archi aperti, la città teneva mercato ogni giorno. Al piano di sopra, i giudici sedettero fino al Settecento. L'ultimo piano arrivò più tardi, nel 1773. Passa sotto gli archi per raggiungere l'antica Piazza dei Mercanti."},"giureconsulti":{"name":"Palazzo dei Giureconsulti","caption":"Palazzo dei Giureconsulti, ordinato nel 1561. Guarda in alto, verso la torre dell'orologio.","story":"Papa Pio IV, milanese, ordinò questo palazzo. Lo progettò Vincenzo Seregni. Un tempo ospitava la Camera di Commercio. Per anni, la giornata di lavoro di Milano seguì il suo orologio."},"osii":{"name":"Loggia degli Osii","caption":"La Loggia degli Osii, del 1316, in marmo bianco e nero.","story":"La fece costruire Matteo Visconti, signore di Milano. Il suo balcone era la bacheca della città. Da lì si proclamavano leggi e sentenze."},"palatine":{"name":"Scuole Palatine","caption":"Le Scuole Palatine, una facciata barocca del 1645.","story":"Qui insegnò la scuola più importante di Milano, dal Medioevo in poi."}}}};</script>
 <script>
 // ---- src/geo.js ----
 // Side maths. Shared by the page, the build scripts and the unit test.
@@ -323,7 +325,9 @@ if (typeof module !== 'undefined') module.exports = Walk;
 <script>
 // ---- src/art.js ----
 /* Art: hand-drawn "travel sketchbook / pop-up book" building fronts on a 2D canvas.
-   Plain script, global `Art`. Work in metres (x from left, y up from the ground line). No text, no Math.random. */
+   Plain script, global `Art`. Work in metres (x from left, y up from the ground line).
+   No text, no Math.random (two seeded PRNGs: P.r = layout decisions, rd = decoration; the mask pass and
+   Art.info replay the same layout, so openings line up). Passes: colour (default), 'mask' (recess shapes only). */
 var Art = (function () {
   'use strict';
   var PAPER = [246, 238, 219], SEP = [59, 42, 26], PI = Math.PI, TAU = PI * 2;
@@ -337,7 +341,7 @@ var Art = (function () {
   function rect(x0, y0, x1, y1) { return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; }
   function ell(cx, cy, rx, ry, n) { var p = [], i; n = n || 24; for (i = 0; i < n; i++) p.push([cx + rx * Math.cos(TAU * i / n), cy + ry * Math.sin(TAU * i / n)]); return p; }
   function dome(cx, cy, rx, ry, n) { var p = [], i; n = n || 16; for (i = 0; i <= n; i++) p.push([cx + rx * Math.cos(PI * i / n), cy + ry * Math.sin(PI * i / n)]); return p; }
-  // opening: from (x0,yb) up and over to (x1,yb); spring height sp; pointed = gothic two-centre arch
+  // opening: from (x0,yb) up and over to (x1,yb); spring height sp; pt = gothic two-centre arch
   function arch(x0, x1, yb, sp, pt) {
     var p = [[x0, yb]], w = x1 - x0, n = 10, i, a, cx = (x0 + x1) / 2;
     if (pt) {
@@ -351,454 +355,675 @@ var Art = (function () {
     p.push([x1, yb]); return p;
   }
 
-  // ---------- painter: all drawing helpers for one draw call ----------
-  function mk(ctx, w, h, o, kind, W, pal) {
-    var s = w / W, r = rng(((o.seed | 0) * 2654435761) ^ hash(kind) ^ (((o.variant | 0) + 1) * 40503)),
-      lw = Math.max(1.6, s * 0.055), P = { W: W, H: h / s, s: s, r: r, lt: lt, dk: dk, sil: [] };
+  // ---------- painter: every drawing helper for one draw call ----------
+  // mode: 'colour' | 'mask' (only P.dark(..,lvl) openings and front-erasers draw) | 'info' (no canvas at all)
+  function mk(ctx, w, h, o, kind, W, pal, mode, lwk) {
+    var s = w / W, seed = ((o.seed | 0) * 2654435761) ^ hash(kind) ^ (((o.variant | 0) + 1) * 40503), r = rng(seed), rd = rng(seed ^ 0x9e3779b9),
+      S = o.shade == null ? .5 : Math.max(0, Math.min(1, o.shade)), lw = Math.max(1.6, s * (lwk || .055)), col = mode === 'colour',
+      P = { W: W, H: h / s, s: s, r: r, rd: rd, S: S, lt: lt, dk: dk, sil: [], meta: { wallTop: 0, cornices: [], arcadeTop: 0, tower: null } };
     function X(x) { return x * s; }
     function Y(y) { return h - y * s; }
     function tint(c) { return pal ? mix(c, PAPER, pal) : c; }
-    function trace(polys, jit) {
+    function trace(polys) {
       ctx.beginPath();
-      polys.forEach(function (p) {
-        p.forEach(function (q, i) {
-          var x = X(q[0]), y = Y(q[1]);
-          if (jit) { x += (r() - .5) * jit; y += (r() - .5) * jit; }
-          if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
-        });
-        ctx.closePath();
-      });
+      polys.forEach(function (p) { p.forEach(function (q, i) { if (i) ctx.lineTo(X(q[0]), Y(q[1])); else ctx.moveTo(X(q[0]), Y(q[1])); }); ctx.closePath(); });
     }
     function bbox(polys) {
       var b = [1e9, 1e9, -1e9, -1e9];
       polys.forEach(function (p) { p.forEach(function (q) { b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[0]); b[3] = Math.max(b[3], q[1]); }); });
       return b;
     }
-    // hand-wobbled copy of a polyline in px: random-walk offsets, ~every 18px along long edges
+    function rc(x0, y0, x1, y1) { ctx.rect(X(x0), Y(y1), X(x1) - X(x0), Y(y0) - Y(y1)); }
+    // hand-wobbled copy of a polyline in px (random-walk offsets about every 18px)
     function wob(pts, closed) {
       var out = [], dx = 0, dy = 0, amp = lw * 1.5, n = pts.length, m = closed ? n : n - 1, i, j, a, b, k, t, L, step = Math.max(18, s * .9);
       for (i = 0; i < m; i++) {
         a = pts[i]; b = pts[(i + 1) % n]; L = Math.hypot(b[0] - a[0], b[1] - a[1]) * s; k = Math.max(1, Math.ceil(L / step));
-        for (j = 0; j < k; j++) {
-          t = j / k; dx = dx * .72 + (r() - .5) * amp; dy = dy * .72 + (r() - .5) * amp;
-          out.push([X(a[0] + (b[0] - a[0]) * t) + dx, Y(a[1] + (b[1] - a[1]) * t) + dy]);
-        }
+        for (j = 0; j < k; j++) { t = j / k; dx = dx * .72 + (rd() - .5) * amp; dy = dy * .72 + (rd() - .5) * amp; out.push([X(a[0] + (b[0] - a[0]) * t) + dx, Y(a[1] + (b[1] - a[1]) * t) + dy]); }
       }
-      if (closed) out.push(out[0].slice()); else { dx = dx * .72 + (r() - .5) * amp; dy = dy * .72 + (r() - .5) * amp; out.push([X(pts[n - 1][0]) + dx, Y(pts[n - 1][1]) + dy]); }
+      if (closed) out.push(out[0].slice()); else { dx = dx * .72 + (rd() - .5) * amp; dy = dy * .72 + (rd() - .5) * amp; out.push([X(pts[n - 1][0]) + dx, Y(pts[n - 1][1]) + dy]); }
       return out;
     }
-    // sepia ink stroke
+    // ink stroke: thickness drifts along the line, small gaps now and then, sometimes a second thin pass
     P.ink = function (pts, closed, m, a) {
-      var q = wob(pts, closed), i;
-      ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]);
-      for (i = 1; i < q.length; i++) ctx.lineTo(q[i][0], q[i][1]);
-      ctx.lineWidth = lw * (m || 1) * (.85 + r() * .3); ctx.lineCap = ctx.lineJoin = 'round';
-      ctx.strokeStyle = css(SEP, (a == null ? .9 : a) * (1 - pal * .7)); ctx.globalAlpha = 1; ctx.stroke();
+      var q = wob(pts, closed), n = q.length, i = 0, wd = 1, len, w0 = lw * (m || 1) * (.85 + rd() * .3), al = (a == null ? .9 : a) * (1 - pal * .7);
+      ctx.strokeStyle = css(SEP, al); ctx.lineCap = ctx.lineJoin = 'round'; ctx.globalAlpha = 1;
+      while (i < n - 1) {
+        ctx.beginPath(); ctx.moveTo(q[i][0], q[i][1]); len = 0;
+        do { i++; ctx.lineTo(q[i][0], q[i][1]); len += Math.hypot(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]); } while (i < n - 1 && len < 34);
+        wd = Math.min(1.3, Math.max(.6, wd + (rd() - .5) * .5));
+        ctx.lineWidth = w0 * wd * ((i >= n - 1 || i < 3) ? .8 : 1); ctx.stroke();
+        if (n > 14 && i < n - 3 && rd() < .035) i += 1;
+      }
+      if ((m || 1) >= .8 && n > 5 && rd() < .1) {
+        q = wob(pts, closed); ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); for (i = 1; i < q.length; i++) ctx.lineTo(q[i][0], q[i][1]);
+        ctx.strokeStyle = css(SEP, al * .45); ctx.lineWidth = w0 * .5; ctx.stroke();
+      }
     };
     P.line = function (x0, y0, x1, y1, m, a) { P.ink([[x0, y0], [x1, y1]], false, m, a); };
-    // flat watercolour wash: solid fill + a few translucent tone blotches + darker pooled edge, clipped to the shape
-    P.wash = function (polys, col, op) {
+    // flat watercolour: solid fill (op.b: slightly misregistered + bleeding past its outline), tone blotches, darker pooled rim, all clipped
+    P.wash = function (polys, c0, op) {
       op = op || {};
-      var c = op.raw ? col : tint(col), b = bbox(polys), bw = b[2] - b[0], bh = b[3] - b[1], i, nb = op.n == null ? 3 : op.n;
-      ctx.save(); trace(polys); ctx.globalAlpha = op.a == null ? 1 : op.a; ctx.fillStyle = css(c); ctx.fill('evenodd');
-      if (!nb && op.e === 0) { ctx.restore(); return; } // plain fill: skip the (costly) clip
-      ctx.clip('evenodd');
+      var c = op.raw ? c0 : tint(c0), b = bbox(polys), bw = b[2] - b[0], bh = b[3] - b[1], i, nb = op.n == null ? 3 : op.n, al = op.a == null ? 1 : op.a, ox, oy;
+      ctx.save(); ctx.fillStyle = css(c);
+      if (op.b) {
+        ox = (rd() - .5) * lw * 2.2; oy = (rd() - .5) * lw * 2.2; ctx.globalAlpha = al; ctx.translate(ox, oy); trace(polys); ctx.fill('evenodd'); ctx.translate(-ox, -oy);
+        ctx.globalAlpha = al * .3; ctx.strokeStyle = css(c); ctx.lineWidth = lw * 2.6; ctx.lineJoin = 'round'; trace(polys); ctx.stroke();
+      } else { ctx.globalAlpha = al; trace(polys); ctx.fill('evenodd'); }
+      if (!nb && op.e === 0) { ctx.restore(); return; }
+      trace(polys); ctx.clip('evenodd');
       for (i = 0; i < nb; i++) {
         ctx.globalAlpha = .14; ctx.fillStyle = css(i % 2 ? lt(c, .4) : dk(c, .2)); ctx.beginPath();
-        ctx.ellipse(X(b[0] + (.15 + r() * .7) * bw), Y(b[1] + (.15 + r() * .7) * bh), Math.max(2, X(bw * (.2 + r() * .35))), Math.max(2, X(bh * (.2 + r() * .35))), r() * PI, 0, TAU); ctx.fill();
+        ctx.ellipse(X(b[0] + (.15 + rd() * .7) * bw), Y(b[1] + (.15 + rd() * .7) * bh), Math.max(2, X(bw * (.2 + rd() * .35))), Math.max(2, X(bh * (.2 + rd() * .35))), rd() * PI, 0, TAU); ctx.fill();
       }
-      if (op.e !== 0) { trace(polys); ctx.globalAlpha = .22; ctx.strokeStyle = css(dk(c, .35)); ctx.lineWidth = lw * 1.8; ctx.stroke(); }
+      if (op.e !== 0) { trace(polys); ctx.globalAlpha = .3; ctx.strokeStyle = css(dk(c, .38)); ctx.lineWidth = lw * 2.6; ctx.stroke(); }
       ctx.restore();
     };
-    // wash + ink outline in one go (for small shapes)
-    P.flat = function (polys, col, a, m) { P.wash(polys, col, { n: 0, e: 0, a: a }); polys.forEach(function (p) { P.ink(p, true, m || .6, .85); }); };
+    // wash + ink outline; fr = stands in front of an opening (erased from the mask)
+    P.flat = function (polys, c0, a, m, fr) {
+      if (!col) { if (fr) P.front(polys); return; }
+      P.wash(polys, c0, { n: 0, e: 0, a: a, b: 1 }); polys.forEach(function (p) { P.ink(p, true, m || .6, .85); });
+    };
     P.shade = function (polys, a) { ctx.save(); trace(polys); ctx.fillStyle = css(SEP, a); ctx.fill('evenodd'); ctx.restore(); };
-    P.dark = function (polys, a) { P.wash(polys, [58, 44, 34], { raw: true, a: a == null ? .8 : a, n: 0, e: 0 }); };
-    // lit back wall inside an arched opening, so dark openings are not a flat black blob
+    // dark interior of an opening; lvl 1 = shallow recess, 2 = deep (walk-in) recess in the mask pass
+    P.dark = function (polys, a, lvl) {
+      if (!col) { if (lvl && mode === 'mask') { ctx.fillStyle = lvl > 1 ? 'rgb(255,0,0)' : 'rgb(90,0,0)'; trace(polys); ctx.fill('evenodd'); } return; }
+      P.wash(polys, [58, 44, 34], { raw: true, a: a == null ? .85 : a, n: 0, e: 0 });
+    };
+    P.front = function (polys) { if (mode !== 'mask') return; ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000'; trace(polys); ctx.fill('evenodd'); ctx.restore(); };
     P.depth = function (x0, x1, yb, sp, pt) { var m = (x1 - x0) * .12; P.wash([arch(x0 + m, x1 - m, yb + .5, sp - .2, pt)], [104, 84, 66], { raw: true, a: .5, n: 0, e: 0 }); };
     P.clip = function (polys, fn) { ctx.save(); trace(polys); ctx.clip('evenodd'); fn(); ctx.restore(); };
-    P.mark = function (poly, col, a) { ctx.save(); trace([poly]); ctx.globalAlpha = a; ctx.fillStyle = css(col); ctx.fill(); ctx.restore(); };
-    // horizontal brick/stone courses (broken dashes) plus a few tonal brick marks
-    P.courses = function (x0, y0, x1, y1, pitch, col, a, marks) {
-      var y, x, len, i, bx, by;
-      for (y = y0 + pitch / 2; y < y1; y += pitch) for (x = x0 + r() * 2; x < x1;) { len = 2 + r() * 6; P.line(x, y, Math.min(x + len, x1), y, .4, a); x += len + .3 + r() * 1.5; }
-      for (i = 0; i < (marks || 0); i++) { bx = x0 + r() * (x1 - x0 - .6); by = y0 + r() * (y1 - y0 - .3); P.mark(rect(bx, by, bx + .5, by + .22), r() < .5 ? dk(col, .5) : lt(col, .5), .16); }
+    P.mark = function (poly, c0, a) { ctx.save(); trace([poly]); ctx.globalAlpha = a; ctx.fillStyle = css(c0); ctx.fill(); ctx.restore(); };
+    // rows of individually tinted units (bricks, ashlar blocks, roof tiles): ~7 tint buckets, one fill each, uneven joints
+    P.units = function (x0, y0, x1, y1, base, op) {
+      var c = tint(base), nb = 7, rs = [], b, y = y0, x, ch, len, xa, xb, yt, row = 0, v = op.v == null ? .2 : op.v, gap = op.gap == null ? .03 : op.gap, seg = [], j, rr, e, cc, t;
+      for (b = 0; b < nb; b++) rs.push([]);
+      while (y < y1 - .03) {
+        ch = op.ch[0] + rd() * (op.ch[1] - op.ch[0]); yt = Math.min(y + ch, y1); x = x0 - (row % 2 ? op.len[1] * .5 : 0) - rd() * .3;
+        for (xa = x0; xa < x1;) { len = 2 + rd() * 5; xb = Math.min(xa + len, x1); seg.push(xa, y + (rd() - .5) * .03, xb, y + (rd() - .5) * .03); xa = xb + .1 + rd() * .6; }
+        while (x < x1) {
+          len = op.len[0] + rd() * (op.len[1] - op.len[0]); xa = Math.max(x, x0); xb = Math.min(x + len, x1);
+          if (xb - xa > .08) { b = Math.min(nb - 1, Math.floor((rd() + rd() + rd()) / 3 * nb)); if (rd() < .05) b = rd() < .5 ? 0 : nb - 1; rs[b].push(xa + gap, y + gap, xb - gap, yt - gap); if (rd() < .9) seg.push(xb, y, xb, yt); }
+          x += len;
+        }
+        row++; y = yt;
+      }
+      ctx.save();
+      if (op.clip) { trace(op.clip); ctx.clip('evenodd'); }
+      for (b = 0; b < nb; b++) {
+        t = (b - 3) / 3; cc = t < 0 ? mix(c, SEP, -t * v * 1.4) : mix(c, PAPER, t * v * 1.6); cc = [cc[0] + (b % 2 ? 5 : -5), cc[1] + 2, cc[2] + (b % 2 ? -4 : 4)];
+        ctx.beginPath(); for (j = 0; j < rs[b].length; j += 4) rc(rs[b][j], rs[b][j + 1], rs[b][j + 2], rs[b][j + 3]);
+        ctx.globalAlpha = op.a == null ? .8 : op.a; ctx.fillStyle = css(cc); ctx.fill();
+      }
+      ctx.beginPath(); for (j = 0; j < seg.length; j += 4) { ctx.moveTo(X(seg[j]), Y(seg[j + 1])); ctx.lineTo(X(seg[j + 2]), Y(seg[j + 3])); }
+      ctx.globalAlpha = (op.ja == null ? .32 : op.ja) * (1 - pal * .6); ctx.strokeStyle = css(SEP); ctx.lineWidth = Math.max(1, lw * .45); ctx.stroke();
+      ctx.restore();
     };
-    P.dentils = function (x0, x1, y0, y1, pitch) { for (var x = x0 + pitch / 2; x < x1; x += pitch) P.line(x, y0, x, y1, .35, .55); };
-    P.band = function (x0, y0, x1, y1, col, m) { P.wash([rect(x0, y0, x1, y1)], col, { n: 1 }); P.line(x0, y1, x1, y1, m || .8); P.line(x0, y0, x1, y0, (m || .8) * .7, .6); };
-    P.steps = function (y1, n, col, W2) { P.wash([rect(0, 0, W2 || W, y1)], lt(col, .15), { n: 1 }); for (var k = 1; k < n; k++) P.line(0, y1 * k / n, W2 || W, y1 * k / n, .45, .55); };
-    P.statue = function (cx, y0, hh, col) {
-      P.flat([[[cx - hh * .17, y0], [cx + hh * .17, y0], [cx + hh * .1, y0 + hh * .72], [cx + hh * .2, y0 + hh * .78], [cx - hh * .2, y0 + hh * .78], [cx - hh * .1, y0 + hh * .72]]], col, .95, .5);
-      P.flat([ell(cx, y0 + hh * .88, hh * .07, hh * .08, 10)], col, .95, .5);
+    // large soft light/dark plaster patches, a few repaired patches, hairline cracks
+    P.plaster = function (x0, y0, x1, y1, base, n, nc) {
+      var c = tint(base), i, px, py, pw, ph, cx, cy, pts, k;
+      ctx.save(); ctx.beginPath(); rc(x0, y0, x1, y1); ctx.clip();
+      for (i = 0; i < n; i++) {
+        ctx.globalAlpha = .05 + rd() * .07; ctx.fillStyle = css(rd() < .5 ? lt(c, .55) : dk(c, .25)); ctx.beginPath();
+        ctx.ellipse(X(x0 + rd() * (x1 - x0)), Y(y0 + rd() * (y1 - y0)), X(1 + rd() * 4), X(.7 + rd() * 2.2), rd() * PI, 0, TAU); ctx.fill();
+      }
+      for (i = 0; i < (nc == null ? 2 : nc); i++) {
+        pw = 1.2 + rd() * 2.2; ph = .8 + rd() * 1.6; px = x0 + rd() * Math.max(.1, x1 - x0 - pw); py = y0 + rd() * Math.max(.1, y1 - y0 - ph);
+        pts = [[px, py], [px + pw * .5, py + (rd() - .5) * .08], [px + pw, py], [px + pw + (rd() - .5) * .2, py + ph * .5], [px + pw, py + ph], [px + pw * .5, py + ph + (rd() - .5) * .08], [px, py + ph], [px - .1, py + ph * .5]];
+        ctx.globalAlpha = .22; ctx.fillStyle = css(rd() < .5 ? lt(c, .35) : dk(c, .12)); trace([pts]); ctx.fill();
+      }
+      ctx.restore();
+      for (i = 0; i < (nc == null ? 2 : nc); i++) {
+        cx = x0 + rd() * (x1 - x0); cy = y0 + (.4 + rd() * .6) * (y1 - y0); pts = [[cx, cy]];
+        for (k = 0; k < 4; k++) { cx += (rd() - .5) * .5; cy -= .25 + rd() * .5; pts.push([cx, Math.max(y0, cy)]); }
+        P.ink(pts, false, .35, .45);
+      }
     };
-    P.shield = function (cx, y0, ww, hh, col) { P.flat([[[cx - ww / 2, y0 + hh], [cx + ww / 2, y0 + hh], [cx + ww / 2, y0 + hh * .4], [cx, y0], [cx - ww / 2, y0 + hh * .4]]], col, .95, .45); };
-    // round arch with voussoirs alternating two colours
+    // rain streaks running down from (x,y) over `len` metres
+    P.streak = function (x, y, wd, len, a) {
+      var k, dx;
+      ctx.save(); ctx.globalAlpha = (a == null ? .1 : a) * .8; ctx.strokeStyle = css(SEP); ctx.lineCap = 'round';
+      for (k = 0; k < 4; k++) { dx = (rd() - .5) * wd; ctx.lineWidth = Math.max(1.2, X(wd * (.025 + rd() * .045))); ctx.beginPath(); ctx.moveTo(X(x + dx), Y(y)); ctx.lineTo(X(x + dx + (rd() - .5) * .12), Y(y - len * (.45 + rd() * .55))); ctx.stroke(); }
+      ctx.restore();
+    };
+    // irregular hand hatching (diagonal dashes) in a shadow zone; opts.shade scales how many dashes get drawn
+    P.hatch = function (x0, y0, x1, y1, k, poly) {
+      var amt = Math.min(1, k * (.1 + .9 * S)), sp = Math.max(.16, 16 / s), xs, ya, yb, t, d, kx = .6, hh = y1 - y0, run = 0;
+      if (amt < .05) return;
+      ctx.save(); if (poly) { trace(poly); ctx.clip('evenodd'); } else { ctx.beginPath(); rc(x0, y0, x1, y1); ctx.clip(); }
+      ctx.beginPath();
+      for (xs = x0 - hh * kx; xs < x1; xs += sp * (.75 + rd() * .5)) {
+        for (t = 0; t < 1;) {
+          d = .25 + rd() * .5; if (rd() < amt) { ya = y0 + hh * t; yb = y0 + hh * Math.min(1, t + d); ctx.moveTo(X(xs + (ya - y0) * kx), Y(ya)); ctx.lineTo(X(xs + (yb - y0) * kx + (rd() - .5) * .04), Y(yb)); }
+          t += d + .1 + rd() * (1 - amt) * .6;
+        }
+      }
+      ctx.globalAlpha = .34 * (1 - pal * .5); ctx.strokeStyle = css(SEP); ctx.lineWidth = Math.max(1, lw * .42); ctx.lineCap = 'round'; ctx.stroke(); ctx.restore();
+    };
+    P.dent = function (x0, x1, y0, y1, pitch) {
+      var x;
+      ctx.save(); ctx.beginPath(); for (x = x0 + pitch * .2; x < x1 - pitch * .5; x += pitch) rc(x, y0, x + pitch * .55, y1);
+      ctx.globalAlpha = .35; ctx.fillStyle = css(dk(PAPER, .2)); ctx.fill(); ctx.globalAlpha = .55 * (1 - pal * .6); ctx.strokeStyle = css(SEP); ctx.lineWidth = Math.max(1, lw * .4); ctx.stroke(); ctx.restore();
+    };
+    // thin vertical rods (balusters, bars, rails) in one stroke
+    P.rods = function (xs, y0, y1, wm, c0, a) {
+      ctx.save(); ctx.beginPath(); xs.forEach(function (x) { ctx.moveTo(X(x), Y(y0)); ctx.lineTo(X(x + (rd() - .5) * .02), Y(y1)); });
+      ctx.globalAlpha = a == null ? .9 : a; ctx.strokeStyle = css(tint(c0)); ctx.lineWidth = Math.max(1.2, X(wm)); ctx.lineCap = 'round'; ctx.stroke(); ctx.restore();
+    };
+    P.garland = function (x0, x1, y, sag) {
+      var pts = [], i, t;
+      for (i = 0; i <= 10; i++) { t = i / 10; pts.push([x0 + (x1 - x0) * t, y - sag * 4 * t * (1 - t)]); }
+      P.ink(pts, false, 1.3, .8); for (i = 1; i < 10; i++) P.line(pts[i][0], pts[i][1], pts[i][0] + (i % 2 ? .08 : -.08), pts[i][1] - .16, .4, .6);
+    };
+    P.band = function (x0, y0, x1, y1, c0, m) { P.wash([rect(x0, y0, x1, y1)], c0, { n: 1 }); P.line(x0, y1, x1, y1, m || .8); P.line(x0, y0, x1, y0, (m || .8) * .7, .6); };
+    P.steps = function (y1, n, c0, x0, x1) {
+      var k; x0 = x0 || 0; x1 = x1 == null ? W : x1;
+      P.wash([rect(x0, 0, x1, y1)], lt(c0, .15), { n: 1 }); for (k = 1; k < n; k++) P.line(x0, y1 * k / n, x1, y1 * k / n, .5, .6);
+      P.units(x0, 0, x1, y1, lt(c0, .15), { ch: [y1 / n, y1 / n], len: [1.2, 2.4], v: .12, a: .45, gap: .02 });
+    };
+    P.statue = function (cx, y0, hh, c0) {
+      P.flat([[[cx - hh * .17, y0], [cx + hh * .17, y0], [cx + hh * .1, y0 + hh * .72], [cx + hh * .2, y0 + hh * .78], [cx - hh * .2, y0 + hh * .78], [cx - hh * .1, y0 + hh * .72]]], c0, .95, .5, 1);
+      P.flat([ell(cx, y0 + hh * .88, hh * .07, hh * .08, 10)], c0, .95, .5, 1);
+    };
+    P.shield = function (cx, y0, ww, hh, c0) { P.flat([[[cx - ww / 2, y0 + hh], [cx + ww / 2, y0 + hh], [cx + ww / 2, y0 + hh * .4], [cx, y0], [cx - ww / 2, y0 + hh * .4]]], c0, .95, .45); };
     P.ring = function (cx, sp, rr, t, c1, c2, n) {
       for (var k = 0; k < n; k++) {
         var a0 = PI * (1 - k / n), a1 = PI * (1 - (k + 1) / n);
         P.flat([[[cx + rr * Math.cos(a0), sp + rr * Math.sin(a0)], [cx + (rr + t) * Math.cos(a0), sp + (rr + t) * Math.sin(a0)], [cx + (rr + t) * Math.cos(a1), sp + (rr + t) * Math.sin(a1)], [cx + rr * Math.cos(a1), sp + rr * Math.sin(a1)]]], k % 2 ? c2 : c1, 1, .45);
       }
     };
-    // finish: cut-paper rim just inside the silhouette, then the ink outline
+    // roof: tile rows (bucketed tints), dark eave line at the bottom edge
+    P.tiles = function (poly, x0, y0, x1, y1, base) {
+      P.wash([poly], base, { n: 2 }); P.units(x0, y0, x1, y1, base, { ch: [.28, .34], len: [.4, .58], v: .24, a: .8, clip: [poly] });
+      P.ink(poly, true, .9, .9); P.flat([rect(x0, y0, x1, y0 + .22)], [84, 60, 48], .9, .5);
+    };
+    // finish: cut-paper rim just inside the silhouette, then ink outline
     P.done = function () {
       var rw = Math.max(2, s * .11);
       ctx.save(); ctx.globalCompositeOperation = 'source-atop'; ctx.lineJoin = 'round'; trace(P.sil);
-      ctx.strokeStyle = css(SEP, .06); ctx.lineWidth = rw * 7; ctx.stroke();
-      ctx.lineWidth = rw * 4.5; ctx.stroke();
-      ctx.strokeStyle = css(PAPER, .95); ctx.lineWidth = rw * 2; ctx.stroke();
-      ctx.restore();
+      ctx.strokeStyle = css(SEP, .06); ctx.lineWidth = rw * 7; ctx.stroke(); ctx.lineWidth = rw * 4.5; ctx.stroke();
+      ctx.strokeStyle = css(PAPER, .95); ctx.lineWidth = rw * 2; ctx.stroke(); ctx.restore();
       P.sil.forEach(function (p) { P.ink(p, true, 1.25, .95); });
     };
+    if (!col) ['ink', 'line', 'wash', 'shade', 'depth', 'clip', 'mark', 'units', 'plaster', 'streak', 'hatch', 'dent', 'rods', 'garland', 'band', 'steps', 'shield', 'ring', 'tiles', 'done'].forEach(function (k) { P[k] = function () { }; });
     return P;
   }
 
-  // ---------- Palazzo della Ragione: brick hall, open arcade (transparent), trifore, 1773 oval attic ----------
+  // ---------- Palazzo della Ragione: brick hall, open arcade (transparent), trifore, plain 1773 oval attic ----------
   function ragione(P) {
-    var W = P.W, wash = P.wash, ink = P.ink, line = P.line, i, k, n = 7, end = 1.7, pitch = (W - 2 * end) / n, op = pitch - 2.3, rr = op / 2, yA = .8, spr = 4.9, holes = [], x0, x1, pt, sp,
-      STONE = [222, 205, 168], BRICK = [188, 100, 72], TERRA = [162, 84, 58], MARB = [241, 232, 208], PLAS = [233, 219, 186], ROOF = [178, 98, 66];
-    for (i = 0; i < n; i++) {
-      x0 = end + i * pitch + 1.15; x1 = x0 + op; pt = (i === 0 || i === n - 1); sp = pt ? spr + rr - op * .866 : spr;
-      holes.push(arch(x0, x1, yA, sp, pt));
-    }
-    wash([rect(0, -1, W, 7.8)].concat(holes), STONE, { n: 5 });
-    holes.forEach(function (hp, i) {
-      var x0 = hp[0][0], x1 = hp[hp.length - 1][0], pt = (i === 0 || i === n - 1), sp = pt ? spr + rr - op * .866 : spr;
-      if (pt) wash([arch(x0 - .5, x1 + .5, yA, sp, true), hp], BRICK, { n: 0, e: 0 });
-      else P.ring((x0 + x1) / 2, sp, rr, .5, BRICK, MARB, 9);
-      P.shade([rect(x1 + .15, yA, x1 + .6, sp)], .1);
-      ink(hp, true, 1, .9);
+    var W = P.W, wash = P.wash, ink = P.ink, line = P.line, i, k, n = 7, end = 1.7, pitch = (W - 2 * end) / n, op = pitch - 2.3, rr = op / 2, yA = .8, spr = 4.9, holes = [], hs = [], body,
+      STONE = [214, 202, 178], BRICK = [186, 100, 72], TERRA = [162, 84, 58], MARB = [240, 232, 210], PLAS = [234, 226, 206], ROOF = [176, 100, 70], x0, x1, pt, sp;
+    for (i = 0; i < n; i++) { x0 = end + i * pitch + 1.15; x1 = x0 + op; pt = (i === 0 || i === n - 1); sp = pt ? spr + rr - op * .866 : spr; holes.push(arch(x0, x1, yA, sp, pt)); hs.push([x0, x1, sp, pt]); }
+    body = [rect(0, -1, W, 7.8)].concat(holes);
+    P.sil.push([[0, -1], [0, 22.95], [1.1, 24.3], [W - 1.1, 24.3], [W, 22.95], [W, -1]]); holes.forEach(function (hp) { P.sil.push(hp); });
+    P.meta = { wallTop: 22.95, cornices: [{ y: 22.2, out: .8 }, { y: 16.8, out: .6 }, { y: 7.8, out: .5 }], arcadeTop: spr + rr, tower: null };
+    // stone piers + arcade (arch openings are real holes: nothing may paint into them)
+    wash(body, STONE, { n: 5 });
+    P.units(0, yA, W, 7.8, STONE, { ch: [.55, .8], len: [1, 2.1], v: .16, clip: body });
+    hs.forEach(function (h, i) {
+      if (h[3]) wash([arch(h[0] - .5, h[1] + .5, yA, h[2], true), holes[i]], BRICK, { n: 0, e: 0 }); else P.ring((h[0] + h[1]) / 2, h[2], rr, .5, BRICK, MARB, 9);
+      P.hatch(h[1] + .12, yA + .1, h[1] + .95, h[2] - .2, .9);
+      ink(holes[i], true, 1, .9);
     });
-    P.shade([rect(0, 7.1, W, 7.8)], .1);
+    P.hatch(0, 7.2, W, 7.8, 1);
     P.steps(yA, 5, STONE);
-    P.band(0, 7.8, W, 8.35, lt(STONE, .3), .9);
+    P.band(0, 7.8, W, 8.35, lt(STONE, .3), .9); P.dent(0, W, 7.55, 7.8, .5);
     // brick hall
-    wash([rect(0, 8.35, W, 16.8)], BRICK, { n: 5 });
-    P.courses(0, 8.35, W, 16.8, .55, dk(BRICK, .4), .35, 70);
-    // five trifore
+    wash([rect(0, 8.35, W, 16.8)], lt(BRICK, .22), { n: 4 });
+    P.units(0, 8.35, W, 16.8, BRICK, { ch: [.33, .38], len: [.6, .82], v: .24, a: .88, gap: .025 });
+    P.hatch(0, 15.95, W, 16.8, 1);
     for (k = 0; k < 5; k++) {
-      var cx = W * (k + .5) / 5, tw = 3.6, y0 = 10.4, sp2 = 13.4, ow = (tw - .6) / 3, xa = cx - tw / 2;
-      wash([arch(cx - tw / 2 - .55, cx + tw / 2 + .55, y0 - .25, sp2, false)], TERRA, { n: 1, e: 0 });
+      var cx = W * (k + .5) / 5, tw = 3.6, y0 = 10.4, sp2 = 13.4, ow = (tw - .6) / 3, xa = cx - tw / 2, a0;
+      wash([arch(cx - tw / 2 - .55, cx + tw / 2 + .55, y0 - .25, sp2, false)], TERRA, { n: 1, e: 0, b: 1 });
       ink(arch(cx - tw / 2 - .55, cx + tw / 2 + .55, y0 - .25, sp2, false), false, .8);
       wash([arch(xa, cx + tw / 2, y0, sp2, false)], lt(STONE, .1), { n: 0, e: 0 });
-      for (i = 0; i < 3; i++) {
-        var a0 = xa + i * (ow + .3);
-        P.dark([arch(a0, a0 + ow, y0, 11.9, false)], .85);
-        ink(arch(a0, a0 + ow, y0, 11.9, false), false, .6, .8);
-      }
-      P.flat([ell(cx, 13.9, .4, .4, 10)], [70, 52, 40], .8, .5);
-      for (i = 0; i < 2; i++) P.flat([rect(xa + (i + 1) * ow + i * .3 + .02, y0, xa + (i + 1) * ow + i * .3 + .28, 11.9)], MARB, 1, .4);
+      P.ring(cx, sp2, tw / 2, .32, MARB, TERRA, 9);
+      for (i = 0; i < 3; i++) { a0 = xa + i * (ow + .3); P.dark([arch(a0, a0 + ow, y0, 11.9, false)], .88, 1); ink(arch(a0, a0 + ow, y0, 11.9, false), false, .6, .8); }
+      P.dark([ell(cx, 13.9, .4, .4, 10)], .85, 1);
+      for (i = 0; i < 2; i++) P.flat([rect(xa + (i + 1) * ow + i * .3 + .02, y0, xa + (i + 1) * ow + i * .3 + .28, 11.9)], MARB, 1, .4, 1);
       P.flat([rect(cx - tw / 2 - .6, y0 - .55, cx + tw / 2 + .6, y0 - .25)], lt(STONE, .2), 1, .5);
+      P.hatch(xa, y0, xa + .55, 12.4, .9); P.streak(cx, y0 - .6, 2.6, 2.6, .12);
     }
-    // Oldrado niche
     var nx = W * .4;
-    wash([arch(nx - 1.1, nx + 1.1, 10, 12.2, false)], lt(STONE, .1), { n: 0 });
-    P.dark([arch(nx - .8, nx + .8, 10.3, 12.2, false)], .7);
-    P.flat([ell(nx, 11.1, .5, .25, 10)], MARB, 1, .4); P.flat([rect(nx - .1, 11.2, nx + .1, 11.8)], MARB, 1, .4); P.flat([ell(nx, 11.95, .12, .12, 8)], MARB, 1, .4);
+    wash([arch(nx - 1.1, nx + 1.1, 10, 12.2, false)], lt(STONE, .1), { n: 0 }); P.dark([arch(nx - .8, nx + .8, 10.3, 12.2, false)], .75, 1);
+    P.flat([ell(nx, 11.1, .5, .25, 10)], MARB, 1, .4, 1); P.flat([rect(nx - .1, 11.2, nx + .1, 11.8)], MARB, 1, .4, 1); P.flat([ell(nx, 11.95, .12, .12, 8)], MARB, 1, .4, 1);
     ink(arch(nx - 1.1, nx + 1.1, 10, 12.2, false), false, .7);
-    P.band(0, 16.8, W, 17.5, lt(STONE, .25), .9); P.dentils(0, W, 16.8, 17.1, .7);
-    // 1773 attic with oval windows
+    P.band(0, 16.8, W, 17.5, lt(STONE, .25), .9); P.dent(0, W, 16.5, 16.8, .5);
+    // plain pale attic (1773) with big ovals
     wash([rect(0, 17.5, W, 22.2)], PLAS, { n: 3 });
+    P.plaster(0, 17.5, W, 22.2, PLAS, 22, 3);
     for (k = 0; k < 9; k++) {
       var ox = W * (k + .5) / 9;
-      wash([ell(ox, 19.8, 1.75, 1.35)], lt(STONE, .35), { n: 0, e: 0 }); ink(ell(ox, 19.8, 1.75, 1.35), true, .7);
-      P.dark([ell(ox, 19.8, 1.4, 1.02)], .85); ink(ell(ox, 19.8, 1.4, 1.02), true, .7);
+      wash([ell(ox, 19.8, 1.75, 1.35)], lt(STONE, .35), { n: 0, e: 0, b: 1 }); ink(ell(ox, 19.8, 1.75, 1.35), true, .7);
+      P.dark([ell(ox, 19.8, 1.4, 1.02)], .88, 1); ink(ell(ox, 19.8, 1.4, 1.02), true, .7);
       line(ox, 18.8, ox, 20.8, .35, .55); line(ox - 1.4, 19.8, ox + 1.4, 19.8, .35, .55);
       P.flat([rect(ox - .25, 21.1, ox + .25, 21.5)], lt(STONE, .3), 1, .4);
+      P.hatch(ox - 1.5, 19.6, ox - .9, 20.9, .8, [ell(ox, 19.8, 1.75, 1.35)]); P.streak(ox, 18.35, 2.2, 1.8, .12);
     }
-    P.band(0, 22.2, W, 22.95, lt(STONE, .2), .9); P.dentils(0, W, 22.2, 22.55, .7);
-    wash([[[0, 22.95], [1.1, 24.3], [W - 1.1, 24.3], [W, 22.95]]], ROOF, { n: 2 });
-    for (k = 0; k < 3; k++) line(.5 + k * .3, 23.2 + k * .45, W - .5 - k * .3, 23.2 + k * .45, .35, .5);
-    P.sil.push([[0, -1], [0, 22.95], [1.1, 24.3], [W - 1.1, 24.3], [W, 22.95], [W, -1]]);
-    holes.forEach(function (hp) { P.sil.push(hp); });
+    P.hatch(0, 21.4, W, 22.2, 1);
+    P.band(0, 22.2, W, 22.95, lt(STONE, .2), .9); P.dent(0, W, 21.9, 22.2, .5);
+    P.tiles([[0, 22.95], [1.1, 24.3], [W - 1.1, 24.3], [W, 22.95]], 0, 22.95, W, 24.3, ROOF);
   }
 
-  // ---------- Palazzo dei Giureconsulti: pale stone arcade on paired columns, clock tower ----------
+  // ---------- Palazzo dei Giureconsulti: cool grey stone, podium + paired-column arcade, stout clock tower ----------
   function giure(P, o) {
-    var W = P.W, wash = P.wash, ink = P.ink, line = P.line, i, b, xc = (o.towerAt == null ? .6 : o.towerAt) * W, tw = (o.towerW == null ? .075 : o.towerW) * W,
-      STONE = [229, 216, 182], PLAS = [232, 219, 186], yA = .7, holes = [], bnds = [], bays = [], L0 = 1.25, R1 = W - 1.25, crown = 6.5;
+    var W = P.W, wash = P.wash, ink = P.ink, line = P.line, i, xc = (o.towerAt == null ? .6 : o.towerAt) * W, tw = (o.towerW == null ? .075 : o.towerW) * W, hw1 = tw / 2, hw2 = hw1 * .88, hw3 = hw1 * 1.07,
+      STONE = [207, 202, 188], PLAS = [219, 214, 200], LIGHT = [228, 224, 212], ROOF = [158, 96, 76], SLATE = [118, 132, 132], yA = 1.1, crown = 6.5, L0 = 1.25, R1 = W - 1.25, holes = [], bays = [], bnds, TOP = 34.6;
     function bn(a, c) { var m = Math.max(1, Math.round((c - a) / 6.4)), p = (c - a) / m, res = [], j; for (j = 0; j <= m; j++) res.push(a + j * p); return res; }
-    var bl = bn(L0, xc), br = bn(xc, R1); bnds = bl.concat(br.slice(1));
-    for (i = 0; i + 1 < bnds.length; i++) {
-      var x0 = bnds[i] + 1.25, x1 = bnds[i + 1] - 1.25; holes.push(arch(x0, x1, yA, crown - (x1 - x0) / 2, false)); bays.push([x0, x1, crown - (x1 - x0) / 2]);
-    }
-    wash([rect(0, -1, W, 7.4)].concat(holes), STONE, { n: 6 });
+    bnds = bn(L0, xc).concat(bn(xc, R1).slice(1));
+    for (i = 0; i + 1 < bnds.length; i++) { var x0 = bnds[i] + 1.25, x1 = bnds[i + 1] - 1.25, sp = crown - (x1 - x0) / 2; holes.push(arch(x0, x1, yA, sp, false)); bays.push([x0, x1, sp]); }
+    var prof = [[hw1, 17.4], [hw1, 22.9], [hw2, 22.9], [hw2, 28], [hw3, 28], [hw3, 28.9], [hw3 * .9, 28.9], [hw3 * .8, 30.2], [hw3 * .55, 32], [hw3 * .28, 33.3], [.12, 33.9], [.12, TOP]], sil = [[0, -1], [0, 16], [1.2, 17.4]], body = [rect(0, -1, W, 7.4)].concat(holes);
+    prof.forEach(function (p) { sil.push([xc - p[0], p[1]]); }); for (i = prof.length - 1; i >= 0; i--) sil.push([xc + prof[i][0], prof[i][1]]); sil.push([W - 1.2, 17.4], [W, 16], [W, -1]);
+    P.sil.push(sil);
+    P.meta = { wallTop: 16, cornices: [{ y: 14.4, out: 1 }, { y: 7.4, out: .6 }, { y: yA, out: .5 }], arcadeTop: crown, tower: { x0: (xc - hw1) / W, x1: (xc + hw1) / W, top: TOP } };
+    // podium, ashlar arcade wall, openings (deep recess)
+    wash(body, STONE, { n: 6 });
+    P.units(0, yA, W, 7.4, STONE, { ch: [.5, .8], len: [.9, 2], v: .14, clip: body });
+    P.steps(yA, 5, STONE);
     holes.forEach(function (hp, i) {
-      P.dark([hp], .8); P.depth(bays[i][0], bays[i][1], yA, bays[i][2], false);
-      wash([arch(bays[i][0] - .42, bays[i][1] + .42, yA, bays[i][2], false), hp], lt(STONE, .3), { n: 0, e: 0 });
-      ink(hp, true, 1, .9);
-      P.shade([rect(bays[i][0], yA, bays[i][0] + .5, bays[i][2])], .1);
+      var b = bays[i];
+      P.dark([hp], .95, 2); P.depth(b[0], b[1], yA, b[2], false);
+      wash([arch(b[0] - .42, b[1] + .42, yA, b[2], false), hp], LIGHT, { n: 0, e: 0 }); ink(hp, true, 1, .9);
+      // balustrade between the column pairs
+      var xs = [], x; P.flat([rect(b[0], yA + 1, b[1], yA + 1.22)], LIGHT, 1, .6, 1); P.flat([rect(b[0], yA, b[1], yA + .2)], LIGHT, 1, .6, 1);
+      for (x = b[0] + .2; x < b[1] - .1; x += .32) xs.push(x);
+      P.rods(xs, yA + .2, yA + 1, .2, [70, 56, 44], .7); P.rods(xs, yA + .2, yA + 1, .12, LIGHT, 1); P.front([rect(b[0], yA, b[1], yA + 1.22)]);
     });
     bnds.forEach(function (bx) {
       [-.65, .65].forEach(function (d) {
         var c = bx + d; if (c < -.3 || c > W + .3) return;
-        P.flat([rect(c - .4, yA + .3, c + .4, 4.5)], lt(STONE, .45), 1, .6);
-        line(c - .12, yA + .4, c - .12, 4.4, .3, .4);
-        P.flat([rect(c - .55, 4.5, c + .55, 4.85)], lt(STONE, .3), 1, .6); P.flat([rect(c - .5, yA, c + .5, yA + .3)], lt(STONE, .3), 1, .6);
+        P.flat([rect(c - .52, yA, c + .52, yA + .5)], LIGHT, 1, .6, 1); P.flat([rect(c - .38, yA + .5, c + .38, 4.5)], LIGHT, 1, .6, 1);
+        line(c - .12, yA + .7, c - .12, 4.4, .3, .4); line(c + .1, yA + .7, c + .1, 4.4, .3, .4); P.hatch(c + .14, yA + .5, c + .38, 4.5, .9);
+        P.flat([rect(c - .56, 4.5, c + .56, 4.85)], LIGHT, 1, .6, 1);
       });
     });
-    P.steps(yA, 3, STONE);
-    P.band(0, 7.4, W, 8.2, lt(STONE, .25), .9);
-    wash([rect(0, 8.2, W, 14.6)], PLAS, { n: 6 });
-    bays.forEach(function (bay, i) {
-      var cx = (bay[0] + bay[1]) / 2, tri = i % 2 === 0;
-      P.flat([rect(cx - 1.05, 8.7, cx + 1.05, 13)], lt(STONE, .35), 1, .6);
-      P.dark([rect(cx - .75, 9.1, cx + .75, 12.6)], .85); line(cx, 9.1, cx, 12.6, .3, .5); line(cx - .75, 11, cx + .75, 11, .3, .5);
-      P.flat(tri ? [[[cx - 1.25, 13], [cx, 14.05], [cx + 1.25, 13]]] : [dome(cx, 13, 1.2, .85, 8).concat([[cx - 1.2, 13]])], lt(STONE, .3), 1, .55);
-      P.flat([rect(cx - 1.2, 8.5, cx + 1.2, 8.8)], lt(STONE, .3), 1, .5);
+    P.band(0, 7.4, W, 8.5, lt(STONE, .3), .9); P.dent(0, W, 7.05, 7.4, .6); P.hatch(0, 6.95, W, 7.4, 1);
+    // first floor: patchy cool plaster, framed windows with pediments, niche with statue under the tower
+    wash([rect(0, 8.5, W, 14.4)], PLAS, { n: 6 }); P.plaster(0, 8.5, W, 14.4, PLAS, Math.round(W / 3), 4);
+    bnds.forEach(function (bx) { P.flat([rect(bx - .32, 8.5, bx + .32, 14.4)], lt(STONE, .35), 1, .5); });
+    bays.forEach(function (b, i) {
+      var cx = (b[0] + b[1]) / 2, tri = i % 2 === 0;
+      P.flat([rect(cx - 1.2, 8.95, cx + 1.2, 13.1)], LIGHT, 1, .6);
+      P.dark([rect(cx - .8, 9.4, cx + .8, 12.8)], .9, 1); line(cx, 9.4, cx, 12.8, .3, .5); line(cx - .8, 11.1, cx + .8, 11.1, .3, .5);
+      P.flat(tri ? [[[cx - 1.4, 13.1], [cx, 14.2], [cx + 1.4, 13.1]]] : [dome(cx, 13.1, 1.35, .95, 10)], LIGHT, 1, .6);
+      P.flat([ell(cx, 13.45, .3, .2, 8)], lt(STONE, .3), 1, .4);
+      P.flat([rect(cx - 1.35, 8.78, cx + 1.35, 9)], LIGHT, 1, .5); P.flat([[[cx - 1.1, 8.78], [cx - .8, 8.78], [cx - .95, 8.4]], [[cx + 1.1, 8.78], [cx + .8, 8.78], [cx + .95, 8.4]]], LIGHT, 1, .4);
+      P.hatch(cx - .8, 9.4, cx - .48, 12.8, .9); P.streak(cx, 8.3, 2.4, 2.4, .12);
     });
-    bnds.forEach(function (bx) { P.flat([rect(bx - .3, 8.2, bx + .3, 14.6)], lt(STONE, .35), 1, .5); });
-    P.band(0, 14.6, W, 15.5, lt(STONE, .25), .9); P.dentils(0, W, 14.6, 14.95, .8);
-    P.flat([rect(0, 15.5, W, 16.1)], lt(STONE, .3), 1, .6);
-    for (var bxp = .45; bxp < W; bxp += .9) line(bxp, 15.55, bxp, 16.05, .35, .6);
-    wash([[[0, 16.1], [1.2, 17], [W - 1.2, 17], [W, 16.1]]], [186, 108, 74], { n: 1 });
-    // clock tower: shaft, belfry, cornice, slate dome with lantern
-    var hw1 = tw / 2, hw2 = hw1 * .84, hw3 = hw1 * .98, cy = 22.2, R = Math.min(1.7, tw * .3), d = dome(0, 33.8, tw * .36, 2.9, 12),
-      dp = d.map(function (p) { return [xc + p[0], p[1]]; }), SLATE = [150, 160, 146];
-    wash([rect(xc - hw1, 17, xc + hw1, 28)], PLAS, { n: 3 });
-    wash([rect(xc - hw2, 28, xc + hw2, 33)], lt(PLAS, .1), { n: 1 });
-    P.flat([rect(xc - hw3, 33, xc + hw3, 33.8)], lt(STONE, .3), 1, .8);
-    for (i = 0; i < 2; i++) line(xc - hw1 + .45 + i * (tw - .9), 17, xc - hw1 + .45 + i * (tw - .9), 28, .5, .55);
-    P.flat([rect(xc - hw1, 27.5, xc + hw1, 28)], lt(STONE, .3), 1, .7);
-    P.dark([arch(xc - .8, xc + .8, 29, 30.7, false)], .85); ink(arch(xc - .8, xc + .8, 29, 30.7, false), false, .7);
-    P.dark([arch(xc - .5, xc + .5, 17.8, 19.3, false)], .8); ink(arch(xc - .5, xc + .5, 17.8, 19.3, false), false, .7);
-    P.flat([ell(xc, cy, R + .4, R + .4, 28)], lt(STONE, .25), 1, .8);
-    P.flat([ell(xc, cy, R, R, 28)], [246, 240, 222], 1, .8);
-    for (i = 0; i < 12; i++) { var an = TAU * i / 12, r0 = i % 3 ? .82 : .7; line(xc + R * r0 * Math.sin(an), cy + R * r0 * Math.cos(an), xc + R * .94 * Math.sin(an), cy + R * .94 * Math.cos(an), i % 3 ? .35 : .6, .85); }
-    line(xc, cy, xc + R * .5 * Math.sin(TAU / 6), cy + R * .5 * Math.cos(TAU / 6), .8, .95);
-    line(xc, cy, xc - R * .78 * Math.sin(TAU / 6), cy + R * .78 * Math.cos(TAU / 6), .6, .95);
-    wash([dp], SLATE, { n: 2 }); ink(dp, true, .8);
-    P.flat([rect(xc - .45, 36.7, xc + .45, 38.2)], PLAS, 1, .55); P.flat([[[xc - .55, 38.2], [xc, 40.4], [xc + .55, 38.2]]], SLATE, 1, .55); line(xc, 40.4, xc, 41.4, .5, .9);
-    P.shade([rect(xc + hw1 - .5, 17.5, xc + hw1, 27.5)], .07);
-    // silhouette: body and tower as one outline
-    var sil = [[0, -1], [0, 16.1], [1.2, 17], [xc - hw1, 17], [xc - hw1, 28], [xc - hw2, 28], [xc - hw2, 33], [xc - hw3, 33], [xc - hw3, 33.8]];
-    for (i = d.length - 1; i > 6; i--) sil.push([xc + d[i][0], d[i][1]]);
-    sil.push([xc - .45, 36.7], [xc - .45, 38.2], [xc - .55, 38.2], [xc, 40.4], [xc + .55, 38.2], [xc + .45, 38.2], [xc + .45, 36.7]);
-    for (i = 5; i >= 0; i--) sil.push([xc + d[i][0], d[i][1]]);
-    sil.push([xc + hw3, 33.8], [xc + hw3, 33], [xc + hw2, 33], [xc + hw2, 28], [xc + hw1, 28], [xc + hw1, 17], [W - 1.2, 17], [W, 16.1], [W, -1]);
-    P.sil.push(sil);
+    wash([arch(xc - 1.25, xc + 1.25, 8.9, 12.1, false)], LIGHT, { n: 0, e: 0 }); P.dark([arch(xc - .95, xc + .95, 9.1, 12.1, false)], .75, 1); ink(arch(xc - 1.25, xc + 1.25, 8.9, 12.1, false), false, .8);
+    P.statue(xc, 9.2, 3.3, lt(LIGHT, .1));
+    P.hatch(0, 13.5, W, 14.4, 1);
+    P.band(0, 14.9, W, 16, LIGHT, 1); P.band(0, 14.4, W, 14.9, lt(STONE, .3), .6); P.dent(0, W, 14.4, 14.9, .55);
+    P.tiles([[0, 16], [1.2, 17.4], [W - 1.2, 17.4], [W, 16]], 0, 16, W, 17.4, ROOF);
+    // stout tower: square clock stage, belfry, cornice, hipped slate cap
+    var cy = 19.4, R = hw1 * .66, d;
+    wash([rect(xc - hw1, 15.5, xc + hw1, 22.9)], PLAS, { n: 3 }); P.units(xc - hw1, 16, xc + hw1, 22.9, PLAS, { ch: [.5, .7], len: [.9, 1.5], v: .12, a: .5 });
+    P.flat([rect(xc - hw1, 17, xc - hw1 + .5, 22.9)], lt(STONE, .3), 1, .5); P.flat([rect(xc + hw1 - .5, 17, xc + hw1, 22.9)], lt(STONE, .3), 1, .5);
+    P.flat([ell(xc, cy, R + .45, R + .45, 30)], LIGHT, 1, .8); P.flat([ell(xc, cy, R, R, 30)], [246, 241, 224], 1, .8);
+    for (i = 0; i < 12; i++) { var an = TAU * i / 12, r0 = i % 3 ? .84 : .72; line(xc + R * r0 * Math.sin(an), cy + R * r0 * Math.cos(an), xc + R * .95 * Math.sin(an), cy + R * .95 * Math.cos(an), i % 3 ? .4 : .7, .85); }
+    line(xc, cy, xc + R * .52 * Math.sin(TAU / 6), cy + R * .52 * Math.cos(TAU / 6), .9, .95); line(xc, cy, xc - R * .8 * Math.sin(TAU / 6), cy + R * .8 * Math.cos(TAU / 6), .7, .95);
+    P.hatch(xc + hw1 - 1, 16.2, xc + hw1, 22.9, .9); P.streak(xc, 17.1, 2.5, 1.4, .1);
+    P.flat([rect(xc - hw2, 22.9, xc + hw2, 28)], lt(PLAS, .1), 1, .7); P.units(xc - hw2, 22.9, xc + hw2, 28, PLAS, { ch: [.5, .7], len: [.9, 1.5], v: .12, a: .45 });
+    P.dark([arch(xc - 1.15, xc + 1.15, 24, 25.8, false)], .9, 1); ink(arch(xc - 1.15, xc + 1.15, 24, 25.8, false), false, .8); wash([arch(xc - 1.5, xc + 1.5, 23.8, 25.8, false), arch(xc - 1.15, xc + 1.15, 24, 25.8, false)], LIGHT, { n: 0, e: 0 });
+    for (i = 1; i < 4; i++) line(xc - 1.15 + i * .575, 24.1, xc - 1.15 + i * .575, 26.5 - Math.abs(i - 2) * .6, .3, .5);
+    P.flat([rect(xc - hw3, 28, xc + hw3, 28.9)], lt(STONE, .3), 1, .8); P.dent(xc - hw3, xc + hw3, 27.7, 28, .45);
+    d = [[xc - hw3 * .9, 28.9], [xc - hw3 * .8, 30.2], [xc - hw3 * .55, 32], [xc - hw3 * .28, 33.3], [xc, 33.9], [xc + hw3 * .28, 33.3], [xc + hw3 * .55, 32], [xc + hw3 * .8, 30.2], [xc + hw3 * .9, 28.9]];
+    wash([d], SLATE, { n: 2 }); P.units(xc - hw3, 28.9, xc + hw3, 33.9, SLATE, { ch: [.3, .38], len: [.45, .6], v: .3, a: .6, clip: [d] }); ink(d, true, .9);
+    line(xc, 33.9, xc, TOP, .6, .9); P.flat([ell(xc, 34.1, .22, .22, 8)], [214, 172, 78], 1, .4);
   }
 
-  // ---------- Loggia degli Osii: black/white marble bands, two loggias, parlera balcony, statue row ----------
+  // ---------- Loggia degli Osii: cream and grey marble bands, two arcaded storeys, shield frieze, statue niches, dark eave ----------
   function osii(P) {
-    var W = P.W, wash = P.wash, ink = P.ink, line = P.line, i, k, WH = [243, 237, 223], BL = [72, 62, 54], holes = [], up = [], cxs = [W / 6, W / 2, W * 5 / 6], mid = W / 2;
-    cxs.forEach(function (cx) { holes.push(arch(cx - 2.2, cx + 2.2, .35, 3.1, false)); up.push(arch(cx - 1.9, cx + 1.9, 7.6, 9.4, false)); });
-    var body = [rect(0, -1, W, 12.2)].concat(holes, up);
-    wash(body, WH, { n: 3 });
-    P.clip(body, function () { for (var y = -.2; y < 12.2; y += .9) P.mark(rect(0, y, W, y + .45), BL, .88); });
-    // body rect between top of ground arches and the statue storey gets the same stripes; add outlines
-    holes.concat(up).forEach(function (hp) { P.dark([hp], .8); ink(hp, true, 1, .9); });
-    cxs.forEach(function (cx) { P.depth(cx - 2.2, cx + 2.2, .35, 3.1, false); P.depth(cx - 1.9, cx + 1.9, 7.6, 9.4, false); });
-    cxs.forEach(function (cx) {
-      P.ring(cx, 3.1, 2.2, .4, WH, BL, 9);
-      P.ring(cx, 9.4, 1.9, .35, WH, BL, 7);
-      // slender columns in the upper loggia (colonnettes at each side)
-      P.flat([rect(cx - 2.1, 7.6, cx - 1.9, 9.4)], WH, 1, .4); P.flat([rect(cx + 1.9, 7.6, cx + 2.1, 9.4)], WH, 1, .4);
-      P.flat([rect(cx - 1.9, 7.6, cx + 1.9, 7.75)], lt(BL, .2), .6, .3);
+    var W = P.W, wash = P.wash, ink = P.ink, line = P.line, i, k, CR = [238, 228, 204], GR = [100, 96, 94], EAVE = [84, 62, 50], ROOF = [150, 96, 74], holes = [], up = [], cxs = [W / 6, W / 2, W * 5 / 6], mid = W / 2, body, y;
+    cxs.forEach(function (cx) { holes.push(arch(cx - 2.1, cx + 2.1, .35, 3, false)); up.push(arch(cx - 1.8, cx + 1.8, 7.6, 9.2, false)); });
+    body = [rect(0, -1, W, 15)].concat(holes, up);
+    P.sil.push([[0, -1], [0, 16], [1, 17.1], [W - 1, 17.1], [W, 16], [W, -1]]);
+    P.meta = { wallTop: 16, cornices: [{ y: 15, out: 1 }, { y: 11.4, out: .4 }, { y: 5.9, out: .4 }], arcadeTop: 5.1, tower: null };
+    wash(body, CR, { n: 3 });
+    P.clip(body, function () {
+      for (y = -.2; y < 15; y += .9) {
+        var pts = [], x, yy = y + P.rd() * .06;
+        for (x = 0; x <= W + 1; x += 1.5) pts.push([x, yy + (P.rd() - .5) * .07]);
+        for (x = W + 1; x >= 0; x -= 1.5) pts.push([x, yy + .43 + (P.rd() - .5) * .07]);
+        P.mark(pts, GR, .8 + P.rd() * .12);
+      }
     });
-    // parapet with heraldic shields
-    wash([rect(0, 6.5, W, 7.6)], lt(WH, .1), { n: 1, e: 0 }); line(0, 6.5, 0 + W, 6.5, .9); line(0, 7.6, W, 7.6, .9);
-    for (k = 0; k < 14; k++) { var sx = W * (k + .5) / 14; if (Math.abs(sx - mid) > 2.4) P.shield(sx, 6.65, .65, .75, k % 2 ? BL : [172, 62, 52]); }
-    // parlera balcony
-    P.flat([[[mid - 2.1, 7.6], [mid - 1.6, 5.7], [mid + 1.6, 5.7], [mid + 2.1, 7.6]]], lt(WH, .1), 1, .7);
-    P.flat([rect(mid - 2.2, 7.6, mid + 2.2, 7.95)], lt(BL, .25), 1, .8);
-    P.flat([rect(mid - 1.7, 5.9, mid + 1.7, 7.6)], WH, 1, .7);
-    // eagle (wings, body, head) flanked by two serpent curves
-    P.flat([[[mid - .15, 6.5], [mid - 1.2, 7.2], [mid - 1.35, 6.85], [mid - 1.0, 6.7], [mid - 1.2, 6.35], [mid - .7, 6.3], [mid - .2, 6.1]], [[mid + .15, 6.5], [mid + 1.2, 7.2], [mid + 1.35, 6.85], [mid + 1.0, 6.7], [mid + 1.2, 6.35], [mid + .7, 6.3], [mid + .2, 6.1]]], BL, .95, .5);
-    P.flat([ell(mid, 6.55, .28, .5, 10), ell(mid, 7.2, .17, .17, 8)], BL, .95, .5);
-    P.ink([[mid - 1.55, 6.1], [mid - 1.4, 6.6], [mid - 1.55, 7.0], [mid - 1.4, 7.3]], false, .6, .8); P.ink([[mid + 1.55, 6.1], [mid + 1.4, 6.6], [mid + 1.55, 7.0], [mid + 1.4, 7.3]], false, .6, .8);
-    P.shade([rect(mid - 1.6, 5.3, mid + 1.6, 5.7)], .08);
-    P.band(0, 11.7, W, 12.2, lt(WH, .05), .9);
-    // top storey: row of pointed niches with statues
-    wash([rect(0, 12.2, W, 15.2)], WH, { n: 2 });
-    P.clip([rect(0, 12.2, W, 15.2)], function () { for (var y = 12.2; y < 15.2; y += .9) P.mark(rect(0, y, W, y + .45), BL, .88); });
+    P.units(0, .35, W, 15, CR, { ch: [.9, .9], len: [1.4, 2.6], v: .1, a: .22, ja: .2, clip: body });
+    holes.forEach(function (hp, i) {
+      var cx = cxs[i];
+      P.dark([hp], .95, 2); P.depth(cx - 2.1, cx + 2.1, .35, 3, false); ink(hp, true, 1, .9);
+      P.ring(cx, 3, 2.1, .35, CR, GR, 9);
+    });
+    up.forEach(function (hp, i) {
+      var cx = cxs[i], bars = [cx - .6, cx + .6];
+      P.dark([hp], .92, 1); ink(hp, true, 1, .9); P.ring(cx, 9.2, 1.8, .32, CR, GR, 7);
+      line(cx - 1.8, 9.2, cx + 1.8, 9.2, .3, .5); for (k = 1; k < 6; k++) line(cx - 1.8 + k * .6, 7.6, cx - 1.8 + k * .6, 9.2 + Math.sqrt(Math.max(0, 1.8 * 1.8 - Math.pow(k * .6 - 1.8, 2))), .25, .4);
+      P.rods(bars, 7.6, 10.7, .1, [56, 48, 44], .95); bars.forEach(function (bx) { P.front([rect(bx - .06, 7.6, bx + .06, 10.7)]); });
+    });
+    cxs.forEach(function (cx) {
+      [-2.1, 2.1].forEach(function (d) { P.flat([rect(cx + d - .17, .35, cx + d + .17, 3)], CR, 1, .5, 1); P.flat([rect(cx + d - .26, 3, cx + d + .26, 3.2)], CR, 1, .5, 1); });
+      [-1.8, 1.8].forEach(function (d) { P.flat([rect(cx + d - .12, 7.6, cx + d + .12, 9.2)], CR, 1, .45, 1); P.flat([rect(cx + d - .2, 9.2, cx + d + .2, 9.35)], CR, 1, .4, 1); });
+    });
+    P.hatch(0, 5.5, W, 5.9, 1);
+    // shield frieze + small central balcony with eagle
+    wash([rect(0, 6.5, W, 7.6)], lt(CR, .1), { n: 1, e: 0 }); line(0, 6.5, W, 6.5, .9); line(0, 7.6, W, 7.6, .9);
+    for (k = 0; k < 14; k++) { var sx = W * (k + .5) / 14; if (Math.abs(sx - mid) > 2) P.shield(sx, 6.65, .65, .75, k % 3 === 0 ? [172, 62, 52] : k % 3 === 1 ? GR : [214, 186, 90]); }
+    P.flat([[[mid - 1.7, 7.6], [mid - 1.3, 6], [mid + 1.3, 6], [mid + 1.7, 7.6]]], lt(CR, .1), 1, .7, 1);
+    P.flat([rect(mid - 1.8, 7.6, mid + 1.8, 7.9)], lt(GR, .2), 1, .8, 1);
+    P.flat([[[mid - .1, 6.5], [mid - 1, 7.15], [mid - 1.1, 6.8], [mid - .8, 6.65], [mid - .95, 6.35], [mid - .5, 6.3], [mid - .15, 6.15]], [[mid + .1, 6.5], [mid + 1, 7.15], [mid + 1.1, 6.8], [mid + .8, 6.65], [mid + .95, 6.35], [mid + .5, 6.3], [mid + .15, 6.15]]], GR, .95, .5, 1);
+    P.flat([ell(mid, 6.55, .22, .4, 10), ell(mid, 7.05, .14, .14, 8)], GR, .95, .5, 1);
+    P.shade([rect(mid - 1.3, 5.6, mid + 1.3, 6)], .08); P.streak(mid, 5.9, 2.6, 2, .12);
+    P.band(0, 11.4, W, 12, lt(CR, .05), .9);
+    // statue niches under the dark eave
     for (k = 0; k < 5; k++) {
       var nx = W * (k + .5) / 5;
-      wash([arch(nx - .95, nx + .95, 12.55, 13.8, true)], lt(WH, .15), { n: 0, e: 0 });
-      P.dark([arch(nx - .75, nx + .75, 12.7, 13.75, true)], .7);
-      ink(arch(nx - .95, nx + .95, 12.55, 13.8, true), false, .8);
-      P.statue(nx, 12.7, 2.0, lt(WH, .1));
+      wash([arch(nx - .95, nx + .95, 12.55, 13.8, true)], lt(CR, .15), { n: 0, e: 0, b: 1 }); P.dark([arch(nx - .75, nx + .75, 12.7, 13.75, true)], .75, 1);
+      ink(arch(nx - .95, nx + .95, 12.55, 13.8, true), false, .8); P.statue(nx, 12.7, 2, lt(CR, .1));
     }
-    P.band(0, 15.2, W, 15.95, lt(WH, .05), 1); P.dentils(0, W, 15.2, 15.5, .6);
-    P.sil.push([[0, -1], [0, 15.95], [W, 15.95], [W, -1]]);
-    holes.forEach(function () { });
+    P.hatch(0, 14.1, W, 15, 1);
+    wash([rect(0, 15, W, 16)], EAVE, { n: 1 }); line(0, 15, W, 15, 1.1, .9);
+    var xs = []; for (k = .3; k < W; k += .6) xs.push(k);
+    P.rods(xs, 15.12, 15.9, .08, [130, 100, 80], .6); P.shade([rect(0, 14.6, W, 15)], .1);
+    P.tiles([[0, 16], [1, 17.1], [W - 1, 17.1], [W, 16]], 0, 16, W, 17.1, ROOF);
   }
 
-  // ---------- Scuole Palatine: serliana arcade on paired Tuscan columns, ornate upper floor ----------
+  // ---------- Scuole Palatine: grey stone, heavily ornamented, steps, paired-column arcade, central niche ----------
   function palatine(P) {
-    var W = P.W, wash = P.wash, ink = P.ink, line = P.line, i, STONE = [228, 210, 168], DEEP = [214, 190, 142], yA = 1.2, holes = [], bnd = [], pitch = (W - 3.8) / 4, sp = 5.5, i0;
+    var W = P.W, wash = P.wash, ink = P.ink, line = P.line, i, STONE = [206, 201, 190], LIGHT = [224, 220, 210], DEEP = [186, 180, 166], ROOF = [160, 98, 76], yA = 1.2, sp = 5.5, holes = [], bnd = [], pitch = (W - 3.8) / 4, body;
     for (i = 0; i <= 4; i++) bnd.push(1.9 + i * pitch);
     for (i = 0; i < 4; i++) holes.push(arch(bnd[i] + 1.2, bnd[i + 1] - 1.2, yA, sp, false));
-    wash([rect(0, -1, W, 8)].concat(holes), STONE, { n: 4 });
+    body = [rect(0, -1, W, 8)].concat(holes);
+    P.sil.push([[0, -1], [0, 17.6], [1, 18.6], [W - 1, 18.6], [W, 17.6], [W, -1]]);
+    P.meta = { wallTop: 17.6, cornices: [{ y: 16, out: 1 }, { y: 8, out: .5 }, { y: yA, out: .4 }], arcadeTop: sp + (pitch - 2.4) / 2, tower: null };
+    wash(body, STONE, { n: 5 }); P.units(0, yA, W, 8, STONE, { ch: [.5, .75], len: [.9, 1.9], v: .14, clip: body });
     holes.forEach(function (hp, i) {
-      P.dark([hp], .8); P.depth(bnd[i] + 1.2, bnd[i + 1] - 1.2, yA, sp, false); wash([arch(bnd[i] + .8, bnd[i + 1] - .8, yA, sp, false), hp], lt(STONE, .3), { n: 0, e: 0 }); ink(hp, true, 1, .9);
+      P.dark([hp], .95, 2); P.depth(bnd[i] + 1.2, bnd[i + 1] - 1.2, yA, sp, false);
+      wash([arch(bnd[i] + .8, bnd[i + 1] - .8, yA, sp, false), hp], LIGHT, { n: 0, e: 0 }); ink(hp, true, 1, .9);
       P.flat([ell(bnd[i] + 1.5, 7, .25, .45, 8)], DEEP, .8, .4); P.flat([ell(bnd[i + 1] - 1.5, 7, .25, .45, 8)], DEEP, .8, .4);
     });
     bnd.forEach(function (bx) {
       [-.6, .6].forEach(function (d) {
-        P.flat([rect(bx + d - .38, yA + .6, bx + d + .38, sp)], lt(STONE, .45), 1, .6); line(bx + d - .1, yA + .7, bx + d - .1, sp - .1, .3, .4);
-        P.flat([rect(bx + d - .55, sp, bx + d + .55, sp + .35)], lt(STONE, .3), 1, .6); P.flat([rect(bx + d - .55, yA, bx + d + .55, yA + .6)], lt(STONE, .3), 1, .6);
+        P.flat([rect(bx + d - .55, yA, bx + d + .55, yA + .9)], LIGHT, 1, .6, 1); P.flat([rect(bx + d - .38, yA + .9, bx + d + .38, sp)], LIGHT, 1, .6, 1);
+        line(bx + d - .1, yA + 1, bx + d - .1, sp - .1, .3, .4); line(bx + d + .1, yA + 1, bx + d + .1, sp - .1, .3, .4); P.hatch(bx + d + .12, yA + .9, bx + d + .38, sp, .9);
+        P.flat([rect(bx + d - .55, sp, bx + d + .55, sp + .35)], LIGHT, 1, .6, 1);
       });
     });
     P.steps(yA, 6, STONE);
-    P.band(0, 8, W, 9.4, lt(STONE, .2), .9);
-    for (i = 0; i < 4; i++) { var rx = (bnd[i] + bnd[i + 1]) / 2; P.flat([ell(rx, 8.7, .62, .62, 14)], lt(STONE, .35), 1, .6); P.flat([ell(rx, 8.7, .42, .46, 12)], DEEP, 1, .4); P.flat([ell(rx, 8.62, .16, .2, 8)], lt(STONE, .4), 1, .4); }
-    wash([rect(0, 9.4, W, 16)], lt(STONE, .05), { n: 4 });
+    P.band(0, 8, W, 9.4, lt(STONE, .2), .9); P.hatch(0, 7.6, W, 8, 1);
+    for (i = 0; i < 4; i++) {
+      var rx = (bnd[i] + bnd[i + 1]) / 2;
+      P.flat([ell(rx, 8.7, .62, .62, 14)], LIGHT, 1, .6); P.flat([ell(rx, 8.7, .42, .46, 12)], DEEP, 1, .4); P.flat([ell(rx, 8.62, .16, .2, 8)], LIGHT, 1, .4);
+      if (i < 3) P.garland(rx + .75, (bnd[i + 1] + bnd[i + 2]) / 2 - .75, 9, .35);
+    }
+    P.dent(0, W, 9.1, 9.4, .4);
+    wash([rect(0, 9.4, W, 16)], lt(STONE, .06), { n: 4 }); P.units(0, 9.4, W, 16, lt(STONE, .06), { ch: [.55, .8], len: [1, 2], v: .12, a: .5 });
     for (i = 0; i <= 4; i++) {
       var off = i === 2 ? 1.25 : .6;
       [-1, 1].forEach(function (sg) {
-        var c = bnd[i] + sg * off; P.flat([rect(c - .38, 9.6, c + .38, 15.5)], lt(STONE, .4), 1, .55);
-        P.flat([ell(c, 15.1, .3, .3, 8)], lt(STONE, .4), 1, .45); P.flat([rect(c - .5, 15.5, c + .5, 15.8)], lt(STONE, .3), 1, .55);
+        var c = bnd[i] + sg * off; P.flat([[[c - .42, 15.4], [c + .42, 15.4], [c + .28, 9.8], [c - .28, 9.8]]], LIGHT, 1, .55);
+        P.flat([ell(c, 15.15, .26, .3, 8)], LIGHT, 1, .45); P.flat([rect(c - .5, 15.45, c + .5, 15.8)], LIGHT, 1, .55); P.hatch(c + .05, 9.8, c + .3, 15.2, .8);
       });
     }
     for (i = 0; i < 4; i++) {
       var cx = (bnd[i] + bnd[i + 1]) / 2;
-      P.flat([rect(cx - 1.05, 10.3, cx + 1.05, 13.5)], lt(STONE, .35), 1, .6);
-      P.dark([rect(cx - .75, 10.7, cx + .75, 13.2)], .85); line(cx, 10.7, cx, 13.2, .3, .5);
-      P.flat([[[cx - 1.3, 13.5], [cx, 14.9], [cx + 1.3, 13.5]]], lt(STONE, .3), 1, .6);
+      P.flat([rect(cx - 1.05, 10.3, cx + 1.05, 13.5)], LIGHT, 1, .6);
+      P.dark([rect(cx - .75, 10.7, cx + .75, 13.2)], .9, 1); line(cx, 10.7, cx, 13.2, .3, .5); line(cx - .75, 12, cx + .75, 12, .3, .5);
+      P.flat([[[cx - 1.3, 13.5], [cx, 14.9], [cx + 1.3, 13.5]]], LIGHT, 1, .6);
       P.flat([[[cx - .8, 13.5], [cx - .6, 14.4], [cx - .1, 13.9], [cx + .1, 13.9], [cx + .6, 14.4], [cx + .8, 13.5]]], DEEP, .8, .4);
       P.shield(cx, 13.7, .5, .55, [172, 62, 52]);
+      P.flat([[[cx - 1.1, 10.3], [cx - .8, 10.3], [cx - .95, 9.9]], [[cx + 1.1, 10.3], [cx + .8, 10.3], [cx + .95, 9.9]]], LIGHT, 1, .4);
+      P.flat([ell(cx - 1.55, 12, .18, .34, 8), ell(cx + 1.55, 12, .18, .34, 8)], DEEP, .8, .4);
+      P.hatch(cx - .75, 10.7, cx - .45, 13.2, .9); P.streak(cx, 9.8, 2.2, 2.2, .12);
     }
     var mx = W / 2;
-    wash([arch(mx - 1, mx + 1, 10.1, 12.6, false)], lt(STONE, .35), { n: 0, e: 0 }); ink(arch(mx - 1, mx + 1, 10.1, 12.6, false), false, .7);
-    P.dark([arch(mx - .75, mx + .75, 10.3, 12.6, false)], .6); P.statue(mx, 10.4, 2.6, lt(STONE, .35));
-    P.band(0, 16, W, 17, lt(STONE, .2), 1); P.dentils(0, W, 16, 16.45, .6);
-    P.flat([rect(0, 17, W, 17.6)], lt(STONE, .3), 1, .6); for (var bxp = .4; bxp < W; bxp += .8) line(bxp, 17.05, bxp, 17.55, .35, .6);
-    wash([[[0, 17.6], [1, 18.6], [W - 1, 18.6], [W, 17.6]]], [186, 108, 74], { n: 1 });
-    P.sil.push([[0, -1], [0, 17.6], [1, 18.6], [W - 1, 18.6], [W, 17.6], [W, -1]]);
+    wash([arch(mx - 1, mx + 1, 10.1, 12.6, false)], LIGHT, { n: 0, e: 0 }); ink(arch(mx - 1, mx + 1, 10.1, 12.6, false), false, .7);
+    P.dark([arch(mx - .75, mx + .75, 10.3, 12.6, false)], .65, 1); P.statue(mx, 10.4, 2.6, LIGHT);
+    P.flat([dome(mx, 13.1, 1.2, .8, 10)], LIGHT, 1, .6); P.hatch(0, 15.2, W, 16, 1);
+    P.band(0, 16, W, 17, lt(STONE, .2), 1); P.dent(0, W, 15.7, 16, .45); P.flat([rect(0, 17, W, 17.6)], LIGHT, 1, .6);
+    var xs = []; for (i = .4; i < W; i += .8) xs.push(i); P.rods(xs, 17.05, 17.55, .1, [120, 112, 100], .7);
+    P.tiles([[0, 17.6], [1, 18.6], [W - 1, 18.6], [W, 17.6]], 0, 17.6, W, 18.6, ROOF);
   }
 
-  // ---------- plain Milan street front ----------
+  // ---------- plain Milan 19th-century street front: ochre / orange / sand / sage / brick, 8 palettes by variant ----------
+  var FP = [[222, 184, 112], [226, 158, 120], [224, 204, 160], [176, 188, 162], [176, 98, 72], [214, 168, 160], [212, 150, 88], [234, 210, 142]];
   function filler(P, o) {
-    var W = P.W, r = P.r, wash = P.wash, line = P.line, i, f, floors = 4 + Math.floor(r() * 3), gh = 4.6, fh = 3.35, top = gh + (floors - 1) * fh,
-      pals = [[236, 223, 190], [232, 207, 182], [226, 211, 199], [216, 223, 203], [238, 216, 172], [228, 203, 194]], wall = pals[Math.floor(r() * pals.length)],
-      shc = [[150, 168, 138], [162, 128, 98], [150, 160, 170], [140, 150, 126]], sh = shc[Math.floor(r() * shc.length)], nb = Math.max(2, Math.round(W / 3.1)), pb = W / nb,
-      roofH = r() < .55 ? 1.6 : .5, door = Math.floor(r() * nb), ROOF = [190, 150, 120];
-    wash([rect(0, -1, W, top)], wall, { n: 2, e: 0 });
+    var W = P.W, r = P.r, wash = P.wash, line = P.line, i, f, v = (((o.variant | 0) % 8) + 8) % 8, wc = FP[v], wall = [wc[0] + r() * 12 - 6, wc[1] + r() * 12 - 6, wc[2] + r() * 12 - 6], brick = v === 4,
+      floors = 5 + (r() < .45 ? 1 : 0), gh = 4.8 + (r() < .3 ? .6 : 0), fh = 3.4, top = gh + (floors - 1) * fh, chH = 1.1, roofH = 2.2 + (r() < .4 ? .8 : 0), nb = Math.max(2, Math.round(W / 3.2)), pb = W / nb,
+      door = Math.floor(r() * nb), balc = r() < .55 ? (r() < .5 ? 1 : 2) : 0, fbox = r() < .5, shMode = Math.floor(r() * 3), SH = [[150, 168, 138], [162, 128, 98], [132, 150, 160], [120, 100, 84]], sh = SH[Math.floor(r() * 4)],
+      LIGHT = lt(wall, .35), IRON = [52, 56, 54], SIGN = [[120, 56, 48], [58, 88, 76], [70, 70, 92], [188, 148, 70]], sg = SIGN[Math.floor(r() * 4)], ROOF = [176, 98, 72], ww = .95, wh = 2.2, xs, x;
+    P.sil.push([[0, -1], [0, top + chH], [1, top + chH + roofH], [W - 1, top + chH + roofH], [W, top + chH], [W, -1]]);
+    P.meta = { wallTop: top + chH, cornices: [{ y: top, out: .9 }, { y: gh, out: .4 }], arcadeTop: 3.7, tower: null };
+    if (balc) P.meta.cornices.push({ y: gh + .43, out: .7 });
+    if (brick) { wash([rect(0, -1, W, top)], lt(wall, .2), { n: 3 }); P.units(0, 0, W, top, wall, { ch: [.33, .38], len: [.6, .8], v: .24, a: .88, gap: .025 }); }
+    else { wash([rect(0, -1, W, top)], wall, { n: 4 }); P.plaster(0, 0, W, top, wall, Math.max(6, Math.round(W * top / 14)), 3); }
+    // shopfronts (deep recess) with plain coloured sign bands
     for (i = 0; i < nb; i++) {
-      var x0 = i * pb, cx = x0 + pb / 2;
-      if (i === door) { P.dark([arch(cx - 1.1, cx + 1.1, 0, 2.6, false)], .7); P.ink(arch(cx - 1.1, cx + 1.1, 0, 2.6, false), false, .6, .8); }
-      else { P.dark([rect(x0 + .45, .45, x0 + pb - .45, 3.5)], .55); P.ink(rect(x0 + .45, .45, x0 + pb - .45, 3.5), true, .5, .7); line(cx, .45, cx, 3.5, .35, .5); }
-      P.mark(rect(x0 + .3, 3.75, x0 + pb - .3, 4.35), dk(wall, .3), .35);
-      for (f = 1; f < floors; f++) {
-        var y0 = gh + (f - 1) * fh + .55;
-        P.dark([rect(cx - .5, y0, cx + .5, y0 + 2.2)], .6);
-        [-1, 1].forEach(function (sg) {
-          var xs = sg < 0 ? cx - 1.0 : cx + .5;
-          P.flat([rect(xs, y0, xs + .5, y0 + 2.2)], sh, .8, .4); line(xs, y0 + .7, xs + .5, y0 + .7, .25, .4); line(xs, y0 + 1.45, xs + .5, y0 + 1.45, .25, .4);
-        });
-        if (f === 1) line(cx - 1.1, y0 + .1, cx + 1.1, y0 + .1, .5, .7);
+      var x0 = i * pb, cx = x0 + pb / 2, dw;
+      if (i === door) {
+        dw = Math.min(1.2, pb / 2 - .5); P.flat([arch(cx - dw - .2, cx + dw + .2, 0, 2.7, false)], LIGHT, 1, .6); P.dark([arch(cx - dw, cx + dw, 0, 2.7, false)], .92, 2); P.line(cx, .2, cx, 2.5, .35, .5);
+      } else if (r() < .9) {
+        P.flat([rect(x0 + .3, .25, x0 + pb - .3, 3.7)], LIGHT, 1, .6); P.dark([rect(x0 + .5, .5, x0 + pb - .5, 3.5)], .9, 2);
+        line(cx, .5, cx, 3.5, .4, .5); line(x0 + .5, 1.1, x0 + pb - .5, 1.1, .3, .45);
       }
+      P.flat([rect(x0 + .25, 3.8, x0 + pb - .25, 4.55)], sg, .95, .5);
     }
-    for (f = 0; f < floors; f++) line(0, gh + f * fh - (f ? 0 : 0), W, gh + f * fh, f ? .4 : .7, f ? .35 : .55);
-    P.band(0, top, W, top + .9, lt(wall, .2), .7); P.dentils(0, W, top, top + .3, .7);
-    P.sil.push([[0, -1], [0, top + .9], [W, top + .9], [W, -1]]);
-    if (roofH > 1) { wash([[[0, top + .9], [1.2, top + .9 + roofH], [W - 1.2, top + .9 + roofH], [W, top + .9]]], ROOF, { n: 1, e: 0 }); P.sil.pop(); P.sil.push([[0, -1], [0, top + .9], [1.2, top + .9 + roofH], [W - 1.2, top + .9 + roofH], [W, top + .9], [W, -1]]); }
+    P.band(0, gh - .12, W, gh + .2, lt(wall, .3), .7);
+    for (f = 1; f < floors; f++) {
+      var y0 = gh + (f - 1) * fh + .75, bf = f === 1 || (balc === 2 && f === 3 && floors > 4);
+      for (i = 0; i < nb; i++) {
+        var cx2 = i * pb + pb / 2, closed = r() < [0, .8, .4][shMode], lx = cx2 - ww / 2, rx = cx2 + ww / 2, k;
+        P.flat([rect(lx - .14, y0 - .12, rx + .14, y0 + wh + .12)], LIGHT, 1, .5);
+        if (!closed) {
+          P.dark([rect(lx, y0, rx, y0 + wh)], .9, 1); line(cx2, y0, cx2, y0 + wh, .3, .5); line(lx, y0 + wh * .62, rx, y0 + wh * .62, .25, .45); P.hatch(lx, y0, lx + .28, y0 + wh, .8);
+          P.flat([rect(lx - .55, y0, lx - .02, y0 + wh)], sh, .92, .4, 1); P.flat([rect(rx + .02, y0, rx + .55, y0 + wh)], sh, .92, .4, 1);
+          for (k = 1; k < 4; k++) { line(lx - .55, y0 + wh * k / 4, lx - .02, y0 + wh * k / 4, .22, .4); line(rx + .02, y0 + wh * k / 4, rx + .55, y0 + wh * k / 4, .22, .4); }
+        } else {
+          P.flat([rect(lx, y0, cx2, y0 + wh)], sh, .92, .4, 1); P.flat([rect(cx2, y0, rx, y0 + wh)], sh, .92, .4, 1);
+          for (k = 1; k < 6; k++) line(lx, y0 + wh * k / 6, rx, y0 + wh * k / 6, .22, .4);
+        }
+        if (f === 1 && balc) P.flat([[[lx - .3, y0 + wh + .12], [cx2, y0 + wh + .7], [rx + .3, y0 + wh + .12]]], LIGHT, 1, .5);
+        if (bf && balc === 1) {
+          P.flat([rect(lx - .4, y0 - .32, rx + .4, y0 - .12)], IRON, 1, .5, 1); P.rods([lx - .3, lx - .1, lx + .1, lx + .3, cx2 - .1, cx2 + .1, cx2 + .3, rx - .3, rx - .1, rx + .1, rx + .3], y0 - .12, y0 + .75, .05, IRON); P.flat([rect(lx - .4, y0 + .72, rx + .4, y0 + .8)], IRON, 1, .5, 1);
+          P.front([rect(lx - .4, y0 - .12, rx + .4, y0 + .8)]);
+        } else if (fbox && !bf && r() < .45) {
+          P.flat([rect(lx - .1, y0 - .5, rx + .1, y0 - .1)], [120, 82, 56], 1, .45, 1);
+          for (k = 0; k < 3; k++) P.flat([ell(lx + .15 + k * (ww - .3) / 2, y0 + .02, .26, .2, 9)], k % 2 ? [92, 136, 70] : [66, 112, 62], 1, .35, 1);
+          for (k = 0; k < 5; k++) P.flat([ell(lx + .1 + k * (ww - .2) / 4, y0 + .08 + (k % 2) * .1, .06, .06, 6)], k % 2 ? [208, 70, 90] : [236, 130, 150], 1, .25, 1);
+        }
+        if (r() < .5) P.streak(cx2, y0 - .15, 1.3, 2.2, .1);
+      }
+      if (bf && balc === 2) {
+        P.flat([rect(0, y0 - .32, W, y0 - .12)], IRON, 1, .5, 1); xs = []; for (x = .2; x < W; x += .24) xs.push(x);
+        P.rods(xs, y0 - .12, y0 + .75, .05, IRON); P.flat([rect(0, y0 + .72, W, y0 + .8)], IRON, 1, .5, 1); P.front([rect(0, y0 - .12, W, y0 + .8)]);
+      }
+      if (f > 1) P.line(0, gh + (f - 1) * fh - .1, W, gh + (f - 1) * fh - .1, .4, .35);
+    }
+    P.hatch(0, top - 1.1, W, top, 1);
+    P.band(0, top, W, top + chH, lt(wall, .3), .9); P.dent(0, W, top - .35, top, .5);
+    P.tiles([[0, top + chH], [1, top + chH + roofH], [W - 1, top + chH + roofH], [W, top + chH]], 0, top + chH, W, top + chH + roofH, ROOF);
   }
 
   // ---------- Duomo west front backdrop ----------
   function duomo(P) {
-    var W = P.W, r = P.r, wash = P.wash, line = P.line, i, k, M = [240, 233, 216], FAR = [225, 218, 202], u = function (t) { return t * W; }, mx = W / 2,
-      px = [.04, .21, .37, .63, .79, .96], pyt = [25.5, 35, 45, 45, 35, 25.5];
-    // forest of spires behind (bases hidden by the front)
+    var W = P.W, r = P.r, wash = P.wash, line = P.line, i, k, M = [238, 231, 214], FAR = [222, 215, 200], u = function (t) { return t * W; }, mx = W / 2, px = [.04, .21, .37, .63, .79, .96], pyt = [25.5, 35, 45, 45, 35, 25.5], body;
     for (i = 0; i < 20; i++) {
       var sx = W * (.05 + .9 * i / 19) + (r() - .5) * 1.5, sh = 52 + r() * 14 + (1 - Math.abs(i - 9.5) / 9.5) * 6, sw = 1.3 + r() * .5, yb = 24;
       P.flat([[[sx - sw, yb], [sx - sw, sh - 9], [sx - sw * .5, sh - 8], [sx, sh], [sx + sw * .5, sh - 8], [sx + sw, sh - 9], [sx + sw, yb]]], FAR, 1, .5);
-      line(sx, yb, sx, sh - 4, .3, .45);
+      line(sx, yb, sx, sh - 4, .3, .45); P.hatch(sx + sw * .1, 30, sx + sw, sh - 9, .8);
       for (k = 0; k < 4; k++) P.mark(rect(sx - .22, sh - 14 - k * 3, sx + .22, sh - 12.8 - k * 3), [120, 100, 80], .3);
     }
-    // main spire with gilded figure
     P.flat([[[mx - 2.4, 40], [mx - 1.7, 58], [mx - .6, 70], [mx, 76], [mx + .6, 70], [mx + 1.7, 58], [mx + 2.4, 40]]], lt(FAR, .2), 1, .6);
     for (k = 0; k < 5; k++) P.mark(rect(mx - .3, 46 + k * 4.5, mx + .3, 47.4 + k * 4.5), [120, 100, 80], .3);
     P.flat([ell(mx, 77.3, .4, .9, 8)], [214, 172, 78], 1, .5);
-    // front: stepped gable body
-    var body = [[0, -1], [0, 24.5], [u(.21), 34.5], [u(.37), 44.5], [mx, 56], [u(.63), 44.5], [u(.79), 34.5], [W, 24.5], [W, -1]];
-    wash([body], M, { n: 3 });
-    // buttresses with tall pinnacles on top
+    body = [[0, -1], [0, 24.5], [u(.21), 34.5], [u(.37), 44.5], [mx, 56], [u(.63), 44.5], [u(.79), 34.5], [W, 24.5], [W, -1]];
+    P.sil.push(body); P.meta = { wallTop: 56, cornices: [], arcadeTop: 6.5, tower: null };
+    wash([body], M, { n: 3 }); P.units(0, 0, W, 56, M, { ch: [.8, 1.1], len: [1.4, 2.6], v: .1, a: .5, clip: [body] });
     px.forEach(function (t, j) {
       var x = u(t), yt = pyt[j];
-      wash([rect(x - 1.15, -1, x + 1.15, yt)], lt(M, .25), { n: 0, e: 0 });
-      line(x - 1.15, 0, x - 1.15, yt, .6, .7); line(x + 1.15, 0, x + 1.15, yt, .6, .7);
-      P.flat([[[x - 1.15, yt], [x - 1.0, yt + 8], [x - .5, yt + 9.5], [x, yt + 15], [x + .5, yt + 9.5], [x + 1.0, yt + 8], [x + 1.15, yt]]], lt(M, .2), 1, .7);
-      for (k = 0; k < 3; k++) P.dark([rect(x - .3, yt + 1 + k * 2.6, x + .3, yt + 2.5 + k * 2.6)], .55);
+      wash([rect(x - 1.15, -1, x + 1.15, yt)], lt(M, .25), { n: 0, e: 0 }); line(x - 1.15, 0, x - 1.15, yt, .6, .7); line(x + 1.15, 0, x + 1.15, yt, .6, .7); P.hatch(x + .1, 0, x + 1.15, yt, .8);
+      P.flat([[[x - 1.15, yt], [x - 1, yt + 8], [x - .5, yt + 9.5], [x, yt + 15], [x + .5, yt + 9.5], [x + 1, yt + 8], [x + 1.15, yt]]], lt(M, .2), 1, .7);
+      for (k = 0; k < 3; k++) P.dark([rect(x - .3, yt + 1 + k * 2.6, x + .3, yt + 2.5 + k * 2.6)], .55, 1);
     });
     P.flat([[[mx - .9, 56], [mx - .5, 62], [mx, 68], [mx + .5, 62], [mx + .9, 56]]], lt(M, .2), 1, .7);
-    // crockets along the gable slopes
     [[u(.37), 44.5, mx, 56], [mx, 56, u(.63), 44.5], [u(.21), 34.5, u(.37), 44.5], [u(.63), 44.5, u(.79), 34.5]].forEach(function (sg) {
       for (k = 1; k < 8; k++) { var t = k / 8, x = sg[0] + (sg[2] - sg[0]) * t, y = sg[1] + (sg[3] - sg[1]) * t; line(x, y, x, y + .9, .4, .55); }
     });
-    // five portals, five windows, gable window
     for (k = 0; k < 5; k++) {
       var cx = (u(px[k]) + u(px[k + 1])) / 2, ww = (u(px[k + 1]) - u(px[k])) * .27, c2 = k === 2, wh = c2 ? 40 : (k === 1 || k === 3 ? 34 : 28), ph = c2 ? 6.5 : 5.5;
-      P.dark([arch(cx - ww, cx + ww, 0, ph, true)], .75); P.ink(arch(cx - ww, cx + ww, 0, ph, true), false, .9);
-      P.ink(arch(cx - ww * 1.25, cx + ww * 1.25, 0, ph, true), false, .5, .7);
-      P.dark([arch(cx - ww * .55, cx + ww * .55, 14, wh - 5, true)], .55); P.ink(arch(cx - ww * .55, cx + ww * .55, 14, wh - 5, true), false, .7, .8);
+      P.dark([arch(cx - ww, cx + ww, 0, ph, true)], .78, 2); P.ink(arch(cx - ww, cx + ww, 0, ph, true), false, .9); P.ink(arch(cx - ww * 1.25, cx + ww * 1.25, 0, ph, true), false, .5, .7);
+      P.dark([arch(cx - ww * .55, cx + ww * .55, 14, wh - 5, true)], .6, 1); P.ink(arch(cx - ww * .55, cx + ww * .55, 14, wh - 5, true), false, .7, .8);
       line(cx, 14, cx, wh - 3, .3, .5); line(cx - ww * .27, 14, cx - ww * .27, wh - 6, .3, .4); line(cx + ww * .27, 14, cx + ww * .27, wh - 6, .3, .4);
+      P.hatch(cx - ww * .55, 14, cx - ww * .3, wh - 6, .8); P.streak(cx, 13.8, 3, 5, .1);
       P.flat([rect(cx - ww * .6, 8.2, cx + ww * .6, 8.5)], lt(M, .1), .8, .3);
     }
     [11, 12.6].forEach(function (y) { line(0, y, W, y, .5, .55); });
     for (k = 0; k < 70; k++) line(k * W / 70 + .4, 11, k * W / 70 + .4, 12.6, .3, .4);
-    P.sil.push(body);
+    P.hatch(0, 9.5, W, 11, 1);
   }
 
   // ---------- Cordusio backdrop ----------
   function cordusio(P) {
-    var W = P.W, wash = P.wash, line = P.line, i, f, S = [232, 218, 186], R = [217, 196, 160], n = 17, ph = .85, c = W / 2, pw = W * .14, SLATE = [160, 168, 158], bays = [];
+    var W = P.W, wash = P.wash, line = P.line, i, f, S = [232, 218, 186], R = [217, 196, 160], n = 17, ph = .85, c = W / 2, pw = W * .14, SLATE = [150, 160, 150];
     function xm(t) { return c + (W / 2) * Math.sin(ph * (2 * t - 1)) / Math.sin(ph); }
     function win(cx, ww, y0, y1, tri) {
-      P.flat([rect(cx - ww * 1.25, y0 - .3, cx + ww * 1.25, y1)], lt(S, .35), 1, .5);
-      P.dark([rect(cx - ww, y0, cx + ww, y1)], .8); line(cx, y0, cx, y1, .3, .5);
+      P.flat([rect(cx - ww * 1.25, y0 - .3, cx + ww * 1.25, y1)], lt(S, .35), 1, .5); P.dark([rect(cx - ww, y0, cx + ww, y1)], .85, 1); line(cx, y0, cx, y1, .3, .5);
       if (tri) P.flat([[[cx - ww * 1.5, y1], [cx, y1 + 1.3], [cx + ww * 1.5, y1]]], lt(S, .3), 1, .5); else P.flat([rect(cx - ww * 1.4, y1, cx + ww * 1.4, y1 + .5)], lt(S, .3), 1, .5);
+      P.hatch(cx - ww, y0, cx - ww * .6, y1, .8);
     }
-    // dome first, so the pavilion stands in front of it
-    var d = dome(c, 33.5, 5.4, 7.2, 18);
-    P.flat([rect(c - 5.4, 28, c + 5.4, 33.5)], lt(S, .1), 1, .7);
-    for (i = 0; i < 5; i++) P.dark([arch(c - 4 + i * 2, c - 3 + i * 2, 29.5, 31.5, false)], .7);
-    wash([d], SLATE, { n: 2 }); P.ink(d, true, .9);
+    var d = dome(c, 33.5, 5.4, 7.2, 18), sil = [[0, -1], [0, 31], [W * .09, 31], [W * .09, 28.5], [c - pw - .6, 28.5], [c - pw - .6, 29.2], [c - 5.4, 32.2], [c - 5.4, 33.5]];
+    for (i = 0; i <= 18; i++) { var a = PI - PI * i / 18; sil.push([c + 5.4 * Math.cos(a), 33.5 + 7.2 * Math.sin(a)]); if (i === 9) sil.push([c - .8, 40.6], [c - .9, 42.2], [c, 44.4], [c + .9, 42.2], [c + .8, 40.6]); }
+    sil.push([c + 5.4, 32.2], [c + pw + .6, 29.2], [c + pw + .6, 28.5], [W * .91, 28.5], [W * .91, 31], [W, 31], [W, -1]);
+    P.sil.push(sil); P.meta = { wallTop: 28.5, cornices: [{ y: 26.5, out: 1 }, { y: 16.5, out: .5 }, { y: 7, out: .5 }], arcadeTop: 0, tower: null };
+    P.flat([rect(c - 5.4, 28, c + 5.4, 33.5)], lt(S, .1), 1, .7); for (i = 0; i < 5; i++) P.dark([arch(c - 4 + i * 2, c - 3 + i * 2, 29.5, 31.5, false)], .7, 1);
+    wash([d], SLATE, { n: 2 }); P.units(c - 5.4, 33.5, c + 5.4, 40.7, SLATE, { ch: [.3, .38], len: [.45, .6], v: .3, a: .6, clip: [d] }); P.ink(d, true, .9);
     for (i = 1; i < 6; i++) { var cc = Math.cos(PI * i / 6); P.ink([[c + 5.4 * cc, 33.6], [c + 5.4 * cc * .35, 33.5 + 7.2 * Math.sin(PI * i / 6) * .98], [c, 40.5]], false, .35, .5); }
     P.flat([rect(c - .8, 40.6, c + .8, 42.2)], lt(S, .2), 1, .55); P.flat([[[c - .9, 42.2], [c, 44.4], [c + .9, 42.2]]], SLATE, 1, .55); line(c, 44.4, c, 45.2, .5, .9);
-    // main body
-    wash([rect(0, -1, W, 27)], S, { n: 4 }); wash([rect(0, -1, W, 7)], R, { n: 2 });
-    for (f = 0; f < 8; f++) line(0, f * .9, W, f * .9, .3, .35);
+    wash([rect(0, -1, W, 27)], S, { n: 4 }); P.plaster(0, 7, W, 27, S, 24, 4);
+    wash([rect(0, -1, W, 7)], R, { n: 2 }); P.units(0, 0, W, 7, R, { ch: [.85, .95], len: [1.5, 2.4], v: .18, a: .6, ja: .5 });
     P.band(0, 7, W, 7.7, lt(S, .25), .9); P.band(0, 16.5, W, 17, lt(S, .25), .8); P.band(0, 22.4, W, 22.8, lt(S, .2), .7);
+    P.hatch(0, 6.2, W, 7, 1); P.hatch(0, 15.8, W, 16.5, 1); P.hatch(0, 21.7, W, 22.4, 1);
     for (i = 0; i < n; i++) {
       var xa = xm(i / n), xb = xm((i + 1) / n), cx = (xa + xb) / 2, ww = (xb - xa) * .26;
-      P.dark([arch(cx - ww, cx + ww, 0, 4.6, false)], .72); P.ink(arch(cx - ww, cx + ww, 0, 4.6, false), false, .6, .8);
+      P.dark([arch(cx - ww, cx + ww, 0, 4.6, false)], .75, 1); P.ink(arch(cx - ww, cx + ww, 0, 4.6, false), false, .6, .8);
       win(cx, ww, 9, 14.5, i % 2 === 0); P.flat([rect(cx - ww * 1.7, 8.2, cx + ww * 1.7, 8.7)], lt(S, .3), 1, .45);
       if (Math.abs(cx - c) > pw + ww) { win(cx, ww * .9, 18.4, 21.4, false); win(cx, ww * .7, 23.8, 25.8, false); }
-      }
+      P.streak(cx, 8.1, ww * 2, 2.2, .1);
+    }
     for (i = 0; i <= n; i++) { var xp = xm(i / n); P.flat([rect(xp - .3, 7.7, xp + .3, 22.4)], lt(S, .3), 1, .35); }
     P.band(0, 26.5, W, 27.6, lt(S, .3), 1);
-    for (i = 0; i < 90; i++) line(xm(i / 89), 27.6, xm(i / 89), 28.5, .3, .5);
-    line(0, 28.5, W, 28.5, .5, .7);
-    // end pavilions
-    [[0, W * .09], [W * .91, W]].forEach(function (e) { P.flat([rect(e[0], 26.5, e[1], 31)], lt(S, .1), 1, .7); P.dark([rect((e[0] + e[1]) / 2 - .6, 28, (e[0] + e[1]) / 2 + .6, 30)], .75); });
-    // central pavilion: columns, windows, pediment
+    var bx = []; for (i = 0; i < 90; i++) bx.push(xm(i / 89)); P.rods(bx, 27.6, 28.5, .12, lt(S, .4), .9); line(0, 28.5, W, 28.5, .5, .7);
+    [[0, W * .09], [W * .91, W]].forEach(function (e) { P.flat([rect(e[0], 26.5, e[1], 31)], lt(S, .1), 1, .7); P.dark([rect((e[0] + e[1]) / 2 - .6, 28, (e[0] + e[1]) / 2 + .6, 30)], .75, 1); });
     P.flat([rect(c - pw, 16.5, c + pw, 29)], lt(S, .12), 1, .8);
     for (i = 0; i <= 6; i++) { var xx = c - pw + .9 + i * (2 * pw - 1.8) / 6; P.flat([rect(xx - .35, 16.8, xx + .35, 28.4)], lt(S, .4), 1, .45); }
     for (i = 0; i < 6; i++) { var wx = c - pw + .9 + (i + .5) * (2 * pw - 1.8) / 6; win(wx, .75, 18.4, 21.8, false); win(wx, .65, 23.6, 26.2, false); }
     P.flat([rect(c - pw - .5, 28.4, c + pw + .5, 29.2)], lt(S, .3), 1, .8);
-    P.flat([[[c - pw - .6, 29.2], [c, 32.8], [c + pw + .6, 29.2]]], lt(S, .2), 1, .9);
-    P.flat([ell(c, 30.2, 1.1, .7, 14)], DEEPT(S), 1, .5);
-    var sil = [[0, -1], [0, 31], [W * .09, 31], [W * .09, 28.5], [c - pw - .6, 28.5], [c - pw - .6, 29.2], [c - 5.4, 32.2], [c - 5.4, 33.5]];
-    for (i = 0; i <= 18; i++) { var a = PI - PI * i / 18; sil.push([c + 5.4 * Math.cos(a), 33.5 + 7.2 * Math.sin(a)]); if (i === 9) sil.push([c - .8, 40.6], [c - .9, 42.2], [c, 44.4], [c + .9, 42.2], [c + .8, 40.6]); }
-    sil.push([c + 5.4, 32.2], [c + pw + .6, 29.2], [c + pw + .6, 28.5], [W * .91, 28.5], [W * .91, 31], [W, 31], [W, -1]);
-    P.sil.push(sil);
-    function DEEPT(c0) { return dk(c0, .12); }
+    P.flat([[[c - pw - .6, 29.2], [c, 32.8], [c + pw + .6, 29.2]]], lt(S, .2), 1, .9); P.flat([ell(c, 30.2, 1.1, .7, 14)], dk(S, .12), 1, .5);
   }
 
-  var KINDS = { ragione: [ragione, 51, 0], giureconsulti: [giure, 84, 0], osii: [osii, 21, 0], palatine: [palatine, 25, 0], filler: [filler, 20, .3], duomo: [duomo, 70, .35], cordusio: [cordusio, 60, .3] };
+  // ---------- small sprites (transparent background, same ink + wash) ----------
+  var SPR = {
+    lamp: { w: 1.6, h: 5.2, fn: function (P) {
+      var IRON = [54, 62, 58], GL = [248, 238, 196], f = P.flat, i, t, L = [], Rr = [];
+      f([rect(.5, 0, 1.1, .22)], IRON, 1, 1); f([[[.58, .22], [1.02, .22], [.92, .8], [.88, .95], [.72, .95], [.68, .8]]], IRON, 1, 1);
+      f([rect(.66, .95, .94, 1.08)], IRON, 1, .9); f([rect(.74, 1.08, .86, 4)], IRON, 1, .9);
+      [1.8, 2.6, 3.4].forEach(function (y) { f([rect(.68, y, .92, y + .1)], IRON, 1, .8); });
+      for (i = 0; i <= 10; i++) { t = i / 10; L.push([.8 - .6 * t, 3.72 + .7 * t * t - .12 * Math.sin(t * TAU)]); Rr.push([.8 + .6 * t, 3.72 + .7 * t * t - .12 * Math.sin(t * TAU)]); }
+      P.ink(L, false, 2.4, .95); P.ink(Rr, false, 2.4, .95);
+      [.2, 1.4].forEach(function (x) {
+        f([rect(x - .09, 4.34, x + .09, 4.44)], IRON, 1, .8); f([ell(x, 4.72, .26, .3, 16)], GL, .95, .9); f([ell(x - .08, 4.8, .06, .1, 8)], [255, 255, 245], .8, .1);
+        f([[[x - .12, 5.02], [x + .12, 5.02], [x, 5.14]]], IRON, 1, .7);
+      });
+      f([[[.76, 4], [.84, 4], [.82, 4.9], [.8, 5.2], [.78, 4.9]]], IRON, 1, .8); f([ell(.8, 4.55, .09, .11, 8)], IRON, 1, .7);
+    } },
+    awning: { w: 3, h: 1.5, fn: function (P, o) {
+      var CP = [[[190, 60, 52], [246, 238, 222]], [[70, 120, 80], [238, 230, 200]], [[214, 170, 70], [240, 232, 206]]][((o.variant | 0) % 3 + 3) % 3], n = 10, sw = 3 / n, i, x, pts, k;
+      for (i = 0; i < n; i++) {
+        x = i * sw; P.flat([[[x, 1.42], [x + sw, 1.42], [x + sw, .4], [x, .4]]], CP[i % 2], 1, .5);
+        pts = [[x, .4], [x, .25]]; for (k = 1; k <= 8; k++) pts.push([x + sw * k / 8, .25 - Math.sin(PI * k / 8) * .17]); pts.push([x + sw, .4]);
+        P.flat([pts], CP[i % 2], 1, .6);
+      }
+      P.shade([rect(0, .4, 3, .75)], .08); P.flat([rect(0, 1.38, 3, 1.5)], [60, 56, 52], 1, .8);
+      for (i = 0; i < 6; i++) P.line(.3 + i * .5, 1.38, .3 + i * .5 + (i % 2 ? .06 : -.06), .42, .25, .35);
+    } },
+    flag_it: { w: 1.5, h: 1, fn: function (P, o) { flag(P, o, false); } },
+    flag_mi: { w: 1.5, h: 1, fn: function (P, o) { flag(P, o, true); } },
+    planter: { w: 1.1, h: 1.3, fn: function (P) {
+      var ST = [204, 198, 184], G = [[66, 112, 62], [92, 136, 70], [54, 96, 58]], f = P.flat, i, a;
+      f([[[.15, 0], [.95, 0], [1, .55], [.1, .55]]], ST, 1, .9); f([rect(.04, .55, 1.06, .7)], lt(ST, .2), 1, .9); f([rect(.2, .2, .9, .26)], lt(ST, .3), 1, .5);
+      P.hatch(.65, .05, .95, .52, .9); f([ell(.55, .92, .48, .34, 18)], G[0], 1, .9);
+      for (i = 0; i < 9; i++) { a = TAU * i / 9; f([ell(.55 + .42 * Math.cos(a), .95 + .28 * Math.sin(a), .17, .15, 10)], G[i % 3], 1, .6); }
+      for (i = 0; i < 5; i++) f([ell(.3 + i * .15, 1.08 + (i % 2) * .1, .06, .06, 6)], i % 2 ? [214, 84, 110] : [240, 140, 160], 1, .3);
+    } },
+    cafe: { w: 2.2, h: 1.1, fn: function (P) {
+      var BR = [48, 36, 28], f = P.flat;
+      function chair(x, m) {
+        var s = function (dx) { return x + m * dx; };
+        P.ink([[s(.05), .98], [s(.02), .72], [s(.08), .5], [s(.38), .46]], false, 1.5, .9); P.ink([[s(.2), .98], [s(.2), .62], [s(.28), .48]], false, 1.2, .8);
+        f([ell(s(.3), .46, .24, .045, 14)], [150, 108, 76], 1, .7); P.line(s(.12), .45, s(.08), 0, 1.3); P.line(s(.45), .45, s(.5), 0, 1.3); P.line(s(.2), .43, s(.22), .06, 1); P.line(s(.38), .43, s(.38), .06, 1);
+      }
+      chair(.1, 1); chair(2.1, -1);
+      f([ell(1.1, .78, .5, .06, 18)], [236, 230, 214], 1, .9); P.line(1.1, .73, 1.1, .08, 2.2); f([ell(1.1, .06, .3, .05, 14)], BR, 1, .8);
+      P.line(.85, .5, 1.35, .5, 1, .6);
+    } },
+    pigeon_stand: { w: .45, h: .35, fn: function (P) { pigeon(P, 0); } },
+    pigeon_up: { w: .45, h: .35, fn: function (P) { pigeon(P, 1); } },
+    pigeon_down: { w: .45, h: .35, fn: function (P) { pigeon(P, -1); } },
+    bird_up: { w: 1, h: .5, fn: function (P) { bird(P, 1); } },
+    bird_down: { w: 1, h: .5, fn: function (P) { bird(P, -1); } }
+  };
+  function flag(P, o, mi) {
+    var ph = (o.seed | 0) * .7, wv = function (x, y) { return [x, y + .045 * Math.sin(x * 4.4 + ph) + .02 * Math.sin(x * 9 + ph)]; };
+    function poly(x0, y0, x1, y1) { var p = [], i, n = 10; for (i = 0; i <= n; i++) p.push(wv(x0 + (x1 - x0) * i / n, y1)); for (i = n; i >= 0; i--) p.push(wv(x0 + (x1 - x0) * i / n, y0)); return [p]; }
+    var i;
+    if (!mi) { P.flat(poly(0, .05, .5, .95), [0, 146, 70], 1, .5); P.flat(poly(.5, .05, 1, .95), [244, 245, 240], 1, .5); P.flat(poly(1, .05, 1.5, .95), [206, 43, 55], 1, .5); }
+    else { P.flat(poly(0, .05, 1.5, .95), [246, 244, 238], 1, .6); P.flat(poly(.62, .05, .88, .95), [196, 40, 48], 1, .4); P.flat(poly(0, .38, 1.5, .62), [196, 40, 48], 1, .4); }
+    for (i = 1; i < 4; i++) { var pts = [], k; for (k = 0; k <= 8; k++) pts.push(wv(.3 + i * .32 + k * .01, .05 + .9 * k / 8)); P.ink(pts, false, .4, .35); }
+  }
+  function pigeon(P, wing) {
+    var BODY = [136, 144, 158], WING = [104, 112, 128], f = P.flat;
+    f([[[.02, .2], [.09, .1], [.03, .08]]], WING, 1, .8); f([ell(.2, .17, .17, .1, 16)], BODY, 1, .8);
+    f([ell(.34, .27, .06, .06, 10)], BODY, 1, .8); f([[[.39, .27], [.45, .25], [.39, .24]]], [220, 180, 90], 1, .5); f([ell(.355, .285, .012, .012, 5)], [220, 90, 40], 1, .2);
+    f([ell(.3, .2, .05, .03, 8)], [96, 150, 138], .9, .3);
+    if (wing === 0) { f([[[.06, .19], [.2, .24], [.3, .17], [.14, .1]]], WING, 1, .7); }
+    else if (wing > 0) { f([[[.17, .22], [.04, .34], [.1, .35], [.24, .26]]], WING, 1, .7); f([[[.2, .22], [.3, .34], [.36, .33], [.27, .22]]], WING, 1, .7); }
+    else { f([[[.15, .15], [.03, .03], [.1, .02], [.22, .12]]], WING, 1, .7); f([[[.2, .14], [.32, .03], [.4, .06], [.28, .15]]], WING, 1, .7); }
+    if (wing <= 0) { P.line(.18, .08, .18, .01, .8, .9); P.line(.25, .09, .26, .01, .8, .9); }
+  }
+  function bird(P, up) {
+    var INK = [59, 42, 26], y = up > 0 ? 1 : -1;
+    P.flat([[[.46, .26], [.3, .26 + .12 * y], [.12, .26 + .2 * y], [.04, .26 + .17 * y], [.18, .26 + .06 * y], [.4, .22]], [[.54, .26], [.7, .26 + .12 * y], [.88, .26 + .2 * y], [.96, .26 + .17 * y], [.82, .26 + .06 * y], [.6, .22]]], INK, .92, .5);
+    P.flat([ell(.5, .24, .08, .035, 10)], INK, .92, .4); P.flat([[[.45, .22], [.4, .17], [.5, .2], [.6, .17], [.55, .22]]], INK, .92, .4);
+  }
 
-  return {
-    heights: { ragione: 25, giureconsulti: 42, osii: 17, palatine: 19, filler: 25, duomo: 78, cordusio: 45 },
+  var KINDS = { ragione: [ragione, 51, 0], giureconsulti: [giure, 84, 0], osii: [osii, 21, 0], palatine: [palatine, 25, 0], filler: [filler, 20, .1], duomo: [duomo, 70, .25], cordusio: [cordusio, 60, .2] };
+  var API = {
+    heights: { ragione: 25, giureconsulti: 35, osii: 17.5, palatine: 19, filler: 27, duomo: 78, cordusio: 46 },
+    // opts: { seed, widthM, pale, towerAt, towerW, variant, shade 0..1 (share of the front in shadow -> hatching), pass: 'mask' }
     draw: function (kind, ctx, w, h, opts) {
       var k = KINDS[kind], o = opts || {}, P;
       if (!k) throw new Error('Art.draw: unknown kind ' + kind);
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, h);
-      P = mk(ctx, w, h, o, kind, o.widthM || k[1], o.pale ? Math.max(k[2], .3) : k[2]);
-      k[0](P, o); P.done();
+      P = mk(ctx, w, h, o, kind, o.widthM || k[1], o.pale ? Math.max(k[2], .3) : k[2], o.pass === 'mask' ? 'mask' : 'colour');
+      k[0](P, o); P.done(); ctx.restore();
+    },
+    // layout facts for the same opts: wallTop / cornice undersides (metres), arcadeTop, tower box (0..1 across width) and top
+    info: function (kind, opts) {
+      var k = KINDS[kind], o = opts || {}, W = o.widthM || k[1], P, m, t;
+      if (!k) throw new Error('Art.info: unknown kind ' + kind);
+      P = mk(null, 1000, Math.round(1000 * API.heights[kind] / W), o, kind, W, 0, 'info'); k[0](P, o); m = P.meta; t = m.tower;
+      return { wallTop: m.wallTop, cornices: m.cornices.slice(0, 3).map(function (c) { return { y: c.y, out: c.out }; }), arcadeTop: m.arcadeTop, tower: t ? { x0: t.x0, x1: t.x1, top: t.top } : null };
+    },
+    sprites: {},
+    sprite: function (name, ctx, w, h, opts) {
+      var sp = SPR[name], o = opts || {}, P;
+      if (!sp) throw new Error('Art.sprite: unknown sprite ' + name);
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, w, h);
+      if (o.pass !== 'mask') { P = mk(ctx, w, h, o, 'spr_' + name, sp.w, 0, 'colour', .02); sp.fn(P, o); }
       ctx.restore();
     }
   };
+  Object.keys(SPR).forEach(function (k) { API.sprites[k] = { w: SPR[k].w, h: SPR[k].h }; });
+  return API;
 })();
 
 </script>
@@ -854,7 +1079,7 @@ var Scene = (function () {
     M.sights.forEach(function (f) {
       var fc = facade(f.outline, at(f.focus), true);
       if (!fc) return;
-      var card = { id: f.id, kind: f.id, a: fc.a, b: fc.b, n: fc.n, h: heights[f.id], widthM: fc.width, opts: { seed: 7 + cards.length, widthM: fc.width }, reach: 75 };
+      var card = { id: f.id, kind: f.id, a: fc.a, b: fc.b, n: fc.n, h: heights[f.id], widthM: fc.width, depth: fc.depth, opts: { seed: 7 + cards.length, widthM: fc.width }, reach: 75 };
       if (f.id === 'giureconsulti' && geom.parts.giureconsulti_tower) {
         var ux = (fc.b[0] - fc.a[0]) / fc.width, uy = (fc.b[1] - fc.a[1]) / fc.width, lo = Infinity, hi = -Infinity;
         geom.parts.giureconsulti_tower.outline.map(M.proj).forEach(function (p) { var t = (p[0] - fc.a[0]) * ux + (p[1] - fc.a[1]) * uy; lo = Math.min(lo, t); hi = Math.max(hi, t); });
@@ -865,7 +1090,7 @@ var Scene = (function () {
       if (f.id === 'ragione') {
         // the hall is open under its arches on both long sides: a second card on the far side, facing the square
         var bx = -fc.n[0] * fc.depth, by = -fc.n[1] * fc.depth;
-        cards.push({ id: f.id, kind: f.id, a: [fc.b[0] + bx, fc.b[1] + by], b: [fc.a[0] + bx, fc.a[1] + by], n: [-fc.n[0], -fc.n[1]], h: card.h, widthM: fc.width, opts: card.opts, shares: card, reach: 75 });
+        cards.push({ id: f.id, kind: f.id, a: [fc.b[0] + bx, fc.b[1] + by], b: [fc.a[0] + bx, fc.a[1] + by], n: [-fc.n[0], -fc.n[1]], h: card.h, widthM: fc.width, opts: card.opts, shares: card, back: true, reach: 75 });
       }
     });
 
@@ -880,7 +1105,7 @@ var Scene = (function () {
       var parts = Math.ceil(fc.width / 26), w = fc.width / parts, ux = (fc.b[0] - fc.a[0]) / fc.width, uy = (fc.b[1] - fc.a[1]) / fc.width;
       for (var k = 0; k < parts; k++) {
         cards.push({
-          id: null, kind: 'filler', n: fc.n, h: heights.filler * (0.82 + 0.3 * r()), widthM: w, reach: 70,
+          id: null, kind: 'filler', n: fc.n, h: heights.filler * (0.82 + 0.3 * r()), widthM: w, reach: 70, depth: Math.min(fc.depth, 9),
           a: [fc.a[0] + ux * w * k, fc.a[1] + uy * w * k], b: [fc.a[0] + ux * w * (k + 1), fc.a[1] + uy * w * (k + 1)],
           opts: { seed: 100 + i * 7 + k, widthM: w, pale: true, variant: (i * 3 + k) % 6 },
         });
@@ -920,27 +1145,138 @@ if (typeof module !== 'undefined') module.exports = Scene;
 </script>
 <script>
 // ---- src/gl.js ----
-// The pop-up street: plain WebGL2. Flat textured cards standing on a printed paper ground.
-// GL frame: X = east, Y = up, Z = south (so world north y maps to -Z).
+// The pop-up street: plain WebGL2. Drawn cards standing on a paved page, one sun, a painted sky, a paper finish.
+// GL frame: X = east, Y = up, Z = south (so world north y maps to -Z). All shader code here is written for this project.
 var View3D = (function () {
+  var NOISE =
+    'float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }\n' +
+    'float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);\n' +
+    '  return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }\n' +
+    'float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * vn(p); p = p * 2.03 + 17.1; a *= 0.5; } return s; }\n';
+
   var VS = '#version 300 es\n' +
-    'in vec2 aUV; uniform mat4 uVP; uniform vec3 uA, uB, uUp; out vec2 vUV; out float vD;\n' +
-    'void main(){ vec3 p = mix(uA, uB, aUV.x) + uUp * aUV.y; vUV = vec2(aUV.x, 1.0 - aUV.y); gl_Position = uVP * vec4(p, 1.0); vD = gl_Position.w; }';
-  var FS = '#version 300 es\nprecision mediump float;\n' +
-    'in vec2 vUV; in float vD; uniform sampler2D uTex; uniform vec3 uTint, uHaze; uniform float uMode; out vec4 o;\n' +
+    'in vec2 aUV; uniform mat4 uVP; uniform vec3 uA, uB, uUp; uniform vec4 uRect; out vec2 vUV; out vec2 vQ; out vec3 vW; out float vD;\n' +
+    'void main(){ vec3 p = mix(uA, uB, aUV.x) + uUp * aUV.y; vQ = aUV; vUV = vec2(mix(uRect.x, uRect.z, aUV.x), mix(uRect.w, uRect.y, aUV.y)); vW = p; gl_Position = uVP * vec4(p, 1.0); vD = gl_Position.w; }';
+
+  // uMode: 0 card / wall, 1 cast shadow, 2 ground, 3 contact shade where a wall meets the ground
+  var FS = '#version 300 es\nprecision highp float;\n' +
+    'in vec2 vUV; in vec2 vQ; in vec3 vW; in float vD; out vec4 o;\n' +
+    'uniform sampler2D uTex, uMask; uniform float uMode, uRich, uHasMask, uNS, uTime, uWave, uDeep, uAngle, uH;\n' +
+    'uniform vec3 uEye, uN, uT, uSun, uLit, uShade, uHaze, uWall; uniform vec2 uSize; uniform vec4 uPage, uFlat, uRect;\n' + NOISE +
+    'vec3 haze(vec3 c){ return mix(c, uHaze, (1.0 - exp(-vD / 230.0)) * 0.9); }\n' +
     'void main(){\n' +
-    '  if (uMode > 0.5) {\n' + // soft shadow of a standing paper card, darkest at the fold
-    '    float a = 0.30 * pow(vUV.y, 1.6) * smoothstep(0.0, 0.05, vUV.x) * smoothstep(0.0, 0.05, 1.0 - vUV.x);\n' +
-    '    o = vec4(vec3(0.23, 0.165, 0.10) * a, a); return;\n' +
+    '  if (uMode == 1.0) {\n' + // shadow thrown on the paving: soft at its far edge and its ends
+    '    float a = 0.50 * (1.0 - smoothstep(0.7, 1.0, vQ.y)) * smoothstep(0.0, 0.03, vQ.x) * smoothstep(0.0, 0.03, 1.0 - vQ.x);\n' +
+    '    a *= 0.9 + 0.2 * vn(vW.xz * 0.6);\n' +
+    '    float hs = fract((vW.x + vW.z) * 2.3 + vn(vW.xz * 0.35) * 0.35);\n' +
+    '    a *= 1.0 + 0.30 * smoothstep(0.80, 0.9, hs) * smoothstep(0.35, 0.6, vn(vec2(vW.x - vW.z, vW.x + vW.z) * vec2(0.35, 2.0))) * (1.0 - smoothstep(10.0, 30.0, vD));\n' +
+    '    o = vec4(uShade * 0.22 * a, a); return;\n' +
     '  }\n' +
-    '  vec4 c = texture(uTex, vUV);\n' +
+    '  if (uMode == 3.0) { float a = 0.36 * pow(1.0 - vQ.y, 2.0); o = vec4(vec3(0.16, 0.12, 0.10) * a, a); return; }\n' +
+    '  if (uMode == 2.0) {\n' +
+    '    vec2 g = (vW.xz - uPage.xy) / (uPage.zw - uPage.xy);\n' +
+    '    vec3 pr = (g.x > 0.0 && g.x < 1.0 && g.y > 0.0 && g.y < 1.0) ? texture(uTex, g).rgb : vec3(0.937, 0.894, 0.80);\n' +
+    '    if (uRich < 0.5) { o = vec4(haze(pr), 1.0); return; }\n' +
+    // stone slabs laid in courses along the street: every course its own width of slab, every slab its own tone
+    '    float cs = cos(uAngle), sn = sin(uAngle); vec2 p = vec2(cs * vW.x - sn * vW.z, sn * vW.x + cs * vW.z);\n' +
+    '    p += (vec2(vn(p * 0.31), vn(p * 0.29 + 4.0)) - 0.5) * 0.22;\n' + // hand-laid: nothing quite straight
+    '    float ch = 0.78, row = floor(p.y / ch), rw = h21(vec2(row, 3.0)), len = 0.95 + rw * 0.9;\n' +
+    '    float xo = p.x / len + rw * 9.0, col = floor(xo); vec2 f = vec2(fract(xo), fract(p.y / ch));\n' +
+    '    float id = h21(vec2(col, row));\n' +
+    '    vec3 st = mix(vec3(0.90, 0.87, 0.80), vec3(0.78, 0.77, 0.74), id);\n' +
+    '    st = mix(st, vec3(0.78, 0.68, 0.62), step(0.86, h21(vec2(col + 7.0, row))) * 0.6);\n' + // the odd pink granite slab
+    '    float j = min(min(f.x, 1.0 - f.x) * len, min(f.y, 1.0 - f.y) * ch);\n' +
+    '    float jw = 0.022 + 0.03 * h21(vec2(col, row + 5.0)), aa = fwidth(j) * 1.2;\n' +
+    '    float joint = (1.0 - smoothstep(jw, jw + aa + 0.01, j)) * (1.0 - smoothstep(18.0, 60.0, vD));\n' +
+    '    float worn = fbm(p * 0.22), wash = smoothstep(0.50, 0.78, fbm(p * 0.07 + 9.0));\n' +
+    '    st *= 0.88 + 0.22 * worn;\n' +
+    '    st = mix(st, st * vec3(0.66, 0.66, 0.75), wash * 0.7); st = mix(st, vec3(0.93, 0.90, 0.83), smoothstep(0.62, 0.8, fbm(p * 0.5 + 3.0)) * 0.5);\n' + // darker washes
+    '    st *= 1.0 - 0.10 * smoothstep(0.35, 0.0, min(f.x, f.y)) * id;\n' + // pigment pooled toward one corner of a slab
+    '    st = mix(st, vec3(0.30, 0.24, 0.19), joint * 0.42);\n' +
+    '    st *= mix(vec3(1.0), pr / vec3(0.937, 0.894, 0.80), 0.55);\n' + // the printed street map shows through faintly
+    '    o = vec4(haze(st * uLit), 1.0); return;\n' +
+    '  }\n' +
+    '  vec2 uv = vUV;\n' +
+    '  float shadeK = 1.0;\n' +
+    '  if (uWave > 0.0) { uv.y += sin(vQ.x * 7.0 - uTime * 4.0) * 0.07 * vQ.x; shadeK = 1.0 + 0.16 * cos(vQ.x * 7.0 - uTime * 4.0) * vQ.x; if (uv.y < 0.0 || uv.y > 1.0) discard; }\n' +
+    '  vec4 c = uFlat.a > 0.0 ? uFlat : texture(uTex, uv);\n' +
     '  if (c.a < 0.5) discard;\n' + // cut paper: hard edge, see-through holes
-    '  vec3 rgb = c.rgb / c.a * uTint;\n' +
-    '  o = vec4(mix(rgb, uHaze, clamp(vD / 520.0, 0.0, 0.5)), 1.0);\n' +
+    '  vec3 rgb = c.rgb / c.a;\n' +
+    '  vec3 V = normalize(uEye - vW); float face = dot(V, uN) < 0.0 ? -1.0 : 1.0;\n' +
+    '  float lit = smoothstep(-0.12, 0.3, uNS * face);\n' +
+    '  if (uHasMask > 0.5 && uRich > 0.5) {\n' + // windows and arches sit back in the wall
+    '    vec4 m = texture(uMask, uv);\n' +
+    '    if (m.a > 0.5) {\n' +
+    '      float depth = m.r > 0.6 ? uDeep : 0.38, k = depth / max(abs(dot(V, uN)), 0.3);\n' +
+    '      vec2 off = vec2(-dot(V, uT) * face / uSize.x, V.y / uSize.y) * k;\n' +
+    '      off *= vec2(abs(uRect.z - uRect.x), abs(uRect.w - uRect.y));\n' +
+    '      if (texture(uMask, uv + off).a > 0.5) {\n' +
+    '        vec4 b = texture(uTex, uv + off); rgb = b.rgb / max(b.a, 0.01) * 0.80;\n' + // the back of the recess
+    '        float kk = depth / max(uNS * face, 0.25);\n' +
+    '        vec2 so = vec2(dot(uSun, uT) * face / uSize.x, -uSun.y / uSize.y) * kk * vec2(abs(uRect.z - uRect.x), abs(uRect.w - uRect.y));\n' +
+    '        if (lit < 0.5 || texture(uMask, uv + off + so).a < 0.5) rgb *= vec3(0.66, 0.68, 0.80);\n' + // the lintel's shadow inside
+    '      } else {\n' + // the reveal: side, sill or soffit
+    '        bool side = texture(uMask, uv + vec2(off.x, 0.0)).a < 0.5;\n' +
+    '        rgb = uWall * (side ? (depth > 1.0 ? 0.60 : 0.78) : (off.y > 0.0 ? 0.50 : 1.04));\n' +
+    '      }\n' +
+    '    }\n' +
+    '  }\n' +
+    '  rgb *= mix(uShade, uLit, lit) * shadeK;\n' +
+    '  if (uH > 0.0) rgb *= mix(0.70, 1.0, smoothstep(0.0, 1.5, vQ.y * uH));\n' + // soft dark line where the wall meets the ground
+    '  o = vec4(haze(rgb), 1.0);\n' +
     '}';
+
+  var SKY_VS = '#version 300 es\nin vec2 aUV; out vec2 vP; void main(){ vP = aUV * 2.0 - 1.0; gl_Position = vec4(vP, 0.9999, 1.0); }';
+  var SKY_FS = '#version 300 es\nprecision highp float;\nin vec2 vP; out vec4 o;\n' +
+    'uniform vec3 uF, uR, uU, uTop, uMid, uLow, uCloud, uSun; uniform vec2 uTan; uniform float uTime, uRich;\n' + NOISE +
+    'void main(){\n' +
+    '  vec3 d = normalize(uF + uR * vP.x * uTan.x + uU * vP.y * uTan.y);\n' +
+    '  float e = d.y;\n' +
+    '  vec3 c = mix(uLow, uMid, smoothstep(-0.02, 0.28, e)); c = mix(c, uTop, smoothstep(0.22, 0.95, e));\n' +
+    '  if (uRich > 0.5) {\n' +
+    '    c *= 0.95 + 0.10 * fbm(d.xz * 2.2 + vec2(d.y * 3.0, 1.7));\n' + // an uneven wash, wetter in places
+    '    vec2 q = d.xz / (max(e, 0.0) + 0.22) * 0.75 + vec2(uTime * 0.012, uTime * 0.004);\n' +
+    '    float n = fbm(q), cl = smoothstep(0.44, 0.58, n) * smoothstep(0.0, 0.14, e);\n' +
+    '    float rim = smoothstep(0.42, 0.50, n) - smoothstep(0.50, 0.66, n);\n' + // pigment gathers at the edge of a cloud
+    '    vec3 cc = mix(uCloud, uCloud * vec3(0.74, 0.77, 0.88), smoothstep(0.5, 0.8, fbm(q * 1.3 + 0.4)));\n' +
+    '    c = mix(c, cc, cl) * (1.0 - 0.09 * rim);\n' +
+    '    c += vec3(1.0, 0.9, 0.7) * pow(max(dot(d, uSun), 0.0), 24.0) * 0.18;\n' +
+    '  }\n' +
+    '  o = vec4(c, 1.0);\n' +
+    '}';
+
+  // The paper finish: slight hand wobble, colour gathering along edges, paper grain, a soft dark edge round the view.
+  var POST_FS = '#version 300 es\nprecision highp float;\nin vec2 vP; out vec4 o; uniform sampler2D uTex; uniform vec2 uPx;\n' + NOISE +
+    'float lum(vec3 c){ return dot(c, vec3(0.3, 0.59, 0.11)); }\n' +
+    'void main(){\n' +
+    '  vec2 uv = vP * 0.5 + 0.5, px = uv / uPx;\n' +
+    '  vec2 w = (vec2(vn(px / 46.0), vn(px / 46.0 + 31.0)) - 0.5) * 3.2 * uPx;\n' + // lines wander; colour runs a little past them
+    '  vec3 c = texture(uTex, uv + w).rgb;\n' +
+    '  vec3 bleed = texture(uTex, uv + w * 2.4 + vec2(1.5, -1.0) * uPx).rgb;\n' +
+    '  c = mix(c, min(c, bleed), 0.35);\n' +
+    '  float d = 2.6;\n' +
+    '  float gx = lum(texture(uTex, uv + w + vec2(d, 0) * uPx).rgb) - lum(texture(uTex, uv + w - vec2(d, 0) * uPx).rgb);\n' +
+    '  float gy = lum(texture(uTex, uv + w + vec2(0, d) * uPx).rgb) - lum(texture(uTex, uv + w - vec2(0, d) * uPx).rgb);\n' +
+    '  float edge = smoothstep(0.04, 0.30, length(vec2(gx, gy)));\n' +
+    '  float broken = smoothstep(0.25, 0.55, vn(px / 9.0 + 5.0));\n' + // the line thins and breaks here and there
+    '  c *= 1.0 - edge * (0.05 + 0.13 * broken);\n' +
+    '  float grain = vn(px / 1.7) * 0.6 + vn(px / 5.5 + 3.0) * 0.4, fibre = fbm(vec2(px.x / 60.0, px.y / 7.0));\n' +
+    '  c *= 0.955 + 0.075 * grain; c *= 0.98 + 0.04 * fibre;\n' +
+    '  float gran = fbm(px / 22.0 + 11.0); float g = lum(c);\n' + // granulation: flat washes settle unevenly
+    '  c = mix(vec3(g), c, 0.92 + 0.22 * gran);\n' +
+    '  c *= vec3(1.0, 0.985, 0.95);\n' +
+    '  vec2 v = (uv - 0.5) * vec2(1.0, 1.08); float vig = smoothstep(0.50, 0.86, length(v) + 0.05 * vn(px / 80.0));\n' +
+    '  c = mix(c, c * vec3(0.66, 0.58, 0.50), vig * 0.42);\n' +
+    '  o = vec4(c, 1.0);\n' +
+    '}';
+
   var FOVY = (88 * Math.PI) / 180, EYE = 1.65, PAPER = '#efe4cc', INK = '#3b2a1a';
   var WASH = { ragione: '#c98463', giureconsulti: '#ddd3bb', osii: '#b9b4aa', palatine: '#dcc48f', filler: '#e6dcc4', duomo: '#ece6d8', cordusio: '#e2d8c2' };
   var FALLBACK_H = { ragione: 20, giureconsulti: 30, osii: 16, palatine: 17, filler: 21, duomo: 70, cordusio: 32 };
+  // One sun: from the south-west, 68 degrees up. SUN_G = direction TOWARDS the sun on the ground (east, north).
+  var SUN_G = [-0.72, -0.69], SUN_E = (68 * Math.PI) / 180;
+  var DAY = { lit: [1.08, 1.02, 0.91], shade: [0.68, 0.73, 0.90], haze: [0.90, 0.91, 0.88], top: [0.58, 0.72, 0.82], mid: [0.83, 0.89, 0.89], low: [0.98, 0.94, 0.84], cloud: [1.0, 0.98, 0.93], ground: [1.0, 0.98, 0.93] };
+  var DUSK = { lit: [1.12, 0.84, 0.62], shade: [0.56, 0.52, 0.74], haze: [0.93, 0.72, 0.58], top: [0.42, 0.40, 0.62], mid: [0.90, 0.62, 0.55], low: [0.99, 0.80, 0.52], cloud: [1.0, 0.78, 0.66], ground: [0.98, 0.80, 0.64] };
 
   function mul(a, b) {
     var o = new Float32Array(16);
@@ -948,82 +1284,16 @@ var View3D = (function () {
     return o;
   }
 
-  // Plain card, used when the drawn fronts are not loaded (stage 3) or with ?plain=1.
+  // Plain card, used when the drawn fronts are not loaded or with ?plain=1.
   function plain(kind, ctx, w, h) {
     ctx.fillStyle = WASH[kind] || '#ddd';
     ctx.fillRect(0, 0, w, h);
     ctx.strokeStyle = INK; ctx.lineWidth = Math.max(3, w / 220);
     ctx.strokeRect(ctx.lineWidth / 2, ctx.lineWidth / 2, w - ctx.lineWidth, h - ctx.lineWidth);
-    if (kind === 'ragione') { // keep the see-through arches even on plain cards
-      for (var i = 0; i < 7; i++) ctx.clearRect((w * (i + 0.2)) / 7, h * 0.72, (w * 0.6) / 7, h * 0.28);
-    }
+    if (kind === 'ragione') for (var i = 0; i < 7; i++) ctx.clearRect((w * (i + 0.2)) / 7, h * 0.72, (w * 0.6) / 7, h * 0.28);
   }
 
-  // Surface texture, laid over a drawn front: masonry courses, mottled wash, hatching and comic dots in the shade.
-  // Only touches pixels the drawing already painted (source-atop), so cut-outs and see-through arches stay open.
-  var BANDS = { ragione: [[0.32, 0.68, 'brick'], [0.68, 1, 'stone']], giureconsulti: [[0, 1, 'stone']], palatine: [[0, 1, 'stone']], duomo: [[0, 1, 'stone']], cordusio: [[0, 1, 'stone']], filler: [[0, 1, 'plaster']], osii: [] };
-  function tile(kind, k) {
-    var c = document.createElement('canvas'), x, bw, bh;
-    if (kind === 'brick') { bw = Math.max(8, Math.round(1.3 * k)); bh = Math.max(4, Math.round(0.42 * k)); }
-    else if (kind === 'stone') { bw = Math.max(14, Math.round(2.4 * k)); bh = Math.max(8, Math.round(1.0 * k)); }
-    else { bw = bh = Math.max(10, Math.round(0.9 * k)); }
-    c.width = bw; c.height = bh * 2; x = c.getContext('2d');
-    x.strokeStyle = kind === 'brick' ? 'rgba(70,25,12,.5)' : 'rgba(59,42,26,.3)'; x.lineWidth = Math.max(1, k * 0.045);
-    if (kind === 'plaster') { // loose stipple
-      var r = Scene.rng(3); x.fillStyle = 'rgba(59,42,26,.22)';
-      for (var i = 0; i < 7; i++) x.fillRect(r() * bw, r() * bh * 2, x.lineWidth * 1.4, x.lineWidth * 1.4);
-      return c;
-    }
-    x.beginPath(); // two courses, joints staggered by half a block
-    x.moveTo(0, 0.5); x.lineTo(bw, 0.5); x.moveTo(0, bh + 0.5); x.lineTo(bw, bh + 0.5);
-    x.moveTo(bw * 0.25, 0); x.lineTo(bw * 0.25, bh); x.moveTo(bw * 0.75, bh); x.lineTo(bw * 0.75, bh * 2);
-    x.stroke();
-    return c;
-  }
-  // Milan plaster colours for the nameless neighbours: still softer than the sights, but each its own house
-  var PLASTER = ['#d9a441', '#cf8a6b', '#9aa57f', '#8f9aa6', '#e3c16a', '#c9997a'];
-  function texturize(kind, ctx, w, h, k, seed, pale, variant) {
-    var r = Scene.rng(seed * 31 + 7), i, g, strength = kind === 'filler' ? 0.8 : pale ? 0.55 : 1;
-    ctx.save();
-    ctx.globalCompositeOperation = 'source-atop';
-    if (kind === 'filler') { ctx.globalAlpha = 0.42; ctx.fillStyle = PLASTER[(variant || 0) % PLASTER.length]; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1; }
-    // masonry
-    (BANDS[kind] || []).forEach(function (b) {
-      ctx.globalAlpha = strength * (b[2] === 'brick' ? 0.9 : 0.75);
-      ctx.fillStyle = ctx.createPattern(tile(b[2], k), 'repeat');
-      ctx.fillRect(0, h * b[0], w, h * (b[1] - b[0]));
-    });
-    // mottled watercolour: light and dark blooms
-    ctx.globalAlpha = 1;
-    for (i = 0; i < 26; i++) {
-      var x = r() * w, y = r() * h, rad = (0.08 + 0.2 * r()) * Math.max(h, w * 0.3), dark = i % 2;
-      g = ctx.createRadialGradient(x, y, 0, x, y, rad);
-      g.addColorStop(0, dark ? 'rgba(80,45,20,' + (0.13 * strength).toFixed(3) + ')' : 'rgba(255,246,222,' + (0.16 * strength).toFixed(3) + ')');
-      g.addColorStop(1, dark ? 'rgba(80,45,20,0)' : 'rgba(255,246,222,0)');
-      ctx.fillStyle = g; ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
-    }
-    // shade: darker toward the ground and under the eaves
-    g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, 'rgba(59,42,26,' + (0.16 * strength).toFixed(3) + ')'); g.addColorStop(0.12, 'rgba(59,42,26,0)');
-    g.addColorStop(0.62, 'rgba(59,42,26,0)'); g.addColorStop(1, 'rgba(59,42,26,' + (0.26 * strength).toFixed(3) + ')');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-    // comic shading on the right-hand third: diagonal hatching fading in, then halftone dots at the edge
-    var step = Math.max(5, k * 0.5), t = document.createElement('canvas'), tx;
-    t.width = t.height = Math.round(step * 2); tx = t.getContext('2d');
-    tx.strokeStyle = 'rgba(59,42,26,.55)'; tx.lineWidth = Math.max(1, step * 0.16);
-    tx.beginPath(); tx.moveTo(-1, t.height + 1); tx.lineTo(t.width + 1, -1); tx.moveTo(-1, 1); tx.lineTo(1, -1); tx.moveTo(t.width - 1, t.height + 1); tx.lineTo(t.width + 1, t.height - 1); tx.stroke();
-    var d = document.createElement('canvas'), dx; d.width = d.height = Math.round(step * 1.5); dx = d.getContext('2d');
-    dx.fillStyle = 'rgba(59,42,26,.6)'; dx.beginPath(); dx.arc(d.width / 2, d.height / 2, d.width * 0.24, 0, 7); dx.fill();
-    // laid on in six strips of rising strength (no full-size scratch canvas: start-up stays quick)
-    var hatch = ctx.createPattern(t, 'repeat'), dots = ctx.createPattern(d, 'repeat');
-    for (i = 0; i < 6; i++) {
-      ctx.globalAlpha = 0.5 * strength * ((i + 1) / 6);
-      ctx.fillStyle = hatch; ctx.fillRect(w * (0.6 + (0.4 * i) / 6), 0, (w * 0.4) / 6 + 1, h);
-    }
-    ctx.globalAlpha = 0.42 * strength; ctx.fillStyle = dots; ctx.fillRect(w * 0.88, 0, w * 0.12, h);
-    ctx.restore();
-  }
-
+  // The printed page under the street: faint street wash, footprints, fold lines.
   function paintGround(ctx, size, g, M, cards) {
     var X = function (p) { return ((p[0] - g.x0) / (g.x1 - g.x0)) * size; }, Y = function (p) { return ((g.y1 - p[1]) / (g.y1 - g.y0)) * size; };
     var k = size / (g.x1 - g.x0), r = Scene.rng(5), i;
@@ -1035,68 +1305,199 @@ var View3D = (function () {
     poly(M.path); ctx.strokeStyle = 'rgba(226,210,176,.6)'; ctx.lineWidth = 19 * k; ctx.stroke();
     M.neighbourOutlines.forEach(function (o) { poly(o); ctx.fillStyle = 'rgba(228,216,188,.85)'; ctx.fill(); ctx.strokeStyle = 'rgba(59,42,26,.22)'; ctx.lineWidth = 1.2; ctx.stroke(); });
     M.sights.forEach(function (f) { poly(f.outline); ctx.fillStyle = WASH[f.id]; ctx.globalAlpha = 0.45; ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = 'rgba(59,42,26,.55)'; ctx.lineWidth = 1.6; ctx.stroke(); });
-    // fold lines under every card, and the walking line
     ctx.setLineDash([5, 4]); ctx.strokeStyle = 'rgba(59,42,26,.5)'; ctx.lineWidth = 1.4;
     cards.forEach(function (c) { if (!c.backdrop) { poly([c.a, c.b]); ctx.stroke(); } });
     ctx.setLineDash([]);
   }
 
   function create(canvas, geom, M) {
-    var gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'low-power' });
+    var gl = canvas.getContext('webgl2', { alpha: false, antialias: true, stencil: true, powerPreference: 'high-performance' });
     if (!gl) return null;
     var usePlain = /[?&]plain\b/.test(location.search) || !window.Art;
+    var hasInfo = !usePlain && !!Art.info, hasSprites = !usePlain && !!Art.sprite;
     var heights = usePlain ? FALLBACK_H : Art.heights;
     M.neighbourOutlines = geom.neighbours.map(function (n) { return n.outline.map(M.proj); });
     var scene = Scene.build(geom, M, heights), cards = scene.cards, g = scene.ground;
+    var sunG = SUN_G, ce = Math.cos(SUN_E), sun3 = [ce * sunG[0], Math.sin(SUN_E), -ce * sunG[1]];
+    var streetDir = Geo.pointAt(M.path, M.cum, M.total / 2).dir, angle = Math.atan2(-streetDir[1], streetDir[0]);
 
     function shader(type, src) {
       var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
       if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
       return s;
     }
-    var prog = gl.createProgram();
-    gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS));
-    gl.bindAttribLocation(prog, 0, 'aUV'); gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
-    gl.useProgram(prog);
-    var U = {};
-    ['uVP', 'uA', 'uB', 'uUp', 'uTex', 'uTint', 'uHaze', 'uMode'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    function program(vs, fs, names) {
+      var p = gl.createProgram();
+      gl.attachShader(p, shader(gl.VERTEX_SHADER, vs)); gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fs));
+      gl.bindAttribLocation(p, 0, 'aUV'); gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+      var U = { p: p };
+      names.forEach(function (n) { U[n] = gl.getUniformLocation(p, n); });
+      return U;
+    }
+    var U = program(VS, FS, ['uVP', 'uA', 'uB', 'uUp', 'uRect', 'uTex', 'uMask', 'uMode', 'uRich', 'uHasMask', 'uNS', 'uTime', 'uWave', 'uDeep', 'uAngle', 'uH', 'uEye', 'uN', 'uT', 'uSun', 'uLit', 'uShade', 'uHaze', 'uWall', 'uSize', 'uPage', 'uFlat']);
+    var SK = program(SKY_VS, SKY_FS, ['uF', 'uR', 'uU', 'uTop', 'uMid', 'uLow', 'uCloud', 'uSun', 'uTan', 'uTime', 'uRich']);
+    var PO = program(SKY_VS, POST_FS, ['uTex', 'uPx']);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     var maxTex = Math.min(2048, gl.getParameter(gl.MAX_TEXTURE_SIZE));
 
-    function texture(cv) {
+    function texture(cv, noMip) {
       var t = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, t);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv);
-      gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      if (!noMip) gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, noMip ? gl.LINEAR : gl.LINEAR_MIPMAP_LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       return t;
     }
     function canvasOf(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+    var probe = canvasOf(12, 12).getContext('2d', { willReadFrequently: true });
+    function average(cv, top) { // rough wall colour, for window reveals, cornices and side walls: the lighter half of a coarse sample of the wall
+      var y0 = cv.height * (1 - top * 0.9);
+      probe.clearRect(0, 0, 12, 12); probe.drawImage(cv, cv.width * 0.1, y0, cv.width * 0.8, cv.height - y0 - cv.height * top * 0.15, 0, 0, 12, 12);
+      var d = probe.getImageData(0, 0, 12, 12).data, px = [], i;
+      for (i = 0; i < d.length; i += 4) if (d[i + 3] > 200) px.push([d[i], d[i + 1], d[i + 2], d[i] + d[i + 1] + d[i + 2]]);
+      if (!px.length) return [0.8, 0.76, 0.68];
+      px.sort(function (a, b) { return b[3] - a[3]; });
+      px = px.slice(0, Math.max(1, px.length >> 1));
+      var s = [0, 0, 0]; px.forEach(function (p) { s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; });
+      return s.map(function (v) { return v / px.length / 255; });
+    }
 
-    // one texture per card, drawn once in code
+    // ---- one texture per card, drawn once in code ----
     cards.forEach(function (c) {
-      if (c.shares) { c.tex = c.shares.tex; c.ctx = c.shares.ctx; c.cw = c.shares.cw; c.ch = c.shares.ch; return; }
-      var w = Math.round(Math.max(256, Math.min(maxTex, c.widthM * (c.id && !c.backdrop ? 26 : 16)))), h = Math.max(64, Math.round((w * c.h) / c.widthM));
+      c.ns = ce * (c.n[0] * sunG[0] + c.n[1] * sunG[1]); // how squarely this front faces the sun
+      if (c.shares) return;
+      var w = Math.round(Math.max(256, Math.min(maxTex, c.widthM * (c.id && !c.backdrop ? 26 : 18)))), h = Math.max(64, Math.round((w * c.h) / c.widthM));
       if (h > maxTex) { w = Math.round((w * maxTex) / h); h = maxTex; }
       var cv = canvasOf(w, h), ctx = cv.getContext('2d', { willReadFrequently: true });
-      if (usePlain) plain(c.kind, ctx, w, h); else { Art.draw(c.kind, ctx, w, h, c.opts); if (!/[?&]notexture\b/.test(location.search)) texturize(c.kind, ctx, w, h, w / c.widthM, c.opts.seed, c.kind === 'filler' || c.backdrop, c.opts.variant); }
-      c.tex = texture(cv); c.ctx = ctx; c.cw = w; c.ch = h; c.f = 0; c.up = false;
+      c.opts.shade = c.ns > 0.15 ? 0.12 : 0.9;
+      if (usePlain) plain(c.kind, ctx, w, h); else Art.draw(c.kind, ctx, w, h, c.opts);
+      c.tex = texture(cv); c.ctx = ctx; c.cw = w; c.ch = h;
+      c.info = hasInfo ? Art.info(c.kind, c.opts) : { wallTop: c.h * 0.8, cornices: [], arcadeTop: 0, tower: null };
+      c.wall = average(cv, Math.min(1, (c.info.wallTop || c.h) / c.h));
+      if (hasInfo && !c.backdrop) {
+        var mw = Math.max(64, w >> 1), mh = Math.max(32, h >> 1), mc = canvasOf(mw, mh);
+        Art.draw(c.kind, mc.getContext('2d', { willReadFrequently: true }), mw, mh, Object.assign({}, c.opts, { pass: 'mask' }));
+        c.mask = texture(mc, true); mc.width = mc.height = 1;
+      }
     });
-    cards.forEach(function (c) { c.f = 0; c.up = false; });
+    cards.forEach(function (c) {
+      if (c.shares) ['tex', 'ctx', 'cw', 'ch', 'wall', 'info', 'mask'].forEach(function (k) { c[k] = c.shares[k]; });
+      c.f = 0; c.up = false;
+      c.sh = Math.min(c.h, c.info.wallTop || c.h); // height that throws the shadow
+    });
     var gc = canvasOf(1024, 1024);
     paintGround(gc.getContext('2d'), 1024, g, M, cards);
     var groundTex = texture(gc);
-    var one = canvasOf(2, 2), octx = one.getContext('2d'); octx.fillStyle = '#eadfc6'; octx.fillRect(0, 0, 2, 2);
-    var paperTex = texture(one);
 
-    var cam = null, VP = null, basis = null, t0 = null, lost = false, api;
+    // ---- solid extras: end walls, cornices that stick out, the clock tower's sides ----
+    var solids = [];
+    var G3 = function (p, y) { return [p[0], y, -p[1]]; };
+    cards.forEach(function (c) {
+      if (c.backdrop || c.back) return;
+      var W = c.widthM, t = [(c.b[0] - c.a[0]) / W, (c.b[1] - c.a[1]) / W], d = Math.min(c.depth || 5, c.id ? 30 : 9);
+      var back = function (p, dd) { dd = dd == null ? d : dd; return [p[0] - c.n[0] * dd, p[1] - c.n[1] * dd]; };
+      var frac = Math.min(0.45, d / W);
+      // end walls, wearing a slice of the front (the Ragione's short sides really do have two arches)
+      solids.push({ of: c, a: G3(back(c.a), 0.05), b: G3(c.a, 0.05), up: [0, c.h, 0], rect: [frac, 0, 0, 1], n: [-t[0], -t[1]], size: [d, c.h], h: c.h, shadowH: c.sh });
+      solids.push({ of: c, a: G3(c.b, 0.05), b: G3(back(c.b), 0.05), up: [0, c.h, 0], rect: [1, 0, 1 - frac, 1], n: [t[0], t[1]], size: [d, c.h], h: c.h, shadowH: c.sh });
+      (c.info.cornices || []).forEach(function (k) {
+        var out = [c.n[0] * k.out, c.n[1] * k.out], a2 = [c.a[0] + out[0], c.a[1] + out[1]], b2 = [c.b[0] + out[0], c.b[1] + out[1]];
+        solids.push({ of: c, a: G3(c.a, k.y), b: G3(c.b, k.y), up: [out[0], 0, -out[1]], flat: c.wall, under: true }); // the shadowed underside
+        solids.push({ of: c, a: G3(a2, k.y), b: G3(b2, k.y), up: [0, 0.28 + k.out * 0.25, 0], flat: c.wall, n: c.n }); // its lit lip
+      });
+      if (c.info.tower) {
+        var tw = c.info.tower, td = Math.min(6, d), y0 = c.info.wallTop, at = function (x) { return [c.a[0] + t[0] * W * x, c.a[1] + t[1] * W * x]; };
+        var p0 = at(tw.x0), p1 = at(tw.x1);
+        var tr = [tw.x1, 1 - tw.top / c.h, tw.x0, 1 - y0 / c.h], th = tw.top - y0; // the tower's own slice of the drawing, mirrored round the corner
+        solids.push({ of: c, a: G3(back(p0, td), y0), b: G3(p0, y0), up: [0, th, 0], rect: tr, n: [-t[0], -t[1]], size: [td, th], h: 0 });
+        solids.push({ of: c, a: G3(p1, y0), b: G3(back(p1, td), y0), up: [0, th, 0], rect: tr, n: [t[0], t[1]], size: [td, th], h: 0 });
+      }
+    });
+    solids.forEach(function (s) { s.ns = s.under ? -1 : ce * (s.n[0] * sunG[0] + s.n[1] * sunG[1]); if (s.under) s.n = [0, 1]; });
+
+    // ---- small life: lamps, awnings, flags, planters, cafe tables, pigeons, birds (all invented decoration) ----
+    var sprites = {}, props = [], awn = [], flags = [], flocks = [], birds = [];
+    var walls = M.sights.map(function (f) { return f.outline; }).concat(M.neighbourOutlines);
+    function clearance(p, lx, ly, sgn) {
+      var room = 14;
+      walls.forEach(function (o) { for (var i = 0; i < o.length - 1; i++) { var r = Geo.onSeg(p, o[i], o[i + 1]); if (((r.q[0] - p[0]) * lx + (r.q[1] - p[1]) * ly) * sgn > 0) room = Math.min(room, r.d); } });
+      return room;
+    }
+    function beside(s, sgn, gap) { // a point beside the walk at s metres, gap metres from the wall on that side
+      var at = Geo.pointAt(M.path, M.cum, s), lx = -at.dir[1], ly = at.dir[0], d = Math.max(1.5, clearance(at.p, lx, ly, sgn) - gap) * sgn;
+      return [at.p[0] + lx * d, at.p[1] + ly * d];
+    }
+    if (hasSprites) {
+      Object.keys(Art.sprites).forEach(function (name) {
+        var m = Art.sprites[name], vs = /awning/.test(name) ? 3 : 1;
+        sprites[name] = [];
+        for (var v = 0; v < vs; v++) {
+          var w = Math.max(48, Math.min(512, Math.round(m.w * 90))), h = Math.max(32, Math.round((w * m.h) / m.w)), cv = canvasOf(w, h);
+          Art.sprite(name, cv.getContext('2d', { willReadFrequently: true }), w, h, { seed: 40 + v, variant: v });
+          sprites[name].push({ tex: texture(cv), w: m.w, h: m.h });
+        }
+      });
+      var r = Scene.rng(77), sp = function (n, v) { return sprites[n] && sprites[n][(v || 0) % sprites[n].length]; };
+      for (var s = 14, k = 0; s < M.total - 6; s += 23, k++) if (sp('lamp')) props.push({ s: sp('lamp'), p: beside(s, k % 2 ? 1 : -1, 1.7), y: 0 });
+      [[112, -1], [126, 1], [20, -1]].forEach(function (q) { if (sp('cafe')) props.push({ s: sp('cafe'), p: beside(q[0], q[1], 2.4), y: 0 }); });
+      cards.forEach(function (c, ci) {
+        if (c.backdrop || c.back) return;
+        var W = c.widthM, t = [(c.b[0] - c.a[0]) / W, (c.b[1] - c.a[1]) / W];
+        var at = function (x, out) { return [c.a[0] + t[0] * x + c.n[0] * out, c.a[1] + t[1] * x + c.n[1] * out]; };
+        if (c.kind === 'filler' && sp('awning') && Geo.nearestOnLine(M.path, M.cum, at(W / 2, 0)).d < 30) {
+          for (var x = 2.5 + r() * 3; x < W - 4; x += 6 + r() * 7) {
+            var a = sp('awning', Math.floor(r() * 3)), w0 = Math.min(a.w, W - x - 0.5);
+            awn.push({ of: c, tex: a.tex, a: G3(at(x, 0.05), 3.5), b: G3(at(x + w0, 0.05), 3.5), up: [c.n[0] * 1.5, -0.75, -c.n[1] * 1.5], n: c.n });
+          }
+        }
+        if ((c.kind === 'palatine' || (c.kind === 'filler' && ci % 3 === 0)) && sp('planter')) for (var q = 0; q < 3; q++) props.push({ s: sp('planter'), p: at(W * (0.2 + 0.3 * q), 1.0), y: 0, of: c });
+        if (c.kind === 'giureconsulti' && sp('flag_it')) {
+          var fx = (c.opts.towerAt || 0.6) * W;
+          [['flag_it', -9], ['flag_mi', -6.5]].forEach(function (fl) {
+            var f0 = sp(fl[0]); if (!f0) return;
+            flags.push({ of: c, tex: f0.tex, a: G3(at(fx + fl[1], 0.3), 10.4), b: G3(at(fx + fl[1], 0.3 + f0.w), 10.0), up: [0, -f0.h, 0], n: [t[0], t[1]] });
+          });
+        }
+      });
+      [[30, -1, 3.5], [97, 1, 3.2], [140, -1, 4]].forEach(function (q) {
+        var fl = { c: beside(q[0], q[1], q[2]), birds: [], state: 0, t: 0 };
+        for (var i = 0; i < 7; i++) fl.birds.push({ dx: (r() - 0.5) * 3.2, dy: (r() - 0.5) * 2.2, vx: (r() - 0.5) * 5, vy: (r() - 0.5) * 5, vz: 2.4 + r() * 2.2, ph: r() * 6 });
+        flocks.push(fl);
+      });
+      for (var bi = 0; bi < 6; bi++) birds.push({ r: 70 + r() * 90, h: 38 + r() * 30, w: (0.05 + r() * 0.05) * (bi % 2 ? 1 : -1), ph: r() * 6.3, size: 1.6 + r() * 1.2 });
+    }
+
+    // ---- render targets for the paper finish (multisampled, then resolved to a texture) ----
+    var fbMS = null, fbTex = null, colTex = null, rbC = null, rbD = null, fbW = 0, fbH = 0, postOk = true;
+    function targets(w, h) {
+      if (fbW === w && fbH === h) return;
+      fbW = w; fbH = h;
+      if (!fbMS) { fbMS = gl.createFramebuffer(); fbTex = gl.createFramebuffer(); rbC = gl.createRenderbuffer(); rbD = gl.createRenderbuffer(); colTex = gl.createTexture(); }
+      var smp = Math.min(4, gl.getParameter(gl.MAX_SAMPLES));
+      gl.bindRenderbuffer(gl.RENDERBUFFER, rbC); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, smp, gl.RGBA8, w, h);
+      gl.bindRenderbuffer(gl.RENDERBUFFER, rbD); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, smp, gl.DEPTH24_STENCIL8, w, h);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbMS);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, rbC);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_STENCIL_ATTACHMENT, gl.RENDERBUFFER, rbD);
+      postOk = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+      gl.bindTexture(gl.TEXTURE_2D, colTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbTex);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, colTex, 0);
+      postOk = postOk && gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+
+    var VP = null, basis = null, t0 = null, lost = false, api;
     canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (lost) return; lost = true; if (api.onLost) api.onLost(); });
     canvas.addEventListener('webglcontextrestored', function () { if (lost && api.onRestored) { var f = api.onRestored; api.onRestored = null; f(); } });
 
@@ -1119,20 +1520,41 @@ var View3D = (function () {
     // The card's top edge offset, folding up from flat on the page (f = 0) to upright (f = 1), with a small paper wobble past upright.
     function upVec(c) {
       var x = c.f - 1, e = 1 + 2.1 * x * x * x + 1.1 * x * x, phi = (1 - e) * Math.PI / 2;
-      return [-c.n[0] * Math.sin(phi) * c.h, Math.cos(phi) * c.h + 0.0, c.n[1] * Math.sin(phi) * c.h];
+      return [-c.n[0] * Math.sin(phi) * c.h, Math.cos(phi) * c.h, c.n[1] * Math.sin(phi) * c.h];
     }
-    function quad(a, b, up, tex, mode) {
-      gl.uniform3fv(U.uA, a); gl.uniform3fv(U.uB, b); gl.uniform3fv(U.uUp, up); gl.uniform1f(U.uMode, mode);
-      if (tex) gl.bindTexture(gl.TEXTURE_2D, tex);
+    var FULL = [0, 0, 1, 1], NOFLAT = [0, 0, 0, 0];
+    function quad(a, b, up, o) {
+      o = o || {};
+      gl.uniform3fv(U.uA, a); gl.uniform3fv(U.uB, b); gl.uniform3fv(U.uUp, up);
+      gl.uniform1f(U.uMode, o.mode || 0);
+      gl.uniform4fv(U.uRect, o.rect || FULL);
+      gl.uniform4fv(U.uFlat, o.flat ? [o.flat[0], o.flat[1], o.flat[2], 1] : NOFLAT);
+      gl.uniform1f(U.uNS, o.ns == null ? 1 : o.ns);
+      gl.uniform1f(U.uWave, o.wave || 0);
+      gl.uniform1f(U.uH, o.h || 0);
+      var n = o.n || [0, 1];
+      gl.uniform3f(U.uN, n[0], 0, -n[1]);
+      if (o.card) {
+        var c = o.card, W = o.size ? o.size[0] : c.widthM;
+        gl.uniform3f(U.uT, (b[0] - a[0]) / W, 0, (b[2] - a[2]) / W); gl.uniform2f(U.uSize, W, o.size ? o.size[1] : c.h);
+        gl.uniform3fv(U.uWall, c.wall); gl.uniform1f(U.uDeep, 2.4);
+        gl.uniform1f(U.uHasMask, c.mask ? 1 : 0);
+        if (c.mask) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, c.mask); gl.activeTexture(gl.TEXTURE0); }
+      } else gl.uniform1f(U.uHasMask, 0);
+      if (o.tex) gl.bindTexture(gl.TEXTURE_2D, o.tex);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    function billboard(sp, p, y, scale) { // a small card that always turns to face you
+      var b = basis, w = (sp.w * (scale || 1)) / 2;
+      quad([p[0] - b.r[0] * w, y, -p[1] - b.r[2] * w], [p[0] + b.r[0] * w, y, -p[1] + b.r[2] * w], [0, sp.h * (scale || 1), 0], { tex: sp.tex, n: [-b.f[0], b.f[2]], ns: 0.6 });
     }
 
     function frame(c, t, dt, o) {
       if (lost) return;
       resize();
-      cam = c;
       if (t0 == null) t0 = t;
       setCamera(c);
+      var rich = !!o.rich, L = o.evening ? DUSK : DAY, time = o.reduced ? 0 : t - t0, W = canvas.width, H = canvas.height;
       cards.forEach(function (k) {
         var d = Geo.onSeg(c.p, k.a, k.b).d;
         if (o.reduced || k.backdrop) { k.f = 1; return; } // reduced motion: no folding
@@ -1140,23 +1562,86 @@ var View3D = (function () {
         var target = k.up && t - t0 > 0.25 + Math.min(d, 90) * 0.016 ? 1 : 0;
         k.f = Math.max(0, Math.min(1, k.f + Math.max(-dt / 0.7, Math.min(dt / 0.9, target - k.f))));
       });
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
+      if (rich) { targets(W, H); rich = postOk; }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, rich ? fbMS : null);
+      gl.viewport(0, 0, W, H);
+      gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.stencilMask(255);
+      gl.clearColor(L.low[0], L.low[1], L.low[2], 1); gl.clearStencil(0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+
+      // sky
+      gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(false);
+      gl.useProgram(SK.p);
+      gl.uniform3fv(SK.uF, basis.f); gl.uniform3fv(SK.uR, basis.r); gl.uniform3fv(SK.uU, basis.u); gl.uniform2f(SK.uTan, basis.tx, basis.ty);
+      gl.uniform3fv(SK.uTop, L.top); gl.uniform3fv(SK.uMid, L.mid); gl.uniform3fv(SK.uLow, L.low); gl.uniform3fv(SK.uCloud, L.cloud); gl.uniform3fv(SK.uSun, sun3);
+      gl.uniform1f(SK.uTime, time); gl.uniform1f(SK.uRich, rich ? 1 : 0);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+      // ground, shadows, walls
+      gl.useProgram(U.p);
+      gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
       gl.uniformMatrix4fv(U.uVP, false, VP);
-      gl.uniform3fv(U.uTint, o.evening ? [0.9, 0.72, 0.62] : [1, 1, 1]);
-      gl.uniform3fv(U.uHaze, o.evening ? [0.91, 0.73, 0.55] : [0.96, 0.93, 0.85]);
-      quad([c.p[0] - 1500, -0.08, -c.p[1] + 1500], [c.p[0] + 1500, -0.08, -c.p[1] + 1500], [0, 0, -3000], paperTex, 0);
-      quad([g.x0, 0, -g.y0], [g.x1, 0, -g.y0], [0, 0, -(g.y1 - g.y0)], groundTex, 0);
+      gl.uniform1i(U.uTex, 0); gl.uniform1i(U.uMask, 1);
+      gl.uniform1f(U.uRich, rich ? 1 : 0); gl.uniform1f(U.uTime, time); gl.uniform1f(U.uAngle, angle);
+      gl.uniform3fv(U.uEye, basis.e); gl.uniform3fv(U.uSun, sun3);
+      gl.uniform3fv(U.uLit, L.ground); gl.uniform3fv(U.uShade, L.shade); gl.uniform3fv(U.uHaze, L.haze);
+      gl.uniform4f(U.uPage, g.x0, -g.y1, g.x1, -g.y0);
+      quad([c.p[0] - 1500, 0, -c.p[1] + 1500], [c.p[0] + 1500, 0, -c.p[1] + 1500], [0, 0, -3000], { mode: 2, tex: groundTex });
+
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+      gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); // never darken a spot twice
+      var sl = 1 / Math.tan(SUN_E), sx = -sunG[0] * sl, sy = -sunG[1] * sl;
       cards.forEach(function (k) {
         if (k.backdrop || k.f < 0.05) return;
-        var len = k.h * 0.24 * k.f;
-        quad([k.a[0], 0.03, -k.a[1]], [k.b[0], 0.03, -k.b[1]], [0.78 * len, 0, -0.62 * len], null, 1);
+        var len = k.sh * k.f;
+        quad([k.a[0], 0.03, -k.a[1]], [k.b[0], 0.03, -k.b[1]], [sx * len, 0, -sy * len], { mode: 1 });
       });
+      cards.forEach(function (k) { if (k.depth && !k.backdrop && !k.back && k.f > 0.5) quad([k.a[0], 0.03, -k.a[1]], [k.b[0], 0.03, -k.b[1]], [-k.n[0] * k.depth * 1.25, 0, k.n[1] * k.depth * 1.25], { mode: 1 }); });
+      solids.forEach(function (s) { if (s.shadowH && s.of.f > 0.98) quad([s.a[0], 0.03, s.a[2]], [s.b[0], 0.03, s.b[2]], [sx * s.shadowH, 0, -sy * s.shadowH], { mode: 1 }); });
+      gl.disable(gl.STENCIL_TEST);
+      cards.forEach(function (k) { if (!k.backdrop && k.f > 0.9) quad([k.a[0], 0.04, -k.a[1]], [k.b[0], 0.04, -k.b[1]], [k.n[0] * 1.3, 0, -k.n[1] * 1.3], { mode: 3 }); });
       gl.disable(gl.BLEND); gl.depthMask(true);
-      cards.forEach(function (k) { quad([k.a[0], 0.05, -k.a[1]], [k.b[0], 0.05, -k.b[1]], upVec(k), k.tex, 0); });
+
+      gl.uniform3fv(U.uLit, L.lit);
+      cards.forEach(function (k) { quad([k.a[0], 0.05, -k.a[1]], [k.b[0], 0.05, -k.b[1]], upVec(k), { tex: k.tex, card: k, n: k.n, ns: k.ns, h: k.backdrop ? 0 : k.h }); });
+      solids.forEach(function (s) {
+        if (s.of.f < 0.98 || (s.flat && !rich)) return; // the simple picture leaves out cornices
+        if (s.flat) quad(s.a, s.b, s.up, { flat: s.under ? s.flat.map(function (v) { return v * 0.72; }) : s.flat.map(function (v) { return v * 0.9; }), ns: s.ns, n: s.n });
+        else quad(s.a, s.b, s.up, { tex: s.of.tex, card: s.of, rect: s.rect, n: s.n, ns: s.ns, size: s.size, h: s.h });
+      });
+      if (rich) {
+        awn.forEach(function (a) { if (a.of.f > 0.98) quad(a.a, a.b, a.up, { tex: a.tex, n: a.n, ns: 0.8 }); });
+        flags.forEach(function (f) { if (f.of.f > 0.98) quad(f.a, f.b, f.up, { tex: f.tex, n: f.n, ns: 0.7, wave: 1 }); });
+        props.forEach(function (p) { if (!p.of || p.of.f > 0.98) billboard(p.s, p.p, p.y); });
+        var stand = sprites.pigeon_stand && sprites.pigeon_stand[0], up = sprites.pigeon_up && sprites.pigeon_up[0], down = sprites.pigeon_down && sprites.pigeon_down[0];
+        flocks.forEach(function (fl) {
+          var d = Math.hypot(c.p[0] - fl.c[0], c.p[1] - fl.c[1]);
+          if (fl.state === 0 && d < 7.5 && !o.reduced) { fl.state = 1; fl.t = 0; } // they flutter up as you pass
+          if (fl.state === 1) { fl.t += dt; if (fl.t > 4) fl.state = 2; }
+          if (fl.state === 2 && d > 34) fl.state = 0; // and settle again once you are well away
+          if (fl.state === 2 || !stand) return;
+          fl.birds.forEach(function (b) {
+            var T = fl.state === 1 ? fl.t : 0, p = [fl.c[0] + b.dx + b.vx * T, fl.c[1] + b.dy + b.vy * T];
+            var sp2 = T > 0 ? (Math.sin(T * 22 + b.ph) > 0 ? up : down) || stand : stand;
+            billboard(sp2, p, T > 0 ? b.vz * T + 0.4 * Math.sin(T * 5 + b.ph) : 0, 1);
+          });
+        });
+        var bu = sprites.bird_up && sprites.bird_up[0], bd = sprites.bird_down && sprites.bird_down[0];
+        if (bu && bd) birds.forEach(function (b) {
+          var a = b.ph + time * b.w, p = [c.p[0] + Math.cos(a) * b.r, c.p[1] + Math.sin(a) * b.r];
+          billboard(Math.sin(time * 5 + b.ph * 3) > 0 ? bu : bd, p, b.h + 3 * Math.sin(time * 0.6 + b.ph), b.size);
+        });
+      }
+
+      if (rich) { // the paper finish
+        gl.bindFramebuffer(gl.READ_FRAMEBUFFER, fbMS); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, fbTex);
+        gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.disable(gl.DEPTH_TEST); gl.depthMask(false);
+        gl.useProgram(PO.p);
+        gl.bindTexture(gl.TEXTURE_2D, colTex); gl.uniform1i(PO.uTex, 0); gl.uniform2f(PO.uPx, 1 / W, 1 / H);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
     }
 
     // Which sight is under this screen point? Nearest card hit wins; see-through holes let the tap pass.
@@ -1168,7 +1653,6 @@ var View3D = (function () {
       cards.forEach(function (k) {
         if (k.f < 0.9) return;
         var A = [k.a[0], 0.05, -k.a[1]], e1 = [k.b[0] - k.a[0], 0, -(k.b[1] - k.a[1])], e2 = upVec(k);
-        // solve A + u e1 + v e2 = E + t D  (Cramer)
         var q = [b.e[0] - A[0], b.e[1] - A[1], b.e[2] - A[2]], m = [-D[0], -D[1], -D[2]];
         var det = function (x, y, z) { return x[0] * (y[1] * z[2] - y[2] * z[1]) - y[0] * (x[1] * z[2] - x[2] * z[1]) + z[0] * (x[1] * y[2] - x[2] * y[1]); };
         var d = det(e1, e2, m);
@@ -1216,8 +1700,8 @@ var View3D = (function () {
   var WASH = { ragione: '#c98463', giureconsulti: '#ddd3bb', osii: '#b9b4aa', palatine: '#dcc48f' };
 
   var S = {
-    lang: CONTENT.meta.default, reverse: false, s: 0, yaw: 0, yawT: 0, pitch: 0.12, guided: true, hold: 0, cur: -1, next: 0,
-    flat: false, sq: 0, sqT: 0, speak: false, evening: false, rain: false, tilt: false, sheet: null, fps: 0, perfAsked: false,
+    lang: CONTENT.meta.default, reverse: false, s: 0, yaw: 0, yawT: 0, pitch: 0.48, guided: true, hold: 0, cur: -1, next: 0,
+    flat: false, rich: !qs.has('simple'), fpsBy: {}, sq: 0, sqT: 0, speak: false, evening: false, rain: false, tilt: false, sheet: null, fps: 0, perfAsked: false,
   };
   var M, T, stops, sq, XY, walls = [], view = null, have3d = false, capKey = '', capIds = {};
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
@@ -1437,7 +1921,7 @@ var View3D = (function () {
       }
     }
     S.yaw += (S.yawT - S.yaw) * k;
-    S.pitch += ((looking || Math.abs(S.yaw) > 0.6 || S.sq > 0.5 ? 0.36 : 0.12) - S.pitch) * k;
+    S.pitch += ((looking || Math.abs(S.yaw) > 0.6 || S.sq > 0.5 ? 0.54 : 0.48) - S.pitch) * k;
   }
 
   function syncButtons() {
@@ -1454,6 +1938,8 @@ var View3D = (function () {
     $('speak').textContent = u.speak; $('speak').setAttribute('aria-pressed', S.speak); $('speak').hidden = !window.speechSynthesis;
     $('evening').textContent = u.evening; $('evening').setAttribute('aria-pressed', S.evening); $('evening').hidden = S.flat;
     $('rainBtn').textContent = u.rain; $('rainBtn').setAttribute('aria-pressed', S.rain); $('rainBtn').hidden = S.flat;
+    $('rich').textContent = u.rich; $('rich').setAttribute('aria-pressed', S.rich); $('rich').hidden = S.flat;
+    $('simple').textContent = u.simple; $('simple').setAttribute('aria-pressed', !S.rich); $('simple').hidden = S.flat;
     $('tilt').textContent = u.tilt; $('tilt').setAttribute('aria-pressed', S.tilt);
     $('sheetClose').textContent = u.close;
     $('slowYes').textContent = u.slow_yes; $('slowNo').textContent = have3d ? u.slow_no : u.close;
@@ -1502,6 +1988,8 @@ var View3D = (function () {
     on('speak', function () { S.speak = !S.speak; speechSynthesis.cancel(); spoken = ''; if (S.speak) say(lines(), true); }, true); // first speech must start inside the tap (iPhone rule)
     on('evening', function () { S.evening = !S.evening; }, true);
     on('rainBtn', function () { S.rain = !S.rain; }, true);
+    on('rich', function () { S.rich = true; windows = 0; }, true);
+    on('simple', function () { S.rich = false; windows = 0; }, true);
     on('tilt', toggleTilt);
     on('sheetClose', function () { var back = S.resume; closeSheet(); if (back) startGuide(true); }, true); // the walk carries on after a story
     on('slowYes', function () { $('slow').hidden = true; setFlat(true); }, true);
@@ -1592,17 +2080,21 @@ var View3D = (function () {
     var c = cam();
     renderCaption();
     updateStrip(c);
-    if (view && !S.flat) view.frame(c, now / 1000, dt, { evening: S.evening, reduced: reduced() });
+    if (view && !S.flat) view.frame(c, now / 1000, dt, { evening: S.evening, reduced: reduced(), rich: S.rich });
     var midNow = S.s > 0.5 && S.s < M.total - 0.5;
     if (midNow !== wasMid) { wasMid = midNow; syncButtons(); }
     acc += dt; frames++;
     if (acc >= 2) {
       S.fps = frames / acc; acc = 0; frames = 0; windows++;
-      if (have3d && !S.flat && !S.perfAsked && windows >= 3 && S.fps < SLOW_FPS && !qs.has('noperf')) { S.perfAsked = true; $('slow').hidden = false; }
+      if (have3d && !S.flat) S.fpsBy[S.rich ? 'rich' : 'simple'] = S.fps;
+      if (have3d && !S.flat && windows >= 3 && S.fps < SLOW_FPS && !qs.has('noperf')) {
+        if (S.rich) { S.rich = false; S.autoSimple = true; windows = 0; syncButtons(); } // too slow for the rich picture: drop to the simple one first
+        else if (!S.perfAsked) { S.perfAsked = true; $('slow').hidden = false; }
+      }
     }
     if (dbg) {
       $('debug').hidden = false;
-      $('debug').textContent = 'fps ' + S.fps.toFixed(0) + (S.flat ? ' (flat)' : '') + '   at ' + S.s.toFixed(1) + ' / ' + M.total.toFixed(1) + ' m\n' +
+      $('debug').textContent = 'fps ' + S.fps.toFixed(0) + (S.flat ? ' (flat)' : S.rich ? ' (rich)' : ' (simple)') + '  rich ' + (S.fpsBy.rich ? S.fpsBy.rich.toFixed(0) : '-') + '  simple ' + (S.fpsBy.simple ? S.fpsBy.simple.toFixed(0) : '-') + '\nat ' + S.s.toFixed(1) + ' / ' + M.total.toFixed(1) + ' m\n' +
         'sight          side   along   off\n' +
         M.sights.concat(M.places).map(function (f) { return f.id.padEnd(15) + f.side.padEnd(7) + f.along.toFixed(1).padStart(5) + f.off.toFixed(1).padStart(6); }).join('\n') +
         '\nset back > ' + Walk.TUNE.setBack + ' m, caption within ' + Walk.TUNE.radius + ' m';
