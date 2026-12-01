@@ -980,10 +980,13 @@ var View3D = (function () {
     x.stroke();
     return c;
   }
-  function texturize(kind, ctx, w, h, k, seed, pale) {
-    var r = Scene.rng(seed * 31 + 7), i, g, strength = pale ? 0.55 : 1;
+  // Milan plaster colours for the nameless neighbours: still softer than the sights, but each its own house
+  var PLASTER = ['#d9a441', '#cf8a6b', '#9aa57f', '#8f9aa6', '#e3c16a', '#c9997a'];
+  function texturize(kind, ctx, w, h, k, seed, pale, variant) {
+    var r = Scene.rng(seed * 31 + 7), i, g, strength = kind === 'filler' ? 0.8 : pale ? 0.55 : 1;
     ctx.save();
     ctx.globalCompositeOperation = 'source-atop';
+    if (kind === 'filler') { ctx.globalAlpha = 0.42; ctx.fillStyle = PLASTER[(variant || 0) % PLASTER.length]; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1; }
     // masonry
     (BANDS[kind] || []).forEach(function (b) {
       ctx.globalAlpha = strength * (b[2] === 'brick' ? 0.9 : 0.75);
@@ -1083,7 +1086,7 @@ var View3D = (function () {
       var w = Math.round(Math.max(256, Math.min(maxTex, c.widthM * (c.id && !c.backdrop ? 26 : 16)))), h = Math.max(64, Math.round((w * c.h) / c.widthM));
       if (h > maxTex) { w = Math.round((w * maxTex) / h); h = maxTex; }
       var cv = canvasOf(w, h), ctx = cv.getContext('2d', { willReadFrequently: true });
-      if (usePlain) plain(c.kind, ctx, w, h); else { Art.draw(c.kind, ctx, w, h, c.opts); if (!/[?&]notexture\b/.test(location.search)) texturize(c.kind, ctx, w, h, w / c.widthM, c.opts.seed, c.kind === 'filler' || c.backdrop); }
+      if (usePlain) plain(c.kind, ctx, w, h); else { Art.draw(c.kind, ctx, w, h, c.opts); if (!/[?&]notexture\b/.test(location.search)) texturize(c.kind, ctx, w, h, w / c.widthM, c.opts.seed, c.kind === 'filler' || c.backdrop, c.opts.variant); }
       c.tex = texture(cv); c.ctx = ctx; c.cw = w; c.ch = h; c.f = 0; c.up = false;
     });
     cards.forEach(function (c) { c.f = 0; c.up = false; });
